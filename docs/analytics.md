@@ -21,12 +21,15 @@
 
 | イベント | パラメーター | いつ |
 |---|---|---|
-| `smh_tap` | `button` | ボタン・リンクを押したとき。名前は要素の `id`（なければ `data-track`、テンポの ±5 は `bpm+5`、聞こえ方は `preset:emph` など、リンクは `link:/sheetmusicharmonizer/guide/` や `link:github.com`、「Cookie の設定」は `cookie-settings`、それ以外は「上にある id:クラス名」）。アプリが自分で起こすクリック（ダウンロードなど）は数えない |
+| `smh_tap` | `button` | ボタン・リンクを押したとき。名前は要素の `id`（なければ `data-track`、テンポの ±5 は `bpm+5`、聞こえ方は `preset:harm` など、リンクは `link:/sheetmusicharmonizer/guide/` や `link:github.com`、「Cookie の設定」は `cookie-settings`、それ以外は「上にある id:クラス名」）。アプリが自分で起こすクリック（ダウンロードなど）は数えない |
 | `smh_engaged` | `seconds`, `play_seconds` | ページが隠れたとき・閉じたとき。前回から、ページが見えていた秒数と再生していた秒数 |
 | `smh_open` | `via`（file / camera）, `kind`（image / pdf / xml / mxl / other、複数は `+` でつなぐ）, `files` | ファイルを選んだとき |
-| `smh_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）、成功したときは `parts`（パートの数）, `voices`（歌のパートの数）, `acc`（伴奏あり 1）, `split`（1 段の 2 声部などを分けた 1） | 読み取り（MusicXML を開くのも含む）が終わったとき。合唱以外の楽譜がどのくらい使われているかを見る（引き継ぎ資料の未決事項） |
-| `smh_pick` | `role`（voice / accompaniment / instrument / none）, `parts` | 自分のパートを選んだとき（名前は送らない） |
-| `smh_export` | `type`（musicxml / midi / mp3 / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
+| `smh_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）、成功したときは `parts`（パートの数）, `voices`（歌のパートの数）, `acc`（伴奏あり 1）, `split`（1 段の 2 声部などを分けた 1）, `melody`（メロディの決め方 single / lyrics / voice / piano / top / none）, `chords`（コードの出どころ symbols / accompaniment / melody / none）, `harmony`（ok / few / chords＝メロディが判別できない理由） | 読み取り（MusicXML・見本を開くのも含む）が終わったとき。メロディが判別できない楽譜・メロディだけの楽譜がどのくらいあるかを見る |
+| `smh_sample` | `id`（twinkle / amazing-grace / old-hundredth） | 見本の楽譜を開いたとき |
+| `smh_melody` | `role`（選んだ段の役割。voice / accompaniment / instrument）, `parts`, `auto`（アプリが選んだ段のまま 1） | メロディの段を確かめた・選び直したとき（名前は送らない） |
+| `smh_voices` | `voices`（up3 / down3 / down6 を `+` でつなぐ、なしは none） | ハモリの種類を変えたとき |
+| `smh_chord` | `how`（pick / typed）, `source`（symbols / accompaniment / melody） | コードを変えたとき（どのコードかは送らない） |
+| `smh_export` | `type`（musicxml / midi / mp3 / pdf / png / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
 
 イベント名を足すときは `smh_` で始める（GA4 で絞り込みやすくするため）。
 
@@ -44,7 +47,7 @@ GA4 → 管理 → カスタム定義。登録しないとレポートに出な�
 
 | 種類 | 名前（パラメーター） | 範囲・単位 |
 |---|---|---|
-| カスタムディメンション | `button`, `via`, `kind`, `result`, `type`, `tempo`, `ui_lang` | イベント |
+| カスタムディメンション | `button`, `via`, `kind`, `result`, `type`, `tempo`, `ui_lang`, `melody`, `chords`, `harmony`, `voices`, `how`, `source`, `id` | イベント |
 | カスタム指標 | `seconds`, `play_seconds` | イベント・秒 |
 | カスタム指標 | `files`, `pages` | イベント・標準 |
 

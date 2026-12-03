@@ -1,28 +1,28 @@
-# Sheet Music Harmonizer（パート練習プレイヤー）
+# Sheet Music Harmonizer
 
-Choir part practice from a photo of the score. Take a picture of a choral score (or open a PDF or MusicXML file), choose your part, and hear it louder than the others — or on its own, or everything but yours. The notes are read with optical music recognition ([homr](https://github.com/liebharc/homr)) **inside your browser**, split into parts (two voices sharing a staff become two parts; a piano accompaniment stays one part), and played with a cursor on the score.
+Add harmony to any sheet music. Take a picture of a score (or open an image, a PDF, or a MusicXML file): the app finds the melody, works out the chords, and writes a harmony part — a 3rd above, a 3rd below, a 6th below, or three voices — under the melody, with the chord symbols above. Hear it, sing it against the melody, change the chords, move notes, transpose, and save it as MusicXML, MIDI, MP3, PDF, or PNG. The notes are read with optical music recognition ([homr](https://github.com/liebharc/homr)) and harmonized **inside your browser**.
 
-合唱の楽譜を撮るだけで、自分のパートの音取り音源に。楽譜の写真（PDF・MusicXML も可）を開いて自分のパートを選ぶと、そのパートを大きく、ほかのパートを小さく鳴らします（自分のみ・自分以外にも切り替え可）。音符の読み取り（光学楽譜認識、[homr](https://github.com/liebharc/homr)）は**ブラウザの中で**行い、パートに分けて（1 段の 2 声部は 2 つのパートに、ピアノ伴奏は 1 つのパートに）、楽譜の上のカーソルとともに再生します。
+楽譜にハモリを付ける。楽譜の写真（画像・PDF・MusicXML も可）を開くと、メロディを見つけてコードを推定し、3度上・3度下・6度下（3 声）のハモリのパートをメロディの下に、コードを上に書き加えます。再生・メロディに合わせてハモリを歌う練習・コードや音の修正・移調ができ、MusicXML・MIDI・MP3・PDF・PNG で保存できます。音符の読み取り（光学楽譜認識、[homr](https://github.com/liebharc/homr)）もハモリ作りも**ブラウザの中で**行います。
 
 **▶ https://ktkwmr.com/sheetmusicharmonizer/** (日本語: https://ktkwmr.com/sheetmusicharmonizer/ja/)
 
-Built from [Sheet Music Player](https://github.com/ktkwmr/SheetMusicPlayer) (reading engine, editor, playback) and [Note Namer](https://github.com/ktkwmr/NoteNamer) (note names). The plan is in [`docs/handoff.md`](docs/handoff.md).
-Sheet Music Player（読み取り・編集・再生）と Note Namer（音名）をもとに作っています。仕様は [`docs/handoff.md`](docs/handoff.md)。
+Built from [Part Practice Player](https://github.com/ktkwmr/PartPracticePlayer) (reading engine, part splitting, editor, playback, export; itself from Sheet Music Player and Note Namer), with the chord-name parser from [Vocal Harmony Maker](https://github.com/ktkwmr/VocalHarmonyMaker). The requirements are in [`docs/spec.md`](docs/spec.md).
+Part Practice Player（読み取り・パート分け・編集・再生・書き出し）をもとに、コード名の読み取りは Vocal Harmony Maker から持ってきています。仕様は [`docs/spec.md`](docs/spec.md)。
 
 ## Features / 機能
 
-- **Open a score**: take photos of the pages, or choose images (JPEG, PNG, HEIC on iPhone, …), PDFs, or a MusicXML file (.musicxml / .xml / .mxl). Pages are read in order as one score (up to 12 files). The screen stays on while reading
-  楽譜を開く：ページを撮る、または画像（JPEG・PNG・iPhone の HEIC など）・PDF・MusicXML を選ぶ。ページは順番に 1 曲として読み取る（12 ファイルまで）。読み取り中は画面を消さない
-- **Parts** (`parts.mjs`): one part per staff; a staff shared by two voices (SA / TB, hymn style) is split into an upper and a lower part (by written voice, or the top note of a chord to the upper part); a piano grand staff next to voices becomes “Accompaniment”; piano music becomes right hand / left hand. Names come from the score (Soprano, S., ソプラノ, Women, 男声 …) or are guessed from the number of parts and their range, and can be renamed. A tenor on a treble clef read from a photo is played an octave lower
-  パート：段ごとに 1 パート。1 段の 2 声部（SA・TB・讃美歌型）は上下 2 パートに（声部、または和音の上の音を上のパートに）。声のパートと一緒のピアノの大譜表は「伴奏」、ピアノ曲は右手・左手。名前は楽譜から（Soprano・S.・ソプラノ・女声・男声など）、読めなければパートの数と音域から推定し、変更可。写真のト音記号のテノールは 1 オクターブ下で鳴らす
-- **Your part**: “Which part do you sing?” after reading; your part is colored on the score. Four mixes: mine louder / mine only / all but mine (minus one) / all; accompaniment on / off; a mixer with volume, sound (piano, organ, flute, soft voice), mute, and solo per part
-  自分のパート：読み取り後に「あなたのパートは？」。楽譜の自分のパートに色を付ける。聞こえ方は 自分を強調・自分のみ・自分以外（マイナスワン）・全体、伴奏のあり／なし、パートごとの音量・音色（ピアノ・オルガン・フルート・やわらかい声）・消音・ソロのミキサー
-- **Practice**: tempo −5 / +5 or any number (the score's tempo is written above the first measure), loop the measures you tap, note names on your part (fixed / movable Do), metronome, count-in, transpose
-  練習：テンポの変更（楽譜のテンポは最初の小節の上に表示）、タップした小節のループ、自分のパートの階名（固定ド・移動ド）、メトロノーム、カウントイン、移調
-- **Edit**: piano-roll editor for pitch, timing, and length, and “Move selected notes to…” another part
-  編集：ピアノロールで音の高さ・タイミング・長さを直し、「選んだ音符を移す先…」で別のパートへ移す
-- **Save / share**: MP3 of what you hear (your part louder, at your speed — to send to your choir), MIDI (one track per part), MusicXML. The last 10 scores are kept with your part and mix. Installable PWA, works offline after the first visit. English / Japanese
-  保存・共有：聞こえているとおりの MP3（合唱団への共有に）、MIDI（パートごと）、MusicXML。最近の 10 曲をパートやミキサーの設定と一緒に保存。ホーム画面に追加でき、2 回目からはオフラインでも動く。英語・日本語
+- **Open a score**: one button, “Take a photo or choose a file” — photos, images (JPEG, PNG, HEIC on iPhone, …), PDFs (every page), or MusicXML (.musicxml / .xml / .mxl). Pages are read in order as one score (up to 12 files; drag to reorder). Three public-domain samples (a melody alone, a song with piano, a four-part hymn)
+  楽譜を開く：「楽譜を撮影・選択」の 1 ボタンで写真・画像（JPEG・PNG・iPhone の HEIC など）・PDF（全ページ）・MusicXML。ページは順番に 1 曲として読み取る（12 ファイルまで、ドラッグで並べ替え）。パブリックドメインの見本 3 曲（メロディだけ・歌とピアノ・混声四部）
+- **Melody** (`harmonize.mjs` `pickMelody`): one staff → it; voice + piano → the staff with lyrics; piano only → the top notes of the right hand; several sung parts → the top part (asks to confirm). “Melody: … [Change]” above the score. Only two errors: almost no notes, or the chosen staff is mostly chords (“The melody could not be found in this score” with retake tips)
+  メロディ：1 段ならその段、歌＋ピアノなら歌詞のある段、ピアノだけなら右手の上の音、合唱譜ならいちばん上のパート（確認を求める）。楽譜の上に「〇〇 の段をメロディとして使います［変更］」。エラーは「音符がほとんどない」「ほとんど和音」の 2 つだけ（「この楽譜はメロディが判別できません」と撮り直しのコツ）
+- **Chords**: chord symbols in a MusicXML file → the accompaniment beat by beat (pitch-class weights with the bass counted extra; maj, m, 7, maj7, m7, dim, sus4, and less often aug, m7-5, add9; Viterbi smoothing with key-aware transitions; inversions) → the melody alone (key estimate, diatonic chords per half measure, V → I at cadences; shown dashed). Tap a chord to pick a suggestion or type a name; split a measure in two; undo
+  コード：MusicXML のコードネーム → 伴奏から拍ごと（ベースを重く数える音名の重み、maj・m・7・maj7・m7・dim・sus4 と控えめに aug・m7-5・add9、調を考えたビタビ探索、転回形）→ メロディだけ（調の推定、半小節ごとのダイアトニックコード、終止の V → I。点線で表示）。タップで候補から選ぶ・入力、2 つに分ける、元に戻す
+- **Harmony**: 3rd above, 3rd below, 6th below, 3 voices (several at once), each its own staff (orange) right under the melody (blue). Chord tones nearest in the voice's direction, scale steps on passing notes, never a unison or a 2nd, small leaps (dynamic programming over the phrase), a range per part (default: the melody ±1 octave; outside it, an octave the other way). The melody's rhythm, rests, ties, and lyrics. Tap a harmony note to move it a semitone
+  ハモリ：3度上・3度下・6度下・3声（同時に複数）、それぞれメロディ（青）のすぐ下の段（オレンジ）に。声の向きに近いコードの音、経過音は音階に沿わせる、同音・2度にしない、跳躍を小さく（フレーズ全体の動的計画法）、パートごとの音域（既定はメロディ ±1 オクターブ、外れたら 1 オクターブ反対側）。メロディと同じリズム・休符・タイ・歌詞。ハモリの音符をタップして半音ずつ動かせる
+- **Play / practice**: All / Harmony louder / Harmony only / Without harmony, accompaniment on / off, a mixer (volume, sound, mute, solo per part, harmony range), tempo, loop, metronome, count-in, note names on the melody and the harmony, transposition of everything (notes and chord names). The cursor follows the music
+  再生・練習：全体・ハモリを強調・ハモリだけ・ハモリなし、伴奏のあり／なし、ミキサー（パートごとの音量・音色・消音・ソロ、ハモリの音域）、テンポ、ループ、メトロノーム、カウントイン、メロディとハモリの階名、全体の移調（音符とコード名）。カーソルが楽譜を追う
+- **Edit / save**: piano-roll editor for reading mistakes (the harmony is written again); MusicXML with the harmony parts and chord symbols, MIDI, MP3 of what you hear, print / PDF, PNG images. The last 10 scores are kept with their settings and chord changes. Installable PWA, offline after the first visit. English / Japanese. No ads
+  編集・保存：読み取りの間違いはピアノロールで直す（ハモリを書き直す）。ハモリのパートとコード入りの MusicXML、MIDI、聞こえているとおりの MP3、印刷・PDF、PNG 画像。最近の 10 曲を設定・コードの変更と一緒に保存。ホーム画面に追加でき、2 回目からはオフラインでも動く。英語・日本語。広告なし
 
 ## Requirements / 動作環境
 
@@ -58,21 +58,21 @@ file / photo ──► page canvas (PDF.js for PDF) ──► RGBA pixels
 ```
 
 - homr's segmentation model and encoder are **quantized to int8** (57→14 MB and 52→15 MB). On the six test scores the results were exactly the same as with the original models, and reading was faster. The decoder is already int8 and is split into two files (Cloudflare Workers serves files up to 25 MiB).
-- **The engine runs on one thread** (with more, the first model run never finishes when it is called from Python through JSPI; under investigation). One thread works without SharedArrayBuffer, so the site is **not** cross-origin isolated (no COOP / COEP): under COEP the browser would not show the Google AdSense ad frames.
+- **The engine runs on one thread** (with more, the first model run never finishes when it is called from Python through JSPI; under investigation). One thread works without SharedArrayBuffer, so the site is **not** cross-origin isolated (no COOP / COEP).
 - homr の分割モデルとエンコーダーは **int8 に量子化**（57→14MB、52→15MB）。6 つのテスト楽譜で元のモデルと結果が完全に一致し、速くなった。デコーダーは元から int8 で、Cloudflare Workers の 1 ファイル 25MiB の制限に合わせて 2 つに分割。
-- **エンジンは 1 スレッドで動かしている**（複数スレッドにすると、Python から JSPI 経由で呼んだときに最初のモデルの実行が終わらなくなる。調査中）。1 スレッドなら SharedArrayBuffer は要らないので、**cross-origin isolation（COOP / COEP）は使っていない**（COEP があると Google AdSense の広告の枠が表示されない）。
+- **エンジンは 1 スレッドで動かしている**（複数スレッドにすると、Python から JSPI 経由で呼んだときに最初のモデルの実行が終わらなくなる。調査中）。1 スレッドなら SharedArrayBuffer は要らないので、**cross-origin isolation（COOP / COEP）は使っていない**。
 
 ## Privacy / プライバシー
 
-- The photos, images, and PDFs you open are read only in your browser and are never sent to a server. Camera photos are not saved. The app has no accounts. The app screen shows ads from Google AdSense (an anchor ad at the bottom); the guides and other pages do not.
-- Up to the last 10 scores (as MusicXML) with their titles, file names, tempo, transposition, and part settings (your part, names, mix), plus the app and its reading engine (for offline use), are saved in your browser's storage. Clear this site's data to remove them.
+- The photos, images, and PDFs you open are read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. Camera photos are not saved. The app has no accounts and no ads.
+- Up to the last 10 scores (as MusicXML) with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords changed, the notes moved, the mix), plus the app and its reading engine (for offline use), are saved in your browser's storage. Clear this site's data to remove them.
 - The site is hosted on Cloudflare, which keeps standard access logs (IP address, time, requested page or file) for operation and security. Page views are counted with Cloudflare Web Analytics, which uses no cookies.
-- Only if you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz, sent from Cloudflare's servers with a shortened IP address) records how the app is used: pages viewed and for how long, buttons tapped, playing time, and the kind, number, and result of the files read, the number of parts, and the kind of part chosen. Titles, file names, and the music itself are never sent. Change your choice from “Cookie settings” at the bottom of the page.
+- Only if you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz, sent from Cloudflare's servers with a shortened IP address) records how the app is used: pages viewed and for how long, buttons tapped, playing time, the kind, number, and result of the files read, how the melody and the chords were found, and which harmony parts are chosen. Titles, file names, and the music itself are never sent. Change your choice from “Cookie settings” at the bottom of the page.
 
-- 開いた写真・画像・PDF はブラウザの中だけで読み取り、サーバーには送りません。カメラで撮った写真も保存しません。アカウント登録はありません。アプリの画面には Google AdSense の広告（画面下のアンカー広告）を表示します（記事などのページには出しません）。
-- 最近開いた楽譜（最大 10 曲。MusicXML）・タイトル・ファイル名・テンポ・移調・パートの設定（自分のパート・パート名・ミキサー）と、オフラインで使うためのアプリ本体・読み取りエンジンをブラウザ内に保存します。サイトデータを削除すると消えます。
+- 開いた写真・画像・PDF はブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録も広告もありません。
+- 最近開いた楽譜（最大 10 曲。MusicXML）・タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と、オフラインで使うためのアプリ本体・読み取りエンジンをブラウザ内に保存します。サイトデータを削除すると消えます。
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページやファイル）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
-- Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果、パートの数、選んだパートの種類）を記録します。楽譜のタイトル・ファイル名・内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
+- Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果、メロディとコードの見つけ方、選んだハモリの種類）を記録します。楽譜のタイトル・ファイル名・内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 
 The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy is at `/sheetmusicharmonizer/privacy/` (Japanese: `/sheetmusicharmonizer/ja/privacy/`), and the operator information is at `/sheetmusicharmonizer/about/`.
 アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。プライバシーポリシーは `/sheetmusicharmonizer/ja/privacy/`、運営者情報は `/sheetmusicharmonizer/ja/about/` にあります。
@@ -88,13 +88,15 @@ public/
     omr-worker.mjs              # Web Worker: downloads and caches the engine, runs homr in Pyodide
     score-model.mjs             # MusicXML <-> editable notes (ticks, measures, staves), and back to MusicXML
     parts.mjs                   # practice parts: joins pages / groups of systems, splits voices, names the parts
-    note-names.mjs              # note names (Do Re Mi …) on your part (from Note Namer)
+    harmonize.mjs               # melody, key, chords (symbols / accompaniment / melody), harmony parts, output MusicXML
+    note-names.mjs              # note names (Do Re Mi …) on the melody and the harmony (from Note Namer)
+    samples/                    # the sample scores (public domain), written by scripts/make-samples.mjs (do not edit)
     editor.mjs                  # the piano-roll editor (canvas)
     engine/v4/                  # the reading engine, built by scripts/build-engine.py (do not edit)
       pyodide/ ort/ models/ tesseract/ homr.zip manifest.json
     vendor/                     # OpenSheetMusicDisplay and PDF.js (copied by scripts/build-engine.py)
     ja/index.html               # Japanese page, generated from index.html (do not edit)
-    guide/ learn-your-part/ faq/  # guide articles, generated from scripts/pages/ (do not edit)
+    guide/ harmony-practice/ chords/ how-it-works/ faq/  # guide articles, generated from scripts/pages/ (do not edit)
     about/ privacy/ ja/<slug>/  # info pages, generated from scripts/pages/ (do not edit)
     sitemap.xml                 # generated by scripts/build-pages.mjs (do not edit)
     sw.js                       # Service Worker (network first; engine files cache first)
@@ -106,20 +108,21 @@ engine/python/                  # the browser glue for homr (packed into engine/
 scripts/
   build-engine.py               # builds public/sheetmusicharmonizer/engine/<version>/, vendor/, THIRD_PARTY_LICENSES.md
   build-ja.mjs  build-pages.mjs  pages/   # pages/<slug>.mjs: one article or info page each (English and Japanese)
+  make-samples.mjs              # the sample scores (--check)
   update-third-party-licenses.mjs
   og-image.html  render-og-image.mjs  render-icons.mjs
 wrangler.jsonc                  # Cloudflare Workers (static assets, route ktkwmr.com/sheetmusicharmonizer*)
 CLAUDE.md                       # instructions for Claude Code
 docs/baseline-status.md         # status of the shared web app baseline items
-docs/handoff.md                 # the plan (requirements, acceptance criteria)
-tests/                          # unit tests (score-model, parts, note-names); tests/scores/: choral test scores and images
+docs/spec.md                    # the requirements (実装依頼)
+tests/                          # unit tests (score-model, parts, note-names, harmonize); tests/scores/: choral test scores and images
 ```
 
 This is the twelfth app on `ktkwmr.com`. Its Worker only serves `/sheetmusicharmonizer/*`; the domain root (`/`, `robots.txt`, the root `sitemap.xml`, and 404 for other paths) belongs to the `ktkwmr-home` Worker ([ktkwmr/ktkwmr.com](https://github.com/ktkwmr/ktkwmr.com)), so this app does not depend on any other app.
 `ktkwmr.com` の 12 本目のアプリです。この Worker は `/sheetmusicharmonizer/*` だけを配信し、ドメイン直下は `ktkwmr-home` の Worker（ktkwmr/ktkwmr.com）が持っています。
 
-When you load a script or data from a new external host, add it to the `Content-Security-Policy` in `public/_headers`, or the browser will block it. With COEP, a cross-origin script also needs CORS. Also update the privacy text.
-新しい外部サイトからスクリプトやデータを読み込むときは、`public/_headers` の CSP にそのホストを追加してください。COEP のため、別オリジンのスクリプトは CORS も必要です。プライバシーの説明も同時に直します。
+When you load a script or data from a new external host, add it to the `Content-Security-Policy` in `public/_headers`, or the browser will block it. Also update the privacy text.
+新しい外部サイトからスクリプトやデータを読み込むときは、`public/_headers` の CSP にそのホストを追加してください。プライバシーの説明も同時に直します。
 
 ## Development / 開発
 
@@ -134,7 +137,7 @@ Use `wrangler dev` rather than a plain static server: the app needs the headers 
 
 ```sh
 npm install   # once: jsdom (test only; the app has no npm dependencies)
-npm test      # unit tests of score-model.mjs, parts.mjs, note-names.mjs (tests/, with the scores in tests/fixtures/)
+npm test      # unit tests of score-model.mjs, parts.mjs, note-names.mjs, harmonize.mjs (tests/, with the scores in tests/fixtures/)
 ```
 
 The **Test** workflow runs them on every pull request and push to `main`, and checks that the generated pages are up to date. The reading engine, display, and playback are checked by hand in Chromium (see CLAUDE.md); `tests/scores/` has choral scores (Old Hundredth, public domain) as MusicXML and as images to read in the app and compare part by part.
@@ -156,13 +159,15 @@ The app is served with Cloudflare Workers static assets. With Workers Builds con
 
 ## Generated files / 生成ファイル
 
-Edit only `public/sheetmusicharmonizer/index.html`, `omr-worker.mjs`, `score-model.mjs`, `parts.mjs`, `note-names.mjs`, `editor.mjs`, `export.mjs`, `sw.js`, `engine/python/`, `scripts/`, and `tests/`. These files are generated and must not be edited by hand:
+Edit only `public/sheetmusicharmonizer/index.html`, `omr-worker.mjs`, `score-model.mjs`, `parts.mjs`, `harmonize.mjs`, `note-names.mjs`, `editor.mjs`, `export.mjs`, `sw.js`, `engine/python/`, `scripts/`, and `tests/`. These files are generated and must not be edited by hand:
 
 - `public/sheetmusicharmonizer/ja/index.html` – from `index.html` (Japanese `<head>` in `scripts/build-ja.mjs`, UI text from `I18N.ja`)
 - the guide articles, `about/`, `privacy/`, their `ja/` versions, and `sitemap.xml` – from `scripts/pages/`
 - `engine/<version>/`, `vendor/`, `THIRD_PARTY_LICENSES.md` – from `scripts/build-engine.py`
+- `samples/*.musicxml` – from `scripts/make-samples.mjs`
 
 ```sh
+node scripts/make-samples.mjs         # regenerate the sample scores
 node scripts/build-ja.mjs             # regenerate ja/index.html
 node scripts/build-pages.mjs          # regenerate the articles, info pages, and sitemap.xml
 node scripts/build-ja.mjs --check     # exit 1 if out of date (same for build-pages.mjs)
@@ -170,8 +175,8 @@ python3 scripts/build-engine.py --check  # check that every engine file is prese
 python3 scripts/build-engine.py --homr-only  # only engine/python/ changed: rebuild homr.zip and the manifest
 ```
 
-The first two run automatically on `wrangler deploy` / `wrangler dev` and on push to `main` (GitHub Actions).
-編集するのは `index.html`・`omr-worker.mjs`・`score-model.mjs`・`parts.mjs`・`note-names.mjs`・`editor.mjs`・`export.mjs`・`sw.js`・`engine/python/`・`scripts/`・`tests/` だけです。日本語ページ・情報ページ・`sitemap.xml` は生成ファイル、`engine/`・`vendor/`・`THIRD_PARTY_LICENSES.md` は `scripts/build-engine.py` が作ります。
+The first three run automatically on `wrangler deploy` / `wrangler dev` and on push to `main` (GitHub Actions).
+編集するのは `index.html`・`omr-worker.mjs`・`score-model.mjs`・`parts.mjs`・`harmonize.mjs`・`note-names.mjs`・`editor.mjs`・`export.mjs`・`sw.js`・`engine/python/`・`scripts/`・`tests/` だけです。日本語ページ・情報ページ・`sitemap.xml` は生成ファイル、`engine/`・`vendor/`・`THIRD_PARTY_LICENSES.md` は `scripts/build-engine.py` が作ります。
 
 ## Images / 画像
 
@@ -188,7 +193,9 @@ The articles have no screenshots yet. / 記事の画面写真はまだありま�
 | Slug | Article |
 |---|---|
 | `guide` | How to use the app / 使い方ガイド |
-| `learn-your-part` | How to learn your choir part / 合唱の音取りのやり方 |
+| `harmony-practice` | How to practice singing harmony / ハモリの練習のしかた |
+| `chords` | How the chords are found, and how to fix them / コードの推定と直し方 |
+| `how-it-works` | How the harmony is written / ハモリを作るしくみ |
 | `faq` | FAQ / よくある質問 |
 
 Values that the app also uses (the default tempo, the speed range, the number of files read at once) are read from `index.html` by `scripts/pages/parts.mjs`, so the articles follow the app. Article changes go through a pull request and are read on the preview URL before merging (`docs/article-review.md`).
