@@ -1,4 +1,4 @@
-# Part Practice Player 引き継ぎ資料（Claude Code向け）
+# Sheet Music Harmonizer 引き継ぎ資料（Claude Code向け）
 
 > この資料は引き継ぎ資料（2026-11-29 版）を Markdown にしたもの。実装で決めたこと・変えたことは CLAUDE.md と README に書いている。
 
@@ -6,7 +6,7 @@ Nov 29, 2026 · @Keita
 
 ## 概要
 
-Part Practice Player は、楽譜を撮影または読み込むと各パートを分けて再生し、自分のパートを大きく・他を小さく鳴らして音取り（パート練習）ができるブラウザアプリ。ktkwmr.com の12本目のアプリとして追加する。
+Sheet Music Harmonizer は、楽譜を撮影または読み込むと各パートを分けて再生し、自分のパートを大きく・他を小さく鳴らして音取り（パート練習）ができるブラウザアプリ。ktkwmr.com の12本目のアプリとして追加する。
 
 - **主な対象**：合唱団員、ママさんコーラス、学校の合唱コンクール参加者など、楽譜を読むのが得意ではない歌い手
 - **副次的な対象**：ピアノの片手練習、吹奏楽・アンサンブルのパート練習
@@ -36,9 +36,9 @@ Part Practice Player は、楽譜を撮影または読み込むと各パート�
 | データの扱い | 楽譜画像・解析結果は端末内で処理し、サーバーに送らない |
 | オフライン | 初回訪問後はオフラインで動く。ホーム画面に追加できる（PWA） |
 | 言語 | 日本語・英語。ブラウザ言語で自動切替。既存アプリと同じ `/ja/` 構成 |
-| 英語名 | Part Practice Player |
+| 英語名 | Sheet Music Harmonizer |
 | 日本語名 | パート練習プレイヤー |
-| パス | `/partpracticeplayer/`、`/partpracticeplayer/ja/` |
+| パス | `/sheetmusicharmonizer/`、`/sheetmusicharmonizer/ja/` |
 | トップページ | アプリ一覧に12本目として追加。「11 free web apps」など本数を書いている箇所も更新 |
 
 **検索対策**：名前は合唱に限定しないが、日本語ページの title・description・見出しに「合唱」「音取り」「パート練習」を入れる。例：「パート練習プレイヤー ― 合唱の楽譜を撮るだけで音取り音源に」。英語は choir part practice / learn your part を入れる。
@@ -187,13 +187,13 @@ type Note = {
 - OMR をアプリ間で共通モジュールに切り出すか、コピーして使うか
 - 解析の重さ。古い iPhone（iPhone 12 前後）で1ページ何秒かかるか
 - 歌詞の読み取りを P2 のままにするか、完全に外すか
-- アクセス解析で合唱以外の楽譜の利用が多いと分かった場合の説明文の見直し（名前は Part Practice Player で確定）
+- アクセス解析で合唱以外の楽譜の利用が多いと分かった場合の説明文の見直し（名前は Sheet Music Harmonizer で確定）
 
 ### 最初の作業手順
 
 1. リポジトリを読み、既存アプリの構成（特に Sheet Music Player と Note Namer）、共通部品、i18n、Service Worker、デプロイ方法を把握して短く報告
 2. Sheet Music Player の OMR 出力に段・声部情報があるか確認し、パート分割の実現方針を提案（ここで一度確認を取る）
-3. `/partpracticeplayer/` の雛形（日英ページ、共通ヘッダー、PWA設定）を作る
+3. `/sheetmusicharmonizer/` の雛形（日英ページ、共通ヘッダー、PWA設定）を作る
 4. MusicXML 入力で「パート分割 → パート別音量で再生」を先に完成させる（OMR の精度問題と切り離して検証できる）
 5. 画像・PDF入力をつなぎ、スマホ実機で受け入れ基準を確認
 6. P1 機能を追加し、トップページに掲載

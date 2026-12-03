@@ -1,10 +1,10 @@
-# Part Practice Player（パート練習プレイヤー）
+# Sheet Music Harmonizer（パート練習プレイヤー）
 
 Choir part practice from a photo of the score. Take a picture of a choral score (or open a PDF or MusicXML file), choose your part, and hear it louder than the others — or on its own, or everything but yours. The notes are read with optical music recognition ([homr](https://github.com/liebharc/homr)) **inside your browser**, split into parts (two voices sharing a staff become two parts; a piano accompaniment stays one part), and played with a cursor on the score.
 
 合唱の楽譜を撮るだけで、自分のパートの音取り音源に。楽譜の写真（PDF・MusicXML も可）を開いて自分のパートを選ぶと、そのパートを大きく、ほかのパートを小さく鳴らします（自分のみ・自分以外にも切り替え可）。音符の読み取り（光学楽譜認識、[homr](https://github.com/liebharc/homr)）は**ブラウザの中で**行い、パートに分けて（1 段の 2 声部は 2 つのパートに、ピアノ伴奏は 1 つのパートに）、楽譜の上のカーソルとともに再生します。
 
-**▶ https://ktkwmr.com/partpracticeplayer/** (日本語: https://ktkwmr.com/partpracticeplayer/ja/)
+**▶ https://ktkwmr.com/sheetmusicharmonizer/** (日本語: https://ktkwmr.com/sheetmusicharmonizer/ja/)
 
 Built from [Sheet Music Player](https://github.com/ktkwmr/SheetMusicPlayer) (reading engine, editor, playback) and [Note Namer](https://github.com/ktkwmr/NoteNamer) (note names). The plan is in [`docs/handoff.md`](docs/handoff.md).
 Sheet Music Player（読み取り・編集・再生）と Note Namer（音名）をもとに作っています。仕様は [`docs/handoff.md`](docs/handoff.md)。
@@ -74,16 +74,16 @@ file / photo ──► page canvas (PDF.js for PDF) ──► RGBA pixels
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページやファイル）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果、パートの数、選んだパートの種類）を記録します。楽譜のタイトル・ファイル名・内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 
-The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy is at `/partpracticeplayer/privacy/` (Japanese: `/partpracticeplayer/ja/privacy/`), and the operator information is at `/partpracticeplayer/about/`.
-アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。プライバシーポリシーは `/partpracticeplayer/ja/privacy/`、運営者情報は `/partpracticeplayer/ja/about/` にあります。
+The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy is at `/sheetmusicharmonizer/privacy/` (Japanese: `/sheetmusicharmonizer/ja/privacy/`), and the operator information is at `/sheetmusicharmonizer/about/`.
+アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。プライバシーポリシーは `/sheetmusicharmonizer/ja/privacy/`、運営者情報は `/sheetmusicharmonizer/ja/about/` にあります。
 
 ## Project structure / 構成
 
 ```
 public/
   _headers                      # security headers (CSP, Permissions-Policy)
-  404.html                      # page for unknown URLs under /partpracticeplayer/ (status 404)
-  partpracticeplayer/
+  404.html                      # page for unknown URLs under /sheetmusicharmonizer/ (status 404)
+  sheetmusicharmonizer/
     index.html                  # the app (HTML / CSS / JS, English and Japanese text)
     omr-worker.mjs              # Web Worker: downloads and caches the engine, runs homr in Pyodide
     score-model.mjs             # MusicXML <-> editable notes (ticks, measures, staves), and back to MusicXML
@@ -104,19 +104,19 @@ engine/python/                  # the browser glue for homr (packed into engine/
   smp_omr.py                    #   entry point: pixels → MusicXML (one per group of systems with the same staves), progress
   onnxruntime/__init__.py       #   the part of the onnxruntime API homr uses, on top of onnxruntime-web
 scripts/
-  build-engine.py               # builds public/partpracticeplayer/engine/<version>/, vendor/, THIRD_PARTY_LICENSES.md
+  build-engine.py               # builds public/sheetmusicharmonizer/engine/<version>/, vendor/, THIRD_PARTY_LICENSES.md
   build-ja.mjs  build-pages.mjs  pages/   # pages/<slug>.mjs: one article or info page each (English and Japanese)
   update-third-party-licenses.mjs
   og-image.html  render-og-image.mjs  render-icons.mjs
-wrangler.jsonc                  # Cloudflare Workers (static assets, route ktkwmr.com/partpracticeplayer*)
+wrangler.jsonc                  # Cloudflare Workers (static assets, route ktkwmr.com/sheetmusicharmonizer*)
 CLAUDE.md                       # instructions for Claude Code
 docs/baseline-status.md         # status of the shared web app baseline items
 docs/handoff.md                 # the plan (requirements, acceptance criteria)
 tests/                          # unit tests (score-model, parts, note-names); tests/scores/: choral test scores and images
 ```
 
-This is the twelfth app on `ktkwmr.com`. Its Worker only serves `/partpracticeplayer/*`; the domain root (`/`, `robots.txt`, the root `sitemap.xml`, and 404 for other paths) belongs to the `ktkwmr-home` Worker ([ktkwmr/ktkwmr.com](https://github.com/ktkwmr/ktkwmr.com)), so this app does not depend on any other app.
-`ktkwmr.com` の 12 本目のアプリです。この Worker は `/partpracticeplayer/*` だけを配信し、ドメイン直下は `ktkwmr-home` の Worker（ktkwmr/ktkwmr.com）が持っています。
+This is the twelfth app on `ktkwmr.com`. Its Worker only serves `/sheetmusicharmonizer/*`; the domain root (`/`, `robots.txt`, the root `sitemap.xml`, and 404 for other paths) belongs to the `ktkwmr-home` Worker ([ktkwmr/ktkwmr.com](https://github.com/ktkwmr/ktkwmr.com)), so this app does not depend on any other app.
+`ktkwmr.com` の 12 本目のアプリです。この Worker は `/sheetmusicharmonizer/*` だけを配信し、ドメイン直下は `ktkwmr-home` の Worker（ktkwmr/ktkwmr.com）が持っています。
 
 When you load a script or data from a new external host, add it to the `Content-Security-Policy` in `public/_headers`, or the browser will block it. With COEP, a cross-origin script also needs CORS. Also update the privacy text.
 新しい外部サイトからスクリプトやデータを読み込むときは、`public/_headers` の CSP にそのホストを追加してください。COEP のため、別オリジンのスクリプトは CORS も必要です。プライバシーの説明も同時に直します。
@@ -124,7 +124,7 @@ When you load a script or data from a new external host, add it to the `Content-
 ## Development / 開発
 
 ```sh
-npx wrangler dev        # http://localhost:8787/partpracticeplayer/ (also runs the generators and applies _headers)
+npx wrangler dev        # http://localhost:8787/sheetmusicharmonizer/ (also runs the generators and applies _headers)
 ```
 
 Use `wrangler dev` rather than a plain static server: the app needs the headers in `public/_headers` (CSP and the other security headers). `file://` does not work. After editing a file, restart `wrangler dev` (it keeps serving the old ETag). On Windows PowerShell, use `npx.cmd` if `npx` is blocked.
@@ -156,9 +156,9 @@ The app is served with Cloudflare Workers static assets. With Workers Builds con
 
 ## Generated files / 生成ファイル
 
-Edit only `public/partpracticeplayer/index.html`, `omr-worker.mjs`, `score-model.mjs`, `parts.mjs`, `note-names.mjs`, `editor.mjs`, `export.mjs`, `sw.js`, `engine/python/`, `scripts/`, and `tests/`. These files are generated and must not be edited by hand:
+Edit only `public/sheetmusicharmonizer/index.html`, `omr-worker.mjs`, `score-model.mjs`, `parts.mjs`, `note-names.mjs`, `editor.mjs`, `export.mjs`, `sw.js`, `engine/python/`, `scripts/`, and `tests/`. These files are generated and must not be edited by hand:
 
-- `public/partpracticeplayer/ja/index.html` – from `index.html` (Japanese `<head>` in `scripts/build-ja.mjs`, UI text from `I18N.ja`)
+- `public/sheetmusicharmonizer/ja/index.html` – from `index.html` (Japanese `<head>` in `scripts/build-ja.mjs`, UI text from `I18N.ja`)
 - the guide articles, `about/`, `privacy/`, their `ja/` versions, and `sitemap.xml` – from `scripts/pages/`
 - `engine/<version>/`, `vendor/`, `THIRD_PARTY_LICENSES.md` – from `scripts/build-engine.py`
 
@@ -196,6 +196,6 @@ Values that the app also uses (the default tempo, the speed range, the number of
 
 ## License / ライセンス
 
-[GNU Affero General Public License v3](LICENSE) © 2026 ktkwmr — the same license as [homr](https://github.com/liebharc/homr), whose code runs in the app. The libraries the app includes and their licenses are listed in [`THIRD_PARTY_LICENSES.md`](public/partpracticeplayer/THIRD_PARTY_LICENSES.md).
+[GNU Affero General Public License v3](LICENSE) © 2026 ktkwmr — the same license as [homr](https://github.com/liebharc/homr), whose code runs in the app. The libraries the app includes and their licenses are listed in [`THIRD_PARTY_LICENSES.md`](public/sheetmusicharmonizer/THIRD_PARTY_LICENSES.md).
 
-アプリの中で動く [homr](https://github.com/liebharc/homr) に合わせ、[GNU AGPL v3](LICENSE) で公開しています。同梱しているライブラリとそのライセンスは [`THIRD_PARTY_LICENSES.md`](public/partpracticeplayer/THIRD_PARTY_LICENSES.md) にあります。
+アプリの中で動く [homr](https://github.com/liebharc/homr) に合わせ、[GNU AGPL v3](LICENSE) で公開しています。同梱しているライブラリとそのライセンスは [`THIRD_PARTY_LICENSES.md`](public/sheetmusicharmonizer/THIRD_PARTY_LICENSES.md) にあります。

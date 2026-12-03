@@ -1,4 +1,4 @@
-// Unit tests for public/partpracticeplayer/note-names.mjs (note names written as lyrics).
+// Unit tests for public/sheetmusicharmonizer/note-names.mjs (note names written as lyrics).
 // Run: npm install && npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,8 +8,8 @@ import { JSDOM } from "jsdom";
 const { window } = new JSDOM("");
 globalThis.DOMParser = window.DOMParser;
 globalThis.XMLSerializer = window.XMLSerializer;
-const NN = await import("../public/partpracticeplayer/note-names.mjs");
-const SM = await import("../public/partpracticeplayer/score-model.mjs");
+const NN = await import("../public/sheetmusicharmonizer/note-names.mjs");
+const SM = await import("../public/sheetmusicharmonizer/score-model.mjs");
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 

@@ -1,14 +1,14 @@
 name: Build generated pages
 
-# Regenerates public/partpracticeplayer/ja/index.html from
-# public/partpracticeplayer/index.html, and the info pages and
-# public/partpracticeplayer/sitemap.xml from scripts/pages/, then commits the changes.
+# Regenerates public/sheetmusicharmonizer/ja/index.html from
+# public/sheetmusicharmonizer/index.html, and the info pages and
+# public/sheetmusicharmonizer/sitemap.xml from scripts/pages/, then commits the changes.
 on:
   push:
     branches: [main]
     paths:
-      - "public/partpracticeplayer/index.html"
-      - "public/partpracticeplayer/ja/index.html"
+      - "public/sheetmusicharmonizer/index.html"
+      - "public/sheetmusicharmonizer/ja/index.html"
       - "scripts/build-ja.mjs"
       - "scripts/build-pages.mjs"
       - "scripts/pages/**"
@@ -45,6 +45,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/partpracticeplayer
+          git add public/sheetmusicharmonizer
           git commit -m "生成ページ（ja/index.html・情報ページ・sitemap.xml）を再生成"
           git push

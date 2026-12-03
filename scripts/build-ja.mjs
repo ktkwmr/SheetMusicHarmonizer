@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Generates public/partpracticeplayer/ja/index.html (the Japanese page) from
-// public/partpracticeplayer/index.html, so only index.html is edited by hand.
+// Generates public/sheetmusicharmonizer/ja/index.html (the Japanese page) from
+// public/sheetmusicharmonizer/index.html, so only index.html is edited by hand.
 //
 // - <head>: lang, title, description, canonical, Open Graph, and JSON-LD are
-//   replaced with the Japanese versions below. <base href="/partpracticeplayer/">
+//   replaced with the Japanese versions below. <base href="/sheetmusicharmonizer/">
 //   is added so relative URLs (icons, manifest, sw.js, THIRD_PARTY_LICENSES.md)
-//   still point to the files in public/partpracticeplayer/.
+//   still point to the files in public/sheetmusicharmonizer/.
 // - <body>: the text of data-i18n / data-i18n-html / data-i18n-attr elements
 //   is replaced with the Japanese strings from the I18N object in index.html,
 //   so search engines see Japanese text without running JavaScript.
@@ -24,11 +24,11 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const SRC = fileURLToPath(new URL("../public/partpracticeplayer/index.html", import.meta.url));
-const OUT = fileURLToPath(new URL("../public/partpracticeplayer/ja/index.html", import.meta.url));
+const SRC = fileURLToPath(new URL("../public/sheetmusicharmonizer/index.html", import.meta.url));
+const OUT = fileURLToPath(new URL("../public/sheetmusicharmonizer/ja/index.html", import.meta.url));
 const CHECK = process.argv.includes("--check");
 
-const BASE_URL = "https://ktkwmr.com/partpracticeplayer/";
+const BASE_URL = "https://ktkwmr.com/sheetmusicharmonizer/";
 const JA_URL = BASE_URL + "ja/";
 
 // Japanese text for search results and social media shares
@@ -57,7 +57,7 @@ function replaceOnce(pattern, replacement, label) {
 
 // ---------- <head> ----------
 replaceOnce(/<html lang="en">/, '<html lang="ja" data-page-lang="ja">', "html lang");
-replaceOnce(/(<meta charset="UTF-8" \/>\n)/, '$1  <base href="/partpracticeplayer/" />\n', "base");
+replaceOnce(/(<meta charset="UTF-8" \/>\n)/, '$1  <base href="/sheetmusicharmonizer/" />\n', "base");
 replaceOnce(/<title>[^<]*<\/title>/, `<title>${escapeText(TITLE)}</title>`, "title");
 replaceOnce(/(<meta name="description" content=")[^"]*(")/, `$1${escapeAttr(DESCRIPTION)}$2`, "description");
 replaceOnce(/(<link rel="canonical" href=")[^"]*(")/, `$1${JA_URL}$2`, "canonical");
@@ -67,7 +67,7 @@ replaceOnce(/(<meta property="og:locale" content=")[^"]*(")/, "$1ja_JP$2", "og:l
 replaceOnce(/(<meta property="og:locale:alternate" content=")[^"]*(")/, "$1en_US$2", "og:locale:alternate");
 replaceOnce(/(<meta property="og:url" content=")[^"]*(")/, `$1${JA_URL}$2`, "og:url");
 replaceOnce(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escapeAttr(OG_IMAGE_ALT)}$2`, "og:image:alt");
-replaceOnce(/("url": ")https:\/\/ktkwmr\.com\/partpracticeplayer\/(")/, `$1${JA_URL}$2`, "JSON-LD url");
+replaceOnce(/("url": ")https:\/\/ktkwmr\.com\/sheetmusicharmonizer\/(")/, `$1${JA_URL}$2`, "JSON-LD url");
 replaceOnce(/("description": ")[^"]*(")/, `$1${LD_DESCRIPTION}$2`, "JSON-LD description");
 replaceOnce(/"inLanguage": "en"/, '"inLanguage": "ja"', "JSON-LD inLanguage");
 

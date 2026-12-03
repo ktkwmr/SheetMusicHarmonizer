@@ -7,10 +7,10 @@ export default {
   en: {
     title: "How to Practice Your Choir Part from a Photo of the Score (Guide)",
     heading: "How to practice your choir part from a photo of the score",
-    nav: "How to use Part Practice Player",
-    description: "Step-by-step guide to Part Practice Player: photograph a choral score (or open a PDF or MusicXML file), choose your part, hear it louder than the others, slow it down, loop the hard measures, show note names, fix reading mistakes, and save an MP3 for your choir.",
+    nav: "How to use Sheet Music Harmonizer",
+    description: "Step-by-step guide to Sheet Music Harmonizer: photograph a choral score (or open a PDF or MusicXML file), choose your part, hear it louder than the others, slow it down, loop the hard measures, show note names, fix reading mistakes, and save an MP3 for your choir.",
     body: () => `
-<p class="lead">Part Practice Player turns a photo of a choral score into a practice track for your own part. It reads the notes in your browser, sorts them into parts (soprano, alto, tenor, bass, accompaniment …), and plays your part louder than the others — or on its own, or everything except yours. It works on phones and computers, and it is free.</p>
+<p class="lead">Sheet Music Harmonizer turns a photo of a choral score into a practice track for your own part. It reads the notes in your browser, sorts them into parts (soprano, alto, tenor, bass, accompaniment …), and plays your part louder than the others — or on its own, or everything except yours. It works on phones and computers, and it is free.</p>
 
 <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
   <li><a href="#need">What you need</a></li>

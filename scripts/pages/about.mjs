@@ -1,6 +1,6 @@
 // Operator information (site information page, linked from the footer)
-const ISSUES = "https://github.com/ktkwmr/PartPracticePlayer/issues";
-const REPO = "https://github.com/ktkwmr/PartPracticePlayer";
+const ISSUES = "https://github.com/ktkwmr/SheetMusicHarmonizer/issues";
+const REPO = "https://github.com/ktkwmr/SheetMusicHarmonizer";
 const HOMR = "https://github.com/liebharc/homr";
 
 export default {
@@ -11,13 +11,13 @@ export default {
     title: "About This Site",
     heading: "About this site",
     nav: "About this site",
-    description: "Operator information for Part Practice Player: who runs the site, how to contact us, disclaimer, and copyright.",
+    description: "Operator information for Sheet Music Harmonizer: who runs the site, how to contact us, disclaimer, and copyright.",
     body: () => `
 <div class="table-wrap">
   <table class="text stack">
     <tbody>
-      <tr><th scope="row">Site name</th><td>Part Practice Player</td></tr>
-      <tr><th scope="row">URL</th><td><a href="/partpracticeplayer/">https://ktkwmr.com/partpracticeplayer/</a></td></tr>
+      <tr><th scope="row">Site name</th><td>Sheet Music Harmonizer</td></tr>
+      <tr><th scope="row">URL</th><td><a href="/sheetmusicharmonizer/">https://ktkwmr.com/sheetmusicharmonizer/</a></td></tr>
       <tr><th scope="row">Operator</th><td>ktkwmr (individual developer)</td></tr>
       <tr><th scope="row">What we offer</th><td>A free web app for choir part practice: it reads a score from a photo, image, PDF, or MusicXML file, splits it into parts, and plays your part louder than the others</td></tr>
       <tr><th scope="row">Contact</th><td><a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> / <a href="${ISSUES}" rel="noopener">GitHub Issues</a></td></tr>
@@ -53,13 +53,13 @@ export default {
     title: "運営者情報",
     heading: "運営者情報",
     nav: "運営者情報",
-    description: "Part Practice Player の運営者情報。運営者、お問い合わせ先、免責事項、著作権について。",
+    description: "Sheet Music Harmonizer の運営者情報。運営者、お問い合わせ先、免責事項、著作権について。",
     body: () => `
 <div class="table-wrap">
   <table class="text stack">
     <tbody>
-      <tr><th scope="row">サイト名</th><td>パート練習プレイヤー（Part Practice Player）</td></tr>
-      <tr><th scope="row">URL</th><td><a href="/partpracticeplayer/ja/">https://ktkwmr.com/partpracticeplayer/ja/</a></td></tr>
+      <tr><th scope="row">サイト名</th><td>パート練習プレイヤー（Sheet Music Harmonizer）</td></tr>
+      <tr><th scope="row">URL</th><td><a href="/sheetmusicharmonizer/ja/">https://ktkwmr.com/sheetmusicharmonizer/ja/</a></td></tr>
       <tr><th scope="row">運営者</th><td>ktkwmr（個人開発者）</td></tr>
       <tr><th scope="row">内容</th><td>合唱などの楽譜の写真・画像・PDF・MusicXML を読み取ってパートに分け、自分のパートを強調して再生する、音取り（パート練習）用の無料の Web アプリ</td></tr>
       <tr><th scope="row">お問い合わせ</th><td><a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> / <a href="${ISSUES}" rel="noopener">GitHub の Issues</a></td></tr>

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { escapeHtml, pagePath } from "./layout.mjs";
 
 // ---------- Values read from the app itself, so the articles never disagree with it ----------
-const APP = readFileSync(new URL("../../public/partpracticeplayer/index.html", import.meta.url), "utf8");
+const APP = readFileSync(new URL("../../public/sheetmusicharmonizer/index.html", import.meta.url), "utf8");
 function appConst(name) {
   const m = APP.match(new RegExp(`const ${name} = (\\d+);`));
   if (!m) throw new Error(`index.html: const ${name} not found`);
@@ -24,8 +24,8 @@ export const BPM_RANGE = (() => {
   return [+m[1], +m[2]];
 })();
 
-// ---------- Pictures in public/partpracticeplayer/guide/img/ (none yet: the articles have no screenshots) ----------
-const IMG = "/partpracticeplayer/guide/img/";
+// ---------- Pictures in public/sheetmusicharmonizer/guide/img/ (none yet: the articles have no screenshots) ----------
+const IMG = "/sheetmusicharmonizer/guide/img/";
 const SIZES = { app: [1280, 800], menu: [600, 450], sample: [900, 1273], photo: [360, 0] };
 
 // A screenshot of the app; name without the language, e.g. "app-start"

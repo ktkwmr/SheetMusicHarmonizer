@@ -23,7 +23,7 @@ export default {
 </ol></nav>
 
 <h2 id="track">Make a practice track</h2>
-<p>Photograph each page of your score with ${link("en", "guide", "Part Practice Player")} and choose your part. The app plays your part louder than the others, and you can change that at any moment. If the conductor gave you a MusicXML file, open it instead: it is exact. Listen once through and compare with the page; when a note sounds wrong, fix it before you learn it — unlearning a wrong note takes longer than learning the right one.</p>
+<p>Photograph each page of your score with ${link("en", "guide", "Sheet Music Harmonizer")} and choose your part. The app plays your part louder than the others, and you can change that at any moment. If the conductor gave you a MusicXML file, open it instead: it is exact. Listen once through and compare with the page; when a note sounds wrong, fix it before you learn it — unlearning a wrong note takes longer than learning the right one.</p>
 
 <h2 id="listen">Step 1: listen with your part louder</h2>
 <p>Choose <b>Mine louder</b> and listen to the whole piece two or three times while following the score. You do not need to sing yet. Notice where your part goes up and down, where it holds a long note, and where it is silent. Your part in color helps you keep your place.</p>

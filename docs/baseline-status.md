@@ -1,4 +1,4 @@
-# ベースラインの実施状況（Part Practice Player）
+# ベースラインの実施状況（Sheet Music Harmonizer）
 
 基準: WEBAPP_BASELINE.md（最終更新 2026-10-21 版）
 状態: ✅ 実装済み / ⚠️ 一部 / ❌ 未実装 / 👤 待ち（人間の作業） / — 対象外
@@ -7,10 +7,10 @@
 
 | 変数 | 値 |
 |---|---|
-| アプリ名 | Part Practice Player |
-| スラッグ | `partpracticeplayer` |
-| ドメイン | `ktkwmr.com`（12 本目のアプリ。§0 の **A**: 別 Worker + Route `ktkwmr.com/partpracticeplayer*`） |
-| リポジトリ | `ktkwmr/PartPracticePlayer`（作成済み。2026-11-29 に Sheet Music Player からコピー） |
+| アプリ名 | Sheet Music Harmonizer |
+| スラッグ | `sheetmusicharmonizer` |
+| ドメイン | `ktkwmr.com`（12 本目のアプリ。§0 の **A**: 別 Worker + Route `ktkwmr.com/sheetmusicharmonizer*`） |
+| リポジトリ | `ktkwmr/SheetMusicHarmonizer`（作成済み。2026-11-29 に Sheet Music Player からコピー） |
 | 運営者・問い合わせ | ktkwmr / GitHub Issues |
 | 言語 | en（既定）+ ja（`/ja/`） |
 | Web Analytics token | ほかのアプリと同じ |
@@ -30,7 +30,7 @@
 |---|---|---|---|
 | 2-1 | wrangler.jsonc | ✅ | `routes`・`workers_dev: false`・`preview_urls: true`・`previews: {}` |
 | 2-2 | `/` → `/<slug>/` の転送 | — | ドメイン直下は `ktkwmr/ktkwmr.com` |
-| 2-3 | 404.html | ✅ | `wrangler dev` で `/partpracticeplayer/` 以下の不明な URL が 404 になることを確認 |
+| 2-3 | 404.html | ✅ | `wrangler dev` で `/sheetmusicharmonizer/` 以下の不明な URL が 404 になることを確認 |
 | 2-4 | .gitignore | ✅ | `.engine-cache/`（エンジン作成用のダウンロード）も除外 |
 | 2-5 | .gitattributes（LF） | ✅ | |
 | 2-6 | 生成スクリプトの `--check` | ✅ | `build-ja.mjs`・`build-pages.mjs`・`build-engine.py --check`（ファイルの有無と 25MiB 以下） |
@@ -38,9 +38,9 @@
 | 2-8 | LICENSE | ✅ | AGPL-3.0（homr のライセンス本文） |
 | 2-9 | CLAUDE.md | ✅ | |
 | 2-10 | バージョン番号なし・キャッシュ名固定 | ✅ | 画面にバージョンは出さない。エンジンだけはフォルダ名でバージョン管理（`engine/v4/`、中身を変えたら上げる） |
-| 2-11 | Cloudflare に接続・ルート設定 | ✅ | 2026-11-30 に Workers Builds に接続。ルート `ktkwmr.com/partpracticeplayer*` は本番デプロイで登録（2026-12-01 に本番で開けることを確認） |
+| 2-11 | Cloudflare に接続・ルート設定 | ✅ | 2026-11-30 に Workers Builds に接続。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録（2026-12-01 に本番で開けることを確認） |
 | 2-13 | 自動デプロイの確認 | ✅ | 2026-12-01、PR #1・#2 のマージ後の本番デプロイを人が確認 |
-| 2-14 | 2 つ目以降のアプリの設定 | ✅ | sitemap は `public/partpracticeplayer/sitemap.xml`。`Sitemap:` 行は `ktkwmr/ktkwmr.com` の `robots.txt` に記載済み |
+| 2-14 | 2 つ目以降のアプリの設定 | ✅ | sitemap は `public/sheetmusicharmonizer/sitemap.xml`。`Sitemap:` 行は `ktkwmr/ktkwmr.com` の `robots.txt` に記載済み |
 | 2-15 | トップページ | — | `ktkwmr/ktkwmr.com`（ChordTransposer から分離） |
 | 2-16 | トップページへのアプリの追加 | ✅ | `ktkwmr/ktkwmr.com` の `home.mjs` に `ICON`・`APPS` を記載（2026-12-01 に ktkwmr.com #22 をマージ） |
 
@@ -51,7 +51,7 @@
 | 3-1 | manifest.json | ✅ | |
 | 3-2 | アイコン一式 | ✅ | |
 | 3-3 | PWA/iOS 用 meta | ✅ | |
-| 3-4 | sw.js（ネットワーク優先） | ✅ | 例外: 読み取りエンジン（`engine/`）はキャッシュ優先。`omr-worker.mjs` が専用のキャッシュ `partpracticeplayer-engine-<version>` に保存し、sw.js はそこから返すだけ（130MB を二重に持たない） |
+| 3-4 | sw.js（ネットワーク優先） | ✅ | 例外: 読み取りエンジン（`engine/`）はキャッシュ優先。`omr-worker.mjs` が専用のキャッシュ `sheetmusicharmonizer-engine-<version>` に保存し、sw.js はそこから返すだけ（130MB を二重に持たない） |
 | 3-5 | SW 登録 | ✅ | |
 | 3-6 | `file://` 不可の説明 | ✅ | README |
 | 3-7 | インストールの案内 | ❌ | 任意 |
@@ -143,7 +143,7 @@
 | （追加） | Zaraz + GA4（同意したときだけ） | ✅ | 実装済み（`docs/analytics.md`、ベースライン §17）。GA4 のカスタム定義（`role`・`acc`・`split`・`parts`・`voices`）は 2026-12-01 に人が登録 |
 | 12-1, 12-2 | Actions | ✅ | |
 | 13 | 公開直前の確認 | ✅ | 2026-12-01: 本番の動作・iPhone の実機・GitHub の About（Description・Website・Topics）・SNS のカード・PWA とオフラインを人が確認 |
-| 14 | Search Console など | ✅ | 2026-12-01: Search Console と Bing に `/partpracticeplayer/sitemap.xml` を送信、`/partpracticeplayer/`・`/ja/` のインデックス登録をリクエスト、AI クローラーの設定を確認。14-5 外部での紹介・14-6 検索語を見た改善はこれから |
+| 14 | Search Console など | ✅ | 2026-12-01: Search Console と Bing に `/sheetmusicharmonizer/sitemap.xml` を送信、`/sheetmusicharmonizer/`・`/ja/` のインデックス登録をリクエスト、AI クローラーの設定を確認。14-5 外部での紹介・14-6 検索語を見た改善はこれから |
 | 15 | 広告 | 🚧 | 2026-11-29: AdSense のアカウント作成（パブリッシャー ID `pub-5703073140543525`、サイト `ktkwmr.com`）。アプリの画面にだけ `adsbygoogle.js` を入れ、CSP・プライバシーの説明を更新。広告の枠（他サイトの iframe）が COEP の下では出ないので COOP/COEP を外した（エンジンは 1 スレッドなので影響なし）。形式は自動広告のアンカー広告だけ（自前の固定枠は AdSense では PC の幅 300px 以下のみ、オートリフレッシュは禁止）。`ads.txt`・確認用の meta は `ktkwmr/ktkwmr.com`。審査待ち |
 
 ## このアプリで見つかった、ベースラインに足す候補
