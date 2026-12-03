@@ -27,16 +27,40 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/guide/" />
   </url>
   <url>
-    <loc>https://ktkwmr.com/sheetmusicharmonizer/learn-your-part/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/learn-your-part/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/learn-your-part/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/learn-your-part/" />
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/harmony-practice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/harmony-practice/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/harmony-practice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/harmony-practice/" />
   </url>
   <url>
-    <loc>https://ktkwmr.com/sheetmusicharmonizer/ja/learn-your-part/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/learn-your-part/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/learn-your-part/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/learn-your-part/" />
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/ja/harmony-practice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/harmony-practice/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/harmony-practice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/harmony-practice/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/chords/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/chords/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/chords/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/chords/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/ja/chords/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/chords/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/chords/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/chords/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/how-it-works/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/sheetmusicharmonizer/ja/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/how-it-works/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/how-it-works/" />
   </url>
   <url>
     <loc>https://ktkwmr.com/sheetmusicharmonizer/faq/</loc>

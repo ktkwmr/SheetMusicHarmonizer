@@ -23,8 +23,8 @@ const UI = {
     openApp: "Open the app",
     other: { lang: "ja", label: "日本語" },
     guides: "Guides",
-    cta: "Practice your part",
-    ctaBody: "Take a photo of a choral score, choose your part, and hear it louder than the others. Free, no sign-up, phones and computers, and your music stays on your device.",
+    cta: "Add harmony to your score",
+    ctaBody: "Take a photo of a score and get a harmony part under the melody, with the chords above. Free, no sign-up, works offline, and your music stays on your device.",
     footer: "Sheet Music Harmonizer · © 2026 ktkwmr",
     source: "Source code on GitHub",
     cookies: "Cookie settings",
@@ -37,8 +37,8 @@ const UI = {
     openApp: "アプリを開く",
     other: { lang: "en", label: "English" },
     guides: "ガイド",
-    cta: "自分のパートを練習する",
-    ctaBody: "合唱の楽譜を撮って自分のパートを選ぶと、そのパートを大きく鳴らします。無料・登録不要・スマホ／PC対応、楽譜は端末の外に出ません。",
+    cta: "楽譜にハモリを付ける",
+    ctaBody: "楽譜を撮るだけで、メロディの下にハモリのパートを、上にコードを書き加えます。無料・登録不要・オフライン対応、楽譜は端末の外に出ません。",
     footer: "Sheet Music Harmonizer · © 2026 ktkwmr",
     source: "GitHub のソースコード",
     cookies: "Cookie の設定",
@@ -49,7 +49,7 @@ const UI = {
 };
 
 const MARK =
-  '<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/></svg>';
+  '<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/></svg>';
 
 const CSS = `
     :root {

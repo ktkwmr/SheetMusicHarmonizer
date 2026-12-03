@@ -1,7 +1,7 @@
 {
   "name": "Sheet Music Harmonizer",
-  "short_name": "Part Practice",
-  "description": "Choir part practice: photograph a score, choose your part, and hear it louder than the others. 合唱の楽譜を撮るだけで、自分のパートの音取り音源に",
+  "short_name": "Harmonizer",
+  "description": "Add harmony to sheet music from a photo: the melody is found, the chords are detected, and a harmony part is written. 楽譜の写真からハモリを自動作成",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

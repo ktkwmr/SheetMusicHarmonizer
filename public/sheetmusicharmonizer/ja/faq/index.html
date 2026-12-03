@@ -7,16 +7,16 @@
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="/sheetmusicharmonizer/icons/icon.svg" />
   <link rel="apple-touch-icon" href="/sheetmusicharmonizer/icons/apple-touch-icon.png" />
-  <title>よくある質問：合唱の楽譜を撮って音取り（パート練習プレイヤー） | Sheet Music Harmonizer</title>
-  <meta name="description" content="パート練習プレイヤーのよくある質問。スマホ・iPhone での利用、オフライン、プライバシー、パートの分け方（1 段の 2 声部・divisi）、音の直し方、ゆっくり再生、自分のパートのドレミ、マナーモードでの音、合唱団への MP3 の共有について。" />
+  <title>よくある質問：楽譜の写真からハモリを作る（Sheet Music Harmonizer） | Sheet Music Harmonizer</title>
+  <meta name="description" content="Sheet Music Harmonizer のよくある質問。無料・オフライン、プライバシー、スマホ、読み取れる楽譜、メロディの選び方、どのハモリを歌うか、コードと音の直し方、コードネーム、移調、MusicXML・MIDI・MP3・PDF・PNG での保存について。" />
   <link rel="canonical" href="https://ktkwmr.com/sheetmusicharmonizer/ja/faq/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/faq/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/faq/" />
   <link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/faq/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Sheet Music Harmonizer" />
-  <meta property="og:title" content="よくある質問：合唱の楽譜を撮って音取り（パート練習プレイヤー）" />
-  <meta property="og:description" content="パート練習プレイヤーのよくある質問。スマホ・iPhone での利用、オフライン、プライバシー、パートの分け方（1 段の 2 声部・divisi）、音の直し方、ゆっくり再生、自分のパートのドレミ、マナーモードでの音、合唱団への MP3 の共有について。" />
+  <meta property="og:title" content="よくある質問：楽譜の写真からハモリを作る（Sheet Music Harmonizer）" />
+  <meta property="og:description" content="Sheet Music Harmonizer のよくある質問。無料・オフライン、プライバシー、スマホ、読み取れる楽譜、メロディの選び方、どのハモリを歌うか、コードと音の直し方、コードネーム、移調、MusicXML・MIDI・MP3・PDF・PNG での保存について。" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://ktkwmr.com/sheetmusicharmonizer/ja/faq/" />
@@ -33,10 +33,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "スマホで使えますか？ iPhone は？",
+        "name": "Sheet Music Harmonizer は何ができますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。読み取りエンジンには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。読み取りには約 2GB のメモリが必要なので、古いスマホでは足りないことがあります。そのときは一度に読み取るページを減らしてください。"
+          "text": "楽譜にハモリのパートを付けます。写真・画像・PDF・MusicXML を開くと、メロディを見つけてコードを推定し、3度上・3度下・6度下（3度上と 3度下の両方で 3 声）のハモリをメロディの下に、コードを上に書き加えます。再生・コードの変更・音の移動・移調・保存ができます。使い方ガイドをご覧ください。"
         }
       },
       {
@@ -44,7 +44,7 @@
         "name": "無料ですか？ 登録は必要ですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "無料です。アカウント登録は要りません。アプリの画面に広告（Google AdSense）を表示します。"
+          "text": "無料です。アカウント登録は要らず、広告もありません。"
         }
       },
       {
@@ -52,7 +52,7 @@
         "name": "楽譜はどこかにアップロードされますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "されません。写真・画像・PDF はブラウザの中で読み取り、サーバーには送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と、タイトル・テンポ・自分のパート・ミキサーの設定）をブラウザに保存します。プライバシーポリシーもご覧ください。"
+          "text": "されません。写真・画像・PDF はブラウザの中で読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と設定）をブラウザに保存します。プライバシーポリシーもご覧ください。"
         }
       },
       {
@@ -60,31 +60,15 @@
         "name": "オフラインでも使えますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "2 回目からは使えます。初回だけ読み取りエンジン（約 130MB）をダウンロードして保存し、そのあとは接続がなくても（機内モードでも）起動・読み取り・再生ができます。ホーム画面に追加すると、アプリのように開けます。"
+          "text": "2 回目からは使えます。初回だけ読み取りエンジン（約 130MB）をダウンロードして保存し、そのあとは接続がなくても起動・読み取り・ハモリ作成・再生ができます。ホーム画面に追加すると、アプリのように開けます。"
         }
       },
       {
         "@type": "Question",
-        "name": "読み取りにはどのくらい時間がかかりますか？",
+        "name": "スマホで使えますか？ iPhone は？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "端末の性能と段の数によって、1 ページ 10〜60 秒ほどです。ピアノ伴奏付きの合唱譜は段が多いので、時間がかかるほうです。読み取りのあいだは画面が消えないようにしています。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "パートはどうやって分けているのですか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "段ごとに 1 つのパートにします。1 段に 2 声部があるとき（ソプラノとアルト、テノールとバス、2 段に書かれた讃美歌など）は上下に分けます。声部が別々に書かれていれば声部で、1 本の符尾の和音なら上の音を上のパート・下の音を下のパートにし、音が 1 つだけのところは両方のパートが歌うものとして両方に入れます。2 段のピアノはまとめて伴奏にします。パート名は楽譜の名前（Soprano、S.、ソプラノ、女声、男声など）から、読めなければ音域から推定します。✎ で変えられます。1 段の 2 声部を分けるところがいちばん間違いやすいので、自分のパートを聴いて確かめ、違う音は「編集」の「選んだ音符を移す先…」で移してください。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "自分のパートが途中で 2 つに分かれます（divisi）。",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "そのパートの段の中で、ところどころ和音になる（divisi）ときは、両方の音をそのパートに残して鳴らします。1 段を最初から最後まで 2 声部で使っているときは、2 つのパートに分けます。divisi の上の音（または下の音）だけにしたいときは、「編集」でもう一方を削除してください。"
+          "text": "使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。写真の読み取りには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します（MusicXML と見本は使えます）。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。"
         }
       },
       {
@@ -92,63 +76,87 @@
         "name": "どんな楽譜を読み取れますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "印刷された五線譜です。ピアノ伴奏のあり・なしにかかわらず合唱譜、讃美歌、ピアノ曲（右手・左手に分けます）、吹奏楽やアンサンブルの楽譜に対応しています。画像（JPEG・PNG・iPhone の HEIC など）、PDF、MusicXML を開けます。一度に 12 ファイルまで 1 曲として読み取ります。手書きの楽譜、TAB 譜、コード譜は読み取れません。コード譜なら Chord Transposer をお使いください。移調楽器（B♭ クラリネットなど）は書かれた音のまま鳴ります。"
+          "text": "五線で書かれた印刷の楽譜です。メロディだけの楽譜、歌とピアノの楽譜、ピアノ曲、合唱譜に対応しています。画像（JPEG・PNG・iPhone の HEIC など）・PDF・MusicXML を、12 ファイルまで 1 曲として開けます。手書きの楽譜・TAB 譜・コード譜は読み取れません。"
         }
       },
       {
         "@type": "Question",
-        "name": "音が違うところがあります。どう直せばいいですか？",
+        "name": "メロディに違う段が選ばれました。",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "「編集」に切り替えて、音符をドラッグで正しい高さ・長さにし、足りない音符は追加、余分な音符は削除します。「!」の付いた小節は拍の合計が合わなかった小節なので、先に確かめてください。正面から、明るい場所で、ページ全体が入るようにはっきり撮ると、間違いがかなり減ります。使い方ガイドもご覧ください。"
+          "text": "メロディの名前の横の「変更」で、正しい段を選び直してください。アプリは、1 段だけならその段、歌詞のある段、ピアノ曲なら右手のいちばん上の音、合唱譜ならいちばん上のパートを選びます。"
         }
       },
       {
         "@type": "Question",
-        "name": "ゆっくり再生できますか？ テンポが違います。",
+        "name": "「この楽譜はメロディが判別できません」と表示されます。",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "できます。−5、数字の入力、スライダー（20〜300）でテンポを下げてください。再生中でも変えられます。最初は楽譜のテンポで再生します。楽譜のテンポは 1 ページ目の上のメトロノーム記号や速度用語から読み取って、最初の小節の上に書きます。見つからないときは 120 です。読み違えていたら、好きなテンポに変えてください。"
+          "text": "音符がほとんど読み取れなかったか、メロディに使う段がほとんど和音でした。明るい場所で、楽譜の正面から、1 枚に 1 ページずつ撮り直してください。段がいくつもある楽譜なら、「変更」でほかの段を選んでみてください。"
         }
       },
       {
         "@type": "Question",
-        "name": "歌詞は表示されますか？",
+        "name": "どのハモリを選べばよいですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "写真からは歌詞を読み取れません。分ける必要のないパートだけの MusicXML を開いたときは、歌詞もそのまま表示します。1 段の 2 声部をパートに分けたときは音符を書き直すので、歌詞・スラー・強弱記号は残りません。"
+          "text": "多くの人には 3度下（下ハモ）がいちばん歌いやすいです。3度上（上ハモ）は明るく響きますが、つられやすくなります。6度下は高い声と低い声で歌うときに向いています。3声は 3度上と 3度下を一緒に書きます。「ハモリの練習のしかた」もご覧ください。"
         }
       },
       {
         "@type": "Question",
-        "name": "自分のパートにドレミを表示できますか？",
+        "name": "コードが違います。どう直せばよいですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "できます。「階名」で、自分のパートの音符の下にドレミを表示します。固定ドと移動ド（調の主音をドとする）を切り替えられ、もう一度押すと消えます。すべての音符にドレミを付けて印刷したいときは Note Namer をお使いください。"
+          "text": "「コード」のコードをタップして、候補から選ぶか入力（Am7・G/B など）してください。ハモリも書き直します。メロディだけから推定したコードは点線で表示し、いちばん直す必要が出やすいところです。「コードの推定と直し方」をご覧ください。"
         }
       },
       {
         "@type": "Question",
-        "name": "iPhone で音が出ません。",
+        "name": "楽譜に書かれたコードネームは読みますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "音量を上げてください。iPhone のメディア再生のしくみを使い、マナーモードでも音が出るようにしていますが、古い iOS では出ないことがあります。そのときはマナーモードを切ってください。カメラなどほかのアプリが音を使ったあとは、もう一度 ▶ を押してください。"
+          "text": "MusicXML なら、書かれたコードをそのまま使います。写真からは、まだ読めません（読み取りエンジンが読むのは音符で、五線の上の文字は読みません）。コードの画面で入力してください。"
         }
       },
       {
         "@type": "Question",
-        "name": "練習用の音源を合唱団の仲間に送れますか？",
+        "name": "ハモリの音を 1 つだけ変えられますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "送れます。「MP3（音声）で保存」は、聞こえているとおり（自分のパートを強調・選んだテンポ・伴奏のあり／なし）に MP3 を作るので、LINE やメール、共有フォルダで送れます。「MIDI で保存」はパートごとのトラックで、MusicXML は MuseScore などの楽譜ソフトで開けます。"
+          "text": "できます。楽譜のオレンジの音符をタップして、半音ずつ上げ下げします。ほかの音はそのままです。ハモリ全体を自分の音域に収めたいときは、「ミキサー」の「音域」を変えてください。"
         }
       },
       {
         "@type": "Question",
-        "name": "自分の音程が合っているか確かめられますか？",
+        "name": "キーを変えられますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "このアプリはパートを鳴らすためのものなので、できません。自分の歌の音程を確かめるには Karaoke Trainer をお使いください。"
+          "text": "できます。「移調」で、メロディ・ハモリ・コード名をまとめて半音ずつ動かせます。保存するファイルも移調した調になります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "メロディの音符が間違って読み取られました。",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「編集」にして、音符をドラッグして正しい高さ・長さにするか、足りない音を足し、余計な音を消してください。直した音符からハモリを書き直します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "保存・印刷はできますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "楽譜の下から、「MusicXML（楽譜）で保存」（ハモリのパートとコード入り。MuseScore などの楽譜ソフトで開けます）、「MIDI で保存」、「MP3（音声）で保存」（聞こえているとおり）、「印刷・PDFで保存」、「画像（PNG）で保存」ができます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "自分の歌声からハモリを作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "このアプリは楽譜からハモリを作ります。歌声の録音からハモリを作るなら Vocal Harmony Maker を、楽譜をそのまま再生するなら Sheet Music Player をお使いください。"
         }
       }
     ]
@@ -284,7 +292,7 @@
 <body>
   <header class="site-head">
     <div class="inner">
-      <a class="brand" href="/sheetmusicharmonizer/ja/"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/></svg><span>Sheet Music Harmonizer</span></a>
+      <a class="brand" href="/sheetmusicharmonizer/ja/"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/></svg><span>Sheet Music Harmonizer</span></a>
       <nav class="head-links" aria-label="サイト">
         <a class="lang" href="/sheetmusicharmonizer/faq/" hreflang="en" lang="en">English</a>
         <a class="btn" href="/sheetmusicharmonizer/ja/">アプリを開く</a>
@@ -294,43 +302,45 @@
   <main>
     <article>
       <h1>よくある質問</h1>
-<p class="lead">このアプリで合唱のパート練習（音取り）をするときの、よくある質問をまとめました。手順は<a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a>をご覧ください。</p>
+<p class="lead">このアプリで楽譜にハモリを付けるときの、よくある質問をまとめました。手順は<a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a>をご覧ください。</p>
 <dl class="faq">
-<dt id="phone">スマホで使えますか？ iPhone は？</dt>
-<dd><p>使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。読み取りエンジンには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。読み取りには約 2GB のメモリが必要なので、古いスマホでは足りないことがあります。そのときは一度に読み取るページを減らしてください。</p></dd>
+<dt id="what">Sheet Music Harmonizer は何ができますか？</dt>
+<dd><p>楽譜にハモリのパートを付けます。写真・画像・PDF・MusicXML を開くと、メロディを見つけてコードを推定し、3度上・3度下・6度下（3度上と 3度下の両方で 3 声）のハモリをメロディの下に、コードを上に書き加えます。再生・コードの変更・音の移動・移調・保存ができます。<a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a>をご覧ください。</p></dd>
 <dt id="free">無料ですか？ 登録は必要ですか？</dt>
-<dd><p>無料です。アカウント登録は要りません。アプリの画面に広告（Google AdSense）を表示します。</p></dd>
+<dd><p>無料です。アカウント登録は要らず、広告もありません。</p></dd>
 <dt id="upload">楽譜はどこかにアップロードされますか？</dt>
-<dd><p>されません。写真・画像・PDF はブラウザの中で読み取り、サーバーには送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と、タイトル・テンポ・自分のパート・ミキサーの設定）をブラウザに保存します。<a href="/sheetmusicharmonizer/ja/privacy/">プライバシーポリシー</a>もご覧ください。</p></dd>
+<dd><p>されません。写真・画像・PDF はブラウザの中で読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と設定）をブラウザに保存します。<a href="/sheetmusicharmonizer/ja/privacy/">プライバシーポリシー</a>もご覧ください。</p></dd>
 <dt id="offline">オフラインでも使えますか？</dt>
-<dd><p>2 回目からは使えます。初回だけ読み取りエンジン（約 130MB）をダウンロードして保存し、そのあとは接続がなくても（機内モードでも）起動・読み取り・再生ができます。ホーム画面に追加すると、アプリのように開けます。</p></dd>
-<dt id="time">読み取りにはどのくらい時間がかかりますか？</dt>
-<dd><p>端末の性能と段の数によって、1 ページ 10〜60 秒ほどです。ピアノ伴奏付きの合唱譜は段が多いので、時間がかかるほうです。読み取りのあいだは画面が消えないようにしています。</p></dd>
-<dt id="parts">パートはどうやって分けているのですか？</dt>
-<dd><p>段ごとに 1 つのパートにします。1 段に 2 声部があるとき（ソプラノとアルト、テノールとバス、2 段に書かれた讃美歌など）は上下に分けます。声部が別々に書かれていれば声部で、1 本の符尾の和音なら上の音を上のパート・下の音を下のパートにし、音が 1 つだけのところは両方のパートが歌うものとして両方に入れます。2 段のピアノはまとめて伴奏にします。パート名は楽譜の名前（Soprano、S.、ソプラノ、女声、男声など）から、読めなければ音域から推定します。✎ で変えられます。1 段の 2 声部を分けるところがいちばん間違いやすいので、自分のパートを聴いて確かめ、違う音は「編集」の「選んだ音符を移す先…」で移してください。</p></dd>
-<dt id="divisi">自分のパートが途中で 2 つに分かれます（divisi）。</dt>
-<dd><p>そのパートの段の中で、ところどころ和音になる（divisi）ときは、両方の音をそのパートに残して鳴らします。1 段を最初から最後まで 2 声部で使っているときは、2 つのパートに分けます。divisi の上の音（または下の音）だけにしたいときは、「編集」でもう一方を削除してください。</p></dd>
-<dt id="what">どんな楽譜を読み取れますか？</dt>
-<dd><p>印刷された五線譜です。ピアノ伴奏のあり・なしにかかわらず合唱譜、讃美歌、ピアノ曲（右手・左手に分けます）、吹奏楽やアンサンブルの楽譜に対応しています。画像（JPEG・PNG・iPhone の HEIC など）、PDF、MusicXML を開けます。一度に 12 ファイルまで 1 曲として読み取ります。手書きの楽譜、TAB 譜、コード譜は読み取れません。コード譜なら <a href="/chordtransposer/ja/">Chord Transposer</a> をお使いください。移調楽器（B♭ クラリネットなど）は書かれた音のまま鳴ります。</p></dd>
-<dt id="wrong">音が違うところがあります。どう直せばいいですか？</dt>
-<dd><p>「編集」に切り替えて、音符をドラッグで正しい高さ・長さにし、足りない音符は追加、余分な音符は削除します。「!」の付いた小節は拍の合計が合わなかった小節なので、先に確かめてください。正面から、明るい場所で、ページ全体が入るようにはっきり撮ると、間違いがかなり減ります。<a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a>もご覧ください。</p></dd>
-<dt id="tempo">ゆっくり再生できますか？ テンポが違います。</dt>
-<dd><p>できます。<b>−5</b>、数字の入力、スライダー（20〜300）でテンポを下げてください。再生中でも変えられます。最初は楽譜のテンポで再生します。楽譜のテンポは 1 ページ目の上のメトロノーム記号や速度用語から読み取って、最初の小節の上に書きます。見つからないときは 120 です。読み違えていたら、好きなテンポに変えてください。</p></dd>
-<dt id="lyrics">歌詞は表示されますか？</dt>
-<dd><p>写真からは歌詞を読み取れません。分ける必要のないパートだけの MusicXML を開いたときは、歌詞もそのまま表示します。1 段の 2 声部をパートに分けたときは音符を書き直すので、歌詞・スラー・強弱記号は残りません。</p></dd>
-<dt id="names">自分のパートにドレミを表示できますか？</dt>
-<dd><p>できます。「階名」で、自分のパートの音符の下にドレミを表示します。固定ドと移動ド（調の主音をドとする）を切り替えられ、もう一度押すと消えます。すべての音符にドレミを付けて印刷したいときは <a href="/notenamer/ja/">Note Namer</a> をお使いください。</p></dd>
-<dt id="silent">iPhone で音が出ません。</dt>
-<dd><p>音量を上げてください。iPhone のメディア再生のしくみを使い、マナーモードでも音が出るようにしていますが、古い iOS では出ないことがあります。そのときはマナーモードを切ってください。カメラなどほかのアプリが音を使ったあとは、もう一度 ▶ を押してください。</p></dd>
-<dt id="save">練習用の音源を合唱団の仲間に送れますか？</dt>
-<dd><p>送れます。「MP3（音声）で保存」は、聞こえているとおり（自分のパートを強調・選んだテンポ・伴奏のあり／なし）に MP3 を作るので、LINE やメール、共有フォルダで送れます。「MIDI で保存」はパートごとのトラックで、MusicXML は MuseScore などの楽譜ソフトで開けます。</p></dd>
-<dt id="pitch">自分の音程が合っているか確かめられますか？</dt>
-<dd><p>このアプリはパートを鳴らすためのものなので、できません。自分の歌の音程を確かめるには <a href="/karaoketrainer/ja/">Karaoke Trainer</a> をお使いください。</p></dd>
+<dd><p>2 回目からは使えます。初回だけ読み取りエンジン（約 130MB）をダウンロードして保存し、そのあとは接続がなくても起動・読み取り・ハモリ作成・再生ができます。ホーム画面に追加すると、アプリのように開けます。</p></dd>
+<dt id="phone">スマホで使えますか？ iPhone は？</dt>
+<dd><p>使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。写真の読み取りには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します（MusicXML と見本は使えます）。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。</p></dd>
+<dt id="scores">どんな楽譜を読み取れますか？</dt>
+<dd><p>五線で書かれた印刷の楽譜です。メロディだけの楽譜、歌とピアノの楽譜、ピアノ曲、合唱譜に対応しています。画像（JPEG・PNG・iPhone の HEIC など）・PDF・MusicXML を、12 ファイルまで 1 曲として開けます。手書きの楽譜・TAB 譜・コード譜は読み取れません。</p></dd>
+<dt id="melody">メロディに違う段が選ばれました。</dt>
+<dd><p>メロディの名前の横の「<b>変更</b>」で、正しい段を選び直してください。アプリは、1 段だけならその段、歌詞のある段、ピアノ曲なら右手のいちばん上の音、合唱譜ならいちばん上のパートを選びます。</p></dd>
+<dt id="error">「この楽譜はメロディが判別できません」と表示されます。</dt>
+<dd><p>音符がほとんど読み取れなかったか、メロディに使う段がほとんど和音でした。明るい場所で、楽譜の正面から、1 枚に 1 ページずつ撮り直してください。段がいくつもある楽譜なら、「<b>変更</b>」でほかの段を選んでみてください。</p></dd>
+<dt id="voices">どのハモリを選べばよいですか？</dt>
+<dd><p>多くの人には <b>3度下</b>（下ハモ）がいちばん歌いやすいです。<b>3度上</b>（上ハモ）は明るく響きますが、つられやすくなります。<b>6度下</b>は高い声と低い声で歌うときに向いています。<b>3声</b>は 3度上と 3度下を一緒に書きます。「<a href="/sheetmusicharmonizer/ja/harmony-practice/">ハモリの練習のしかた</a>」もご覧ください。</p></dd>
+<dt id="chords">コードが違います。どう直せばよいですか？</dt>
+<dd><p>「<b>コード</b>」のコードをタップして、候補から選ぶか入力（<code>Am7</code>・<code>G/B</code> など）してください。ハモリも書き直します。メロディだけから推定したコードは点線で表示し、いちばん直す必要が出やすいところです。「<a href="/sheetmusicharmonizer/ja/chords/">コードの推定と直し方</a>」をご覧ください。</p></dd>
+<dt id="symbols">楽譜に書かれたコードネームは読みますか？</dt>
+<dd><p>MusicXML なら、書かれたコードをそのまま使います。写真からは、まだ読めません（読み取りエンジンが読むのは音符で、五線の上の文字は読みません）。コードの画面で入力してください。</p></dd>
+<dt id="note">ハモリの音を 1 つだけ変えられますか？</dt>
+<dd><p>できます。楽譜のオレンジの音符をタップして、半音ずつ上げ下げします。ほかの音はそのままです。ハモリ全体を自分の音域に収めたいときは、「<b>ミキサー</b>」の「<b>音域</b>」を変えてください。</p></dd>
+<dt id="transpose">キーを変えられますか？</dt>
+<dd><p>できます。「<b>移調</b>」で、メロディ・ハモリ・コード名をまとめて半音ずつ動かせます。保存するファイルも移調した調になります。</p></dd>
+<dt id="wrong">メロディの音符が間違って読み取られました。</dt>
+<dd><p>「<b>編集</b>」にして、音符をドラッグして正しい高さ・長さにするか、足りない音を足し、余計な音を消してください。直した音符からハモリを書き直します。</p></dd>
+<dt id="save">保存・印刷はできますか？</dt>
+<dd><p>楽譜の下から、「<b>MusicXML（楽譜）で保存</b>」（ハモリのパートとコード入り。MuseScore などの楽譜ソフトで開けます）、「<b>MIDI で保存</b>」、「<b>MP3（音声）で保存</b>」（聞こえているとおり）、「<b>印刷・PDFで保存</b>」、「<b>画像（PNG）で保存</b>」ができます。</p></dd>
+<dt id="voice">自分の歌声からハモリを作れますか？</dt>
+<dd><p>このアプリは楽譜からハモリを作ります。歌声の録音からハモリを作るなら <a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a> を、楽譜をそのまま再生するなら <a href="/sheetmusicplayer/ja/">Sheet Music Player</a> をお使いください。</p></dd>
 </dl>
     </article>
     <aside class="cta">
-      <h2>自分のパートを練習する</h2>
-      <p>合唱の楽譜を撮って自分のパートを選ぶと、そのパートを大きく鳴らします。無料・登録不要・スマホ／PC対応、楽譜は端末の外に出ません。</p>
+      <h2>楽譜にハモリを付ける</h2>
+      <p>楽譜を撮るだけで、メロディの下にハモリのパートを、上にコードを書き加えます。無料・登録不要・オフライン対応、楽譜は端末の外に出ません。</p>
       <a class="btn" href="/sheetmusicharmonizer/ja/">アプリを開く</a>
     </aside>
   </main>
@@ -340,7 +350,9 @@
         <h2 id="guides-title">ガイド</h2>
         <ul>
           <li><a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a></li>
-          <li><a href="/sheetmusicharmonizer/ja/learn-your-part/">合唱の音取りのやり方</a></li>
+          <li><a href="/sheetmusicharmonizer/ja/harmony-practice/">ハモリの練習のしかた</a></li>
+          <li><a href="/sheetmusicharmonizer/ja/chords/">コードの推定と直し方</a></li>
+          <li><a href="/sheetmusicharmonizer/ja/how-it-works/">ハモリを作るしくみ</a></li>
           <li><a href="/sheetmusicharmonizer/ja/faq/" aria-current="page">よくある質問</a></li>
         </ul>
       </nav>
