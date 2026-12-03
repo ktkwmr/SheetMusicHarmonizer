@@ -8,27 +8,27 @@
   <meta name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Part Practice" />
+  <meta name="apple-mobile-web-app-title" content="Harmonizer" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
-  <title>合唱の楽譜を撮るだけで音取り・パート練習（無料・スマホ対応）― パート練習プレイヤー</title>
-  <meta name="description" content="合唱のパート練習（音取り）用の無料Webアプリ。楽譜を写真に撮る（PDF・MusicXMLも可）とパートに分け、自分のパートを大きく、ほかを小さく再生します。自分のパートのみ・自分以外（マイナスワン）、テンポ50〜150%、区間ループ、ドレミ表示、MP3保存。スマホ・PC対応、登録不要、楽譜はアップロードされません。" />
+  <title>Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）</title>
+  <meta name="description" content="楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下・3声のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。" />
   <link rel="canonical" href="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
   <link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/sheetmusicharmonizer/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sheet Music Harmonizer" />
-  <meta property="og:title" content="合唱の楽譜を撮るだけで音取り・パート練習（無料・スマホ対応）― パート練習プレイヤー" />
-  <meta property="og:description" content="合唱の楽譜を撮って自分のパートを選ぶと、そのパートを大きく鳴らす音取り音源に。テンポ変更・ループ・ドレミ表示も。無料・登録不要・スマホ／PC対応。" />
+  <meta property="og:title" content="Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）" />
+  <meta property="og:description" content="楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要・オフライン対応。" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
   <meta property="og:image" content="https://ktkwmr.com/sheetmusicharmonizer/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="パート練習プレイヤー：合唱譜の自分のパートを強調し、パートごとのミキサーで再生" />
+  <meta property="og:image:alt" content="Sheet Music Harmonizer：メロディの下にハモリのパートを加え、上にコードを書いた楽譜" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -36,8 +36,9 @@
     "@type": "WebApplication",
     "name": "Sheet Music Harmonizer",
     "url": "https://ktkwmr.com/sheetmusicharmonizer/ja/",
-    "description": "合唱などの楽譜の写真・画像・PDF・MusicXMLを読み取ってパートに分け、自分のパートを強調して再生する、音取り（パート練習）用のWebアプリ。",
+    "description": "楽譜の写真・画像・PDF・MusicXMLを読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えるWebアプリ。再生・編集・移調・保存ができます。",
     "applicationCategory": "MultimediaApplication",
+    "keywords": "ハモリ, ハモリ 作成, 楽譜 ハモリ, コード 推定, ハーモニー, 無料, 登録不要, オフライン",
     "inLanguage": "ja",
     "operatingSystem": "Any",
     "browserRequirements": "Requires WebAssembly JavaScript Promise Integration (Chrome or Edge 137 or later, Safari 27 or later; Firefox 153 or later untested). Tested on Chrome and Edge on a computer, Safari on iPhone, and Chrome on Android",
@@ -54,6 +55,8 @@
       --error: #b91c1c;
       /* The playback cursor on the staff: the only colour in the app, so it is easy to follow */
       --cursor: #2563eb; --cursor-fill: rgba(37, 99, 235, .14);
+      /* The harmony parts (orange; the melody is blue) */
+      --harm: #c2410c; --harm-ink: #9a3412;
       --paper-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 20px rgba(0,0,0,.08);
       --shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
       --radius: 8px; --ctl-h: 34px;
@@ -250,6 +253,51 @@
     .pick-item .ren { flex: none; width: 44px; height: 52px; padding: 0; }
     .pick .linkish { align-self: flex-start; }
     .error a, .warn a { color: inherit; }
+    /* Samples, melody, harmony voices, chords */
+    .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+    .samples .lbl { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+    .harm { margin: 12px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .mel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: var(--radius); background: var(--cursor-fill); }
+    .mel-row b { color: var(--cursor); }
+    .mel-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cursor); flex: none; }
+    .mel-row .linkish { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .harm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+    .harm-row .lbl, .ch-head .lbl { font-weight: 700; }
+    .harm-row .chip[aria-pressed="true"] { background: var(--harm); border-color: var(--harm); color: #fff; }
+    .chords { display: flex; flex-direction: column; gap: 6px; }
+    .ch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .ch-src { color: var(--muted); font-size: 12px; }
+    .ch-src.guess { color: var(--harm-ink); font-weight: 600; }
+    .ch-list { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .ch-bar { display: inline-flex; align-items: center; gap: 2px; padding-right: 6px; border-right: 1px solid var(--line-strong); }
+    .ch-bar i { font-style: normal; font-size: 10px; color: var(--subtle); margin-right: 2px; font-variant-numeric: tabular-nums; }
+    .ch-chip { min-width: 40px; height: 32px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer; font-family: var(--sans); }
+    .ch-chip.edited { border-color: var(--harm); color: var(--harm-ink); }
+    .ch-chip.now { background: var(--cursor-fill); border-color: var(--cursor); }
+    .guessed .ch-chip { border-style: dashed; }
+    @media (hover: hover) { .ch-chip:hover { border-color: var(--ink); } }
+    .chord .ch-cands { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chord .ch-cands .chip { min-width: 52px; font-weight: 700; }
+    .chord .ch-cands .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .ch-type { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+    .ch-type input { height: 40px; font-size: 16px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--ink); background: var(--paper); }
+    .chord .dlg-actions { flex-wrap: wrap; }
+    .nt-btns { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 8px 0; }
+    .nt-btns .chip { height: 44px; min-width: 72px; }
+    .nt-name { min-width: 56px; text-align: center; font-size: 20px; }
+    #score .hnote { cursor: pointer; }
+    .mx-row.melody .nm { color: var(--cursor); }
+    .mx-row.harmony .nm { color: var(--harm-ink); }
+    .mx-range { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding-bottom: 4px; }
+    .mx-range select { height: 28px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); font-size: 12px; }
+    /* Print / PDF: only the score */
+    @media print {
+      body > *:not(main), .canvas > *:not(.layout), .layout > aside, .player-bar, .harm, .pick, .warn, .actions, .keys, .title-row, #playhead, .empty, .edit-wrap, .loop-box { display: none !important; }
+      body, .canvas, .panel { background: #fff !important; box-shadow: none !important; border: 0 !important; }
+      .layout { display: block !important; } .panel.out { margin: 0 !important; }
+      .print-title { display: block !important; font-size: 16pt; font-weight: 700; margin: 0 0 8pt; }
+    }
+    .print-title { display: none; }
     .tr-val { min-width: 2.6em; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 13px; }
     .loop-info { font-size: 12px; color: var(--muted); }
     .practice .grp:has(> .loop-info:empty) { display: none; }
@@ -375,15 +423,13 @@
 <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent in Zaraz's banner
      ("Auto-inject script" is off in the Zaraz settings, so it is loaded here). See usage-events.js -->
 <script src="/cdn-cgi/zaraz/i.js" referrerpolicy="origin"></script>
-<!-- Google AdSense (the anchor ad at the bottom of the app; Auto ads are set in the AdSense account) -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5703073140543525" crossorigin="anonymous"></script>
 <script src="/sheetmusicharmonizer/usage-events.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="toolbar">
       <h1 class="brand">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/></svg>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M5 9h18M5 13h18M5 17h18M5 21h18" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M17.6 8.6v6.4M17.6 12.6v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="15.2" cy="15" rx="2.6" ry="2" transform="rotate(-20 15.2 15)" fill="#fff"/><ellipse cx="15.2" cy="19" rx="2.6" ry="2" transform="rotate(-20 15.2 19)" fill="#fff" fill-opacity=".6"/></svg>
         <span>Sheet Music Harmonizer</span>
       </h1>
       <div class="end">
@@ -395,19 +441,26 @@
   </header>
 
   <main class="canvas">
-    <p class="intro" data-i18n="intro">合唱のパート練習（音取り）に。楽譜を写真に撮る（PDF・MusicXML も可）と、パートごとに分けて再生します。自分のパートを選ぶと大きく、ほかのパートを小さく鳴らせるほか、自分のパートだけ・自分以外（マイナスワン）にも切り替えられます。テンポを落としたり、難しい小節をくり返したり、自分のパートにドレミを表示したりもできます。スマホ・PC対応。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要です。</p>
+    <p class="intro" data-i18n="intro">楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下・3声）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要・オフライン対応です。</p>
     <div class="layout">
       <aside class="panel" aria-label="楽譜を開く" data-i18n-attr="aria-label:open">
         <div class="panel-head"><span data-i18n="open">楽譜を開く</span></div>
         <div class="panel-body">
           <div class="drop" id="drop">
             <div class="stack">
-              <button type="button" class="big" id="fileBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.8h7.5L16 7.3v9.9H4z"></path><path d="M11.3 2.8v4.6H16"></path></svg><span id="pickLabel" data-i18n="pick">ファイルを選ぶ</span></button>
-              <button type="button" class="big secondary" id="camBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h3l1.6-2.2h5.8l1.6 2.2h3v9.7h-15z"></path><circle cx="10" cy="11" r="3.1"></circle></svg><span data-i18n="camera">写真を撮る</span></button>
+              <button type="button" class="big" id="fileBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.8h7.5L16 7.3v9.9H4z"></path><path d="M11.3 2.8v4.6H16"></path></svg><span id="pickLabel" data-i18n="pick">楽譜を撮影・選択</span></button>
+              <button type="button" class="big secondary" id="camBtn" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h3l1.6-2.2h5.8l1.6 2.2h3v9.7h-15z"></path><circle cx="10" cy="11" r="3.1"></circle></svg><span data-i18n="camera">写真を撮る</span></button>
             </div>
-            <p data-i18n="drop">またはここにファイルをドロップ・画像（JPEG・PNGなど）・PDF・MusicXMLに対応</p>
+            <p data-i18n="drop">またはここにファイルをドロップ・写真や画像（JPEG・PNG・HEICなど）・PDF・MusicXMLに対応</p>
             <input type="file" id="fileInput" multiple hidden>
             <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+          </div>
+
+          <div class="samples" id="samples">
+            <span class="lbl" data-i18n="sample">楽譜が手元にないときは、見本で試せます：</span>
+            <button type="button" class="chip" data-sample="twinkle" data-i18n="sample.twinkle">メロディだけ（きらきら星）</button>
+            <button type="button" class="chip" data-sample="amazing-grace" data-i18n="sample.grace">歌＋ピアノ（アメイジング・グレイス）</button>
+            <button type="button" class="chip" data-sample="old-hundredth" data-i18n="sample.choir">混声四部（オールド・ハンドレッド）</button>
           </div>
 
           <div class="queue" id="queue" hidden>
@@ -435,9 +488,9 @@
           </div>
 
           <p class="note" id="firstNote" data-i18n-html="first">初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。</p>
-          <ul class="steps" data-i18n-html="tips"><li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。ページは順番に追加します。</li>
+          <ul class="steps" data-i18n-html="tips"><li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。1枚の写真に1ページずつ、順番に追加します。</li>
             <li>印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</li>
-            <li>読み取り結果には間違いが含まれることがあります。自分のパートを聴きながら確かめ、「編集」で直してください。</li></ul>
+            <li>読み取り結果には間違いが含まれることがあります。メロディとコードを聴きながら確かめ、楽譜の上や「編集」で直してください。</li></ul>
         </div>
       </aside>
 
@@ -470,12 +523,11 @@
           </div>
           <div class="grp"><span class="loop-info" id="loopInfo"></span></div>
           <div class="mix" id="mixGrp" hidden>
-            <button type="button" class="chip mine-btn" id="mineBtn"><span class="lbl" data-i18n="mine">自分のパート：</span><b id="mineName"></b></button>
-            <div class="seg" role="group" id="presets" aria-label="パートの聞こえ方" data-i18n-attr="aria-label:preset.label">
-              <button type="button" class="chip" data-preset="emph" aria-pressed="true" data-i18n="preset.emph">自分を強調</button>
-              <button type="button" class="chip" data-preset="only" aria-pressed="false" data-i18n="preset.only">自分のみ</button>
-              <button type="button" class="chip" data-preset="minus" aria-pressed="false" data-i18n="preset.minus">自分以外</button>
-              <button type="button" class="chip" data-preset="all" aria-pressed="false" data-i18n="preset.all">全体</button>
+            <div class="seg" role="group" id="presets" aria-label="聞こえ方" data-i18n-attr="aria-label:preset.label">
+              <button type="button" class="chip" data-preset="all" aria-pressed="true" data-i18n="preset.all">全体</button>
+              <button type="button" class="chip" data-preset="harm" aria-pressed="false" data-i18n="preset.harm">ハモリを強調</button>
+              <button type="button" class="chip" data-preset="honly" aria-pressed="false" data-i18n="preset.honly">ハモリだけ</button>
+              <button type="button" class="chip" data-preset="minus" aria-pressed="false" data-i18n="preset.minus">ハモリなし</button>
             </div>
             <button type="button" class="chip toggle" id="accBtn" aria-pressed="true" hidden data-i18n="acc">伴奏</button>
             <button type="button" class="chip" id="mixBtn" aria-expanded="false" aria-controls="mixer" data-i18n="mixer">ミキサー</button>
@@ -490,11 +542,27 @@
           </div>
         </div>
         </div>
+        <div class="harm" id="harmBar" hidden>
+          <div class="mel-row" id="melRow"><span class="mel-dot" aria-hidden="true"></span><span id="melText"></span><button type="button" class="linkish" id="melChange" data-i18n="mel.change">変更</button></div>
+          <div class="harm-row">
+            <span class="lbl" id="harmLbl" data-i18n="harm.label">ハモリ</span>
+            <div class="seg" role="group" aria-labelledby="harmLbl">
+              <button type="button" class="chip" data-voice="up3" aria-pressed="false" data-i18n="harm.up3">3度上</button>
+              <button type="button" class="chip" data-voice="down3" aria-pressed="false" data-i18n="harm.down3">3度下</button>
+              <button type="button" class="chip" data-voice="down6" aria-pressed="false" data-i18n="harm.down6">6度下</button>
+              <button type="button" class="chip" data-voice="trio" aria-pressed="false" data-i18n="harm.trio">3声（上＋下）</button>
+            </div>
+          </div>
+          <div class="chords" id="chordBox">
+            <div class="ch-head"><span class="lbl" data-i18n="ch.label">コード</span><span class="ch-src" id="chordSrc"></span><button type="button" class="linkish" id="chordReset" hidden data-i18n="ch.resetAll">コードの変更をすべて戻す</button></div>
+            <div class="ch-list" id="chordList"></div>
+            <p class="hint" id="chordHint" data-i18n="ch.hint">コードをタップすると変えられ、ハモリも書き直します。楽譜のオレンジのハモリの音符をタップすると、音を動かせます。</p>
+          </div>
+        </div>
         <div class="pick" id="pickPanel" hidden>
-          <h2 data-i18n="pick.title">あなたのパートは？</h2>
+          <h2 data-i18n="mel.title">どの段をメロディにしますか？</h2>
           <div class="pick-grid" id="pickGrid"></div>
-          <p class="hint" data-i18n="pick.hint">選んだパートを大きく鳴らし、楽譜に色を付けます。パート名は楽譜から推定しています。違うときは ✎ で名前を変えられます。パートはあとからでも選び直せます。</p>
-          <button type="button" class="linkish" id="pickNone" data-i18n="pick.none">パートを選ばずに全体を聴く</button>
+          <p class="hint" data-i18n="mel.hint">選んだ段にハモリを付けます。ほかの段はコードを推定するのに使います。</p>
         </div>
         <div class="warn" id="pageWarn" hidden></div>
         <div class="title-row" id="titleRow" hidden><input id="titleInput" class="title-input" type="text" maxlength="200" aria-label="タイトル" data-i18n-attr="aria-label:title.aria;title:title.hint" title="クリックで名前を変更" enterkeyhint="done" autocomplete="off"></div>
@@ -503,7 +571,7 @@
           <div id="playhead" hidden></div>
           <div class="empty" id="empty">
             <svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14h112M4 24h112M4 34h112M4 44h112M4 54h112"></path><path d="M44 44V10M76 34V4" stroke-width="2.4"></path><ellipse cx="38" cy="45" rx="7" ry="5" transform="rotate(-20 38 45)" fill="currentColor"></ellipse><ellipse cx="70" cy="35" rx="7" ry="5" transform="rotate(-20 70 35)" fill="currentColor"></ellipse></svg>
-            <p data-i18n="empty">読み込んだ楽譜がここに表示され、自分のパートに色が付きます。音符をクリックすると、そこにカーソルを移動します。</p>
+            <p data-i18n="empty">読み込んだ楽譜がここに表示されます。メロディは青、その下に加えたハモリはオレンジで、コードは楽譜の上に書きます。音符をクリックすると、そこにカーソルを移動します。</p>
           </div>
         </div>
         <div class="edit-wrap" id="editWrap" hidden></div>
@@ -514,8 +582,8 @@
           <button type="button" class="big secondary" id="actMidi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"></rect><path d="M6.5 4v12M10 4v12M13.5 4v12"></path><path d="M5.3 4h2.4v6H5.3zM8.8 4h2.4v6H8.8zM12.3 4h2.4v6h-2.4z" fill="currentColor" stroke="none"></path></svg><span data-i18n="act.midi">MIDI で保存</span></button>
           <div class="act-more">
             <button type="button" class="linkish" id="actXml" data-i18n="act.xml">MusicXML（楽譜）で保存</button>
-            <!-- Another app on ktkwmr.com that writes the note names under every note (a link only; nothing is passed to it) -->
-            <a class="linkish ext-link" id="actNames" href="https://ktkwmr.com/notenamer/ja/" target="_blank" rel="noopener" data-i18n-attr="href:names.url"><span data-i18n="ex.names">楽譜にドレミを表記（Note Namer）</span><svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5"></path><path d="M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"></path></svg></a>
+            <button type="button" class="linkish" id="actPdf" data-i18n="act.pdf">印刷・PDFで保存</button>
+            <button type="button" class="linkish" id="actPng" data-i18n="act.png">画像（PNG）で保存</button>
           </div>
         </div>
         <p class="keys" id="keys" data-i18n-html="keys"><kbd>Space</kbd> 再生/一時停止　<kbd>Home</kbd> 停止（最初に戻る）　<kbd>↑</kbd><kbd>↓</kbd> テンポ ±1（<kbd>Shift</kbd>で±5）　音符をクリックでカーソルを移動</p>
@@ -524,8 +592,8 @@
     <div class="foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span id="saveState" data-i18n="foot">楽譜はこの端末の中で読み取り、アップロードはしません。最近開いた楽譜はこのブラウザに保存されます。</span></div>
     <!-- 関連アプリへのリンク（2 つ。同じタブ・同じ言語のページへ。定義の正本は ktkwmr/webapp-baseline の related-apps.json） -->
     <nav class="related" aria-label="関連アプリ" data-i18n-attr="aria-label:rel.label">
-      <a href="/sheetmusicplayer/ja/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">楽譜全体をそのまま再生</b><small>Sheet Music Player</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-      <a href="/karaoketrainer/ja/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">音取りのあとで音程をチェック</b><small>Karaoke Trainer</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+      <a href="/vocalharmonymaker/ja/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">自分の声でハモリを作るなら</b><small>Vocal Harmony Maker</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+      <a href="/sheetmusicplayer/ja/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">楽譜をそのまま再生するなら</b><small>Sheet Music Player</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
     </nav>
   </main>
 
@@ -535,7 +603,9 @@
       <nav aria-labelledby="footGuides">
         <h2 id="footGuides" data-i18n="foot.guidesTitle">ガイド</h2>
         <ul data-i18n-html="foot.guides"><li><a href="/sheetmusicharmonizer/ja/guide/" target="_blank" rel="noopener">使い方ガイド</a></li>
-<li><a href="/sheetmusicharmonizer/ja/learn-your-part/" target="_blank" rel="noopener">合唱の音取りのやり方</a></li>
+<li><a href="/sheetmusicharmonizer/ja/harmony-practice/" target="_blank" rel="noopener">ハモリの練習のしかた</a></li>
+<li><a href="/sheetmusicharmonizer/ja/chords/" target="_blank" rel="noopener">コードの推定と直し方</a></li>
+<li><a href="/sheetmusicharmonizer/ja/how-it-works/" target="_blank" rel="noopener">ハモリを作るしくみ</a></li>
 <li><a href="/sheetmusicharmonizer/ja/faq/" target="_blank" rel="noopener">よくある質問</a></li></ul>
       </nav>
       <p class="meta" data-i18n-html="foot.meta"><span>Sheet Music Harmonizer · © 2026 ktkwmr</span>
@@ -558,6 +628,33 @@
     </div>
   </dialog>
 
+  <dialog class="msg chord" id="chordDlg" tabindex="-1" aria-labelledby="chordTitle">
+    <h2 id="chordTitle"></h2>
+    <p class="hint" id="chordNow"></p>
+    <div class="ch-cands" id="chordCands" role="group" aria-label="候補" data-i18n-attr="aria-label:ch.cands"></div>
+    <label class="ch-type"><span data-i18n="ch.input">または入力（C、Am7、G/B、F#m7-5 など）</span><input id="chordInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+    <p class="error" id="chordErr" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="chip" id="chordSplit" data-i18n="ch.split">2つに分ける</button>
+      <button type="button" class="chip" id="chordUndo" data-i18n="ch.undo">推定に戻す</button>
+      <button type="button" class="chip" id="chordCancel" data-i18n="cancel">キャンセル</button>
+      <button type="button" class="primary" id="chordOk" data-i18n="ch.apply">決定</button>
+    </div>
+  </dialog>
+
+  <dialog class="msg note-dlg" id="noteDlg" tabindex="-1" aria-labelledby="noteTitle">
+    <h2 id="noteTitle"></h2>
+    <div class="nt-btns">
+      <button type="button" class="chip mono" id="noteDown" aria-label="半音下げる" data-i18n-attr="aria-label:nt.down">▼ −1</button>
+      <b class="nt-name" id="noteName" aria-live="polite"></b>
+      <button type="button" class="chip mono" id="noteUp" aria-label="半音上げる" data-i18n-attr="aria-label:nt.up">▲ +1</button>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="chip" id="noteReset" data-i18n="nt.reset">自動の音に戻す</button>
+      <button type="button" class="primary" id="noteClose" data-i18n="close">閉じる</button>
+    </div>
+  </dialog>
+
   <dialog class="msg preview" id="previewDlg" tabindex="-1" aria-labelledby="previewTitle">
     <h2 id="previewTitle"></h2>
     <div class="preview-img"><img id="previewImg" alt=""></div>
@@ -567,13 +664,13 @@
   <dialog class="msg help" id="helpDlg" tabindex="-1" aria-labelledby="helpTitle">
     <h2 id="helpTitle" data-i18n="menu.help">使い方</h2>
     <div class="help-body">
-      <ol class="help-list" data-i18n-html="help.body"><li><b>楽譜を読み込む</b> – 「写真を撮る」でページを撮る（画像・PDFを選ぶ、ドロップでも可）と一覧に並ぶので、「楽譜を読み取る」を押します。ページは順番に追加してください。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。読み取りには、端末の性能によって1ページ10秒〜1分ほどかかります。スマホ・PCのどちらでも使えます。</li>
-        <li><b>自分のパートを選ぶ</b> – 楽譜をパート（ソプラノ・アルト・テノール・バス・伴奏など）に分けます。1段に2声部が書かれた楽譜も上下に分けます。自分のパートをタップしてください。✎ で名前を変えられます。あとから「自分のパート」で選び直せます。</li>
-        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。カーソルが楽譜の上を進み、自分のパートに色が付きます。音符をクリックすると、そこから再生します。</li>
-        <li><b>パートの聞こえ方</b> – 「自分を強調」「自分のみ」「自分以外」（ほかのパートに合わせて自分のパートを歌う）「全体」を切り替えます。「伴奏」でピアノ伴奏のあり・なし、「ミキサー」でパートごとの音量・音色（ピアノ・オルガン・フルート・やわらかい声）・消音・ソロを設定できます。</li>
-        <li><b>テンポ・ループ・階名</b> – −5／+5・数字・スライダーでテンポを変えられます（楽譜のテンポは最初の小節の上に書きます）。「ループ」は楽譜でタップした小節をくり返します。「階名」で自分のパートにドレミ（固定ド・移動ド）を表示します。メトロノーム・カウントイン・移調もあります。</li>
-        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。違うパートに入った音符は、選んでから「選んだ音符を移す先…」で移します。</li>
-        <li><b>保存・共有</b> – 聞こえているとおりの MP3（自分のパートを強調した音源を合唱団の仲間に送るなど）、MIDI、MusicXML で保存できます。最近開いた10曲は、選んだパートやミキサーの設定と一緒に「最近の楽譜」に残ります。</li></ol>
+      <ol class="help-list" data-i18n-html="help.body"><li><b>楽譜を読み込む</b> – 「楽譜を撮影・選択」で、写真・画像（HEIC も可）・PDF（全ページ）・MusicXML を選びます。ページは順番に追加し（ドラッグで並べ替え）、「楽譜を読み取る」を押します。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。楽譜がなければ見本で試せます。</li>
+        <li><b>メロディ</b> – アプリが選びます。1段だけならその段、歌とピアノなら歌詞のある段、ピアノだけなら右手のいちばん上の音、合唱譜ならいちばん上のパートです。どの段を使うかを表示するので、違うときは「変更」で選び直します。</li>
+        <li><b>ハモリ</b> – 3度上・3度下・6度下・3声から選びます（いくつでも同時に）。メロディの下にオレンジで、メロディと同じリズム・歌詞で書きます。メロディにいちばん近いコードの音を使い、経過音は音階に沿わせ、同じ音・2度・大きな跳躍を避けます。オレンジの音符をタップすると半音ずつ動かせます。</li>
+        <li><b>コード</b> – 楽譜にコードが書かれていればそれを、なければ伴奏から、伴奏もなければメロディから推定します（このときは点線で表示します。確かめてください）。コードをタップすると候補から選ぶか入力でき、ハモリも書き直します。</li>
+        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。「全体」「ハモリを強調」「ハモリだけ」「ハモリなし」（メロディに合わせてハモリを歌う）を切り替えます。「ミキサー」でパートごとの音量・音色・消音・ソロと、ハモリの音域を設定できます。テンポ・ループ・メトロノーム・カウントイン・階名・移調（音符とコード名を一緒に）もあります。</li>
+        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。直した音符からハモリを書き直します。</li>
+        <li><b>保存・共有</b> – ハモリとコードを書き込んだ楽譜を MusicXML、MIDI、聞こえているとおりの MP3、PDF（印刷）、PNG 画像で保存できます。最近開いた10曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</li></ol>
       <p class="help-more" data-i18n-html="help.more">詳しくは：<a href="/sheetmusicharmonizer/ja/guide/" target="_blank" rel="noopener">使い方ガイド</a>・<a href="/sheetmusicharmonizer/ja/learn-your-part/" target="_blank" rel="noopener">合唱の音取りのやり方</a>・<a href="/sheetmusicharmonizer/ja/faq/" target="_blank" rel="noopener">よくある質問</a></p>
     </div>
     <div class="dlg-actions">
@@ -584,11 +681,10 @@
   <dialog class="msg help" id="privacyDlg" tabindex="-1" aria-labelledby="privacyTitle">
     <h2 id="privacyTitle" data-i18n="menu.privacy">プライバシー</h2>
     <div class="help-body">
-      <ul class="help-list" data-i18n-html="privacy.body"><li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、サーバーに送ることはありません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>
-        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・パートの設定（自分のパート・パート名・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>
+      <ul class="help-list" data-i18n-html="privacy.body"><li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>
+        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>
         <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>
-        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・5 パート」など）、選んだパートの種類（「歌」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>
-        <li><b>広告</b> – アプリの画面に Google AdSense の広告を表示します。Google などの広告配信事業者は Cookie を使い、本サイトやほかのサイトへのアクセス情報に基づいて広告を表示することがあります。パーソナライズ広告は <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google の広告設定</a>（または <a href="https://www.aboutads.info/" target="_blank" rel="noopener">aboutads.info</a>）で無効にできます。楽譜の内容が広告配信事業者に送られることはありません。</li>
+        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>
         <li><b>お問い合わせ</b> – ご質問・ご意見は <a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> か <a href="https://github.com/ktkwmr/SheetMusicHarmonizer/issues" target="_blank" rel="noopener">GitHub の Issues</a> へ。</li>
         <li><b>詳しくは</b> – <a href="/sheetmusicharmonizer/ja/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>と<a href="/sheetmusicharmonizer/ja/about/" target="_blank" rel="noopener">運営者情報</a>をご覧ください。</li></ul>
     </div>
@@ -619,15 +715,65 @@
       // ---------- English / Japanese ----------
       const I18N = {
         en: {
+          "sample": "No score at hand? Try a sample:",
+          "sample.twinkle": "Melody only (Twinkle, Twinkle)",
+          "sample.grace": "Song + piano (Amazing Grace)",
+          "sample.choir": "Choir, 4 parts (Old Hundredth)",
+          "preset.harm": "Harmony louder",
+          "preset.honly": "Harmony only",
+          "mel.use": "Melody: <b>{name}</b> — the harmony is written for this staff.",
+          "mel.use1": "Melody: <b>{name}</b> — the harmony is written for it.",
+          "mel.none": "No melody was found.",
+          "mel.change": "Change",
+          "mel.title": "Which staff is the melody?",
+          "mel.hint": "The harmony is written for the staff you choose. The other staves are used to work out the chords.",
+          "mel.empty": "almost no notes",
+          "mel.chordy": "mostly chords",
+          "mel.lyrics": "with lyrics",
+          "harm.label": "Harmony",
+          "harm.up3": "3rd above",
+          "harm.down3": "3rd below",
+          "harm.down6": "6th below",
+          "harm.trio": "3 voices (above + below)",
+          "harm.name.up3": "Harmony (3rd above)",
+          "harm.name.down3": "Harmony (3rd below)",
+          "harm.name.down6": "Harmony (6th below)",
+          "ch.label": "Chords",
+          "ch.src.symbols": "from the chord symbols in the score",
+          "ch.src.accompaniment": "worked out from the accompaniment",
+          "ch.src.melody": "guessed from the melody alone — please check them",
+          "ch.hint": "Tap a chord to change it; the harmony follows. Tap an orange harmony note on the score to move it.",
+          "ch.hint.guess": "There is no accompaniment, so these chords are a guess. Tap any chord that sounds wrong and choose another; the harmony follows.",
+          "ch.resetAll": "Undo all chord changes",
+          "ch.resetAll.confirm": "Go back to the chords the app found?",
+          "ch.aria": "Measure {m}: {name}. Tap to change",
+          "ch.none": "no chord",
+          "ch.title": "Chord in measure {m}",
+          "ch.now": "Now: {name}",
+          "ch.cands": "Suggestions",
+          "ch.input": "Or type a chord (C, Am7, G/B, F#m7-5 …)",
+          "ch.split": "Split in two",
+          "ch.undo": "Back to the estimate",
+          "ch.apply": "Apply",
+          "ch.bad": "This chord name was not understood. Try C, Am, G7, Fmaj7, Bdim, Dsus4, or N.C. (no chord).",
+          "nt.title": "Move a note of {name}",
+          "nt.up": "Up a semitone",
+          "nt.down": "Down a semitone",
+          "nt.reset": "Back to the automatic note",
+          "act.pdf": "Print / save as PDF",
+          "act.png": "Save as images (PNG)",
+          "err.png": "The images could not be made in this browser. Try “Print / save as PDF”.",
+          "err.melody": "<b>The melody could not be found in this score.</b>",
+          "err.melody.few": "Almost no notes were read.",
+          "err.melody.chords": "The staff used as the melody is mostly chords.",
+          "err.melody.tips": "Try again with a brighter photo, taken straight on, with one page per photo.",
+          "err.melody.change": "Or choose another staff with “Change”.",
+          "st.melody": "Finding the melody, the chords, and the harmony…",
+          "mx.range": "Range",
+          "mx.range.lo": "Lowest note of {name}",
+          "mx.range.hi": "Highest note of {name}",
           "settings": "Settings",
-          "warn.split": "The parts were sorted out from the score. If a note sounds in the wrong part, fix it in “Edit” (select the notes, then “Move selected notes to…”).",
-          "warn.onepart": "This score has one part, so it is played as it is. To simply hear a score, <a href=\"/sheetmusicplayer/\" target=\"_blank\" rel=\"noopener\">Sheet Music Player</a> works well too.",
           "role.accompaniment": "accompaniment",
-          "pick.ren.aria": "Rename {name}",
-          "pick.rename": "New name for “{name}”",
-          "pick.none": "Just listen to all the parts",
-          "pick.hint": "Your part is played louder and colored on the score. The names are guessed from the score; tap ✎ to rename a part. You can change your part at any time.",
-          "pick.title": "Which part do you sing?",
           "names.letter": "C D E",
           "names.movable": "Movable Do",
           "names.fixed": "Do Re Mi (fixed)",
@@ -644,26 +790,21 @@
           "mixer": "Mixer",
           "acc": "Accompaniment",
           "preset.all": "All",
-          "preset.minus": "All but mine",
-          "preset.only": "Mine only",
-          "preset.emph": "Mine louder",
-          "preset.label": "How the parts are heard",
-          "mine.aria": "My part: {name}. Tap to choose",
-          "mine.none": "not chosen",
-          "mine": "My part:",
+          "preset.minus": "Without harmony",
+          "preset.label": "What you hear",
           "bpm.m5": "Tempo −5",
           "bpm.p5": "Tempo +5",
           "bpm.slider": "Tempo slider",
           "ed.move": "Move selected notes to…",
-          "intro": "Choir part practice: take a photo of the score (or open a PDF or MusicXML file), choose your part, and hear it louder than the others — or on its own, or everything but yours. Slow it down, loop the hard measures, and show note names on your part. Works on phones and computers. The score is read inside your browser and never uploaded. Free, no sign-up.",
+          "intro": "Add harmony to any sheet music: take a photo of a score (or open an image, a PDF, or a MusicXML file) and the app finds the melody, works out the chords, and writes a harmony part — a 3rd above, a 3rd below, a 6th below, or three voices. Hear it with the melody, sing it against the melody, change the chords, transpose, and save it as MusicXML, MIDI, MP3, or PDF. The score is read inside your browser and never uploaded. Free, no sign-up, works offline.",
           "open": "Open a score",
           "score": "Score",
-          "pick": "Choose a file",
+          "pick": "Take a photo or choose a file",
           "camera": "Take a photo",
-          "drop": "or drop files here · images (JPEG, PNG, …), PDF, and MusicXML",
+          "drop": "or drop files here · photos and images (JPEG, PNG, HEIC, …), PDF, and MusicXML",
           "cancel": "Cancel",
           "first": "The first time, the app downloads its reading engine (about 130 MB). After that it starts right away, even offline.",
-          "tips": "<li>Photograph the page straight on, in good light, with the whole page in the frame. Add each page in order.</li>\n            <li>Printed music works best. Handwriting is not supported.</li>\n            <li>The result may contain mistakes. Check your part while you listen, and fix it in “Edit”.</li>",
+          "tips": "<li>Photograph the page straight on, in good light, with the whole page in the frame. One page per photo; add the pages in order.</li>\n            <li>Printed music works best. Handwriting is not supported.</li>\n            <li>The result may contain mistakes. Check the melody and the chords while you listen, and fix them on the score or in “Edit”.</li>",
           "play": "Play",
           "pause": "Pause",
           "stop": "Stop (back to the beginning)",
@@ -690,9 +831,7 @@
           "act.mp3": "Save MP3 (audio)",
           "act.midi": "Save MIDI",
           "act.xml": "Save as MusicXML (score)",
-          "ex.names": "Write note names on the score (Note Namer)",
-          "names.url": "https://ktkwmr.com/notenamer/",
-          "share.text": "Sheet music: {title}. Open the attached MusicXML file in Sheet Music Harmonizer to practice your part.",
+          "share.text": "Sheet music with harmony: {title}. Open the attached MusicXML file in Sheet Music Harmonizer (or any notation app).",
           "share.saved": "The MusicXML file was saved. Attach it to your message.",
           "share.copied": "The MusicXML file was saved, and the app's link was copied.",
           "st.mp3": "Making the MP3…",
@@ -734,7 +873,7 @@
           "track.upper": "upper",
           "track.lower": "lower",
           "track.only": "Notes",
-          "empty": "The score appears here, with your part in color. Click a note to move the cursor there.",
+          "empty": "The score appears here: the melody in blue, the harmony added under it in orange, and the chords above. Click a note to move the cursor there.",
           "keys": "<kbd>Space</kbd> play / pause　<kbd>Home</kbd> stop (back to the beginning)　<kbd>↑</kbd><kbd>↓</kbd> tempo ±1 (<kbd>Shift</kbd> ±5)　click a note to move the cursor there",
           "foot": "Your score is read on this device and is never uploaded. Recent scores are kept in this browser.",
           "foot.fail": "This browser cannot keep your score (check private browsing or blocked site data).",
@@ -793,31 +932,81 @@
           "menu.about": "About",
           "menu.apps": "More apps",
           "rel.label": "Related apps",
-          "rel.1.text": "Play a whole score as it is",
-          "rel.1.href": "/sheetmusicplayer/",
-          "rel.2.text": "Check your pitch after learning your part",
-          "rel.2.href": "/karaoketrainer/",
+          "rel.1.text": "Make a harmony with your own voice",
+          "rel.1.href": "/vocalharmonymaker/",
+          "rel.2.text": "Play a score just as it is written",
+          "rel.2.href": "/sheetmusicplayer/",
           "home.url": "https://ktkwmr.com/",
           "foot.meta": "<span>Sheet Music Harmonizer · © 2026 ktkwmr</span>\n<a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n<a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie settings</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n<a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
           "foot.guidesTitle": "Guides",
-          "foot.guides": "<li><a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">How to use Sheet Music Harmonizer</a></li>\n<li><a href=\"/sheetmusicharmonizer/learn-your-part/\" target=\"_blank\" rel=\"noopener\">How to learn your choir part</a></li>\n<li><a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a></li>",
-          "help.body": "<li><b>Open a score</b> – Take photos of the pages (or choose images, PDFs, or drop files), then press “Read the score”. Add the pages in order; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB); reading takes from about ten seconds to a minute per page, depending on your device. Phones and computers both work.</li>\n        <li><b>Choose your part</b> – The app sorts the score into parts (soprano, alto, tenor, bass, accompaniment …), including two voices that share a staff. Tap the part you sing; tap ✎ to rename one. Change it later with “My part”.</li>\n        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. The cursor follows the music and your part is colored. Click a note to start from there.</li>\n        <li><b>How the parts are heard</b> – “Mine louder”, “Mine only”, “All but mine” (sing your part against the others), or “All”. “Accompaniment” turns the piano on or off. “Mixer” sets the volume, sound (piano, organ, flute, soft voice), mute and solo of each part.</li>\n        <li><b>Tempo, loop, note names</b> – Change the tempo with −5 / +5, the number, or the slider (the score's own tempo is written above its first measure). “Loop” repeats the measures you tap. “Note names” shows Do Re Mi (fixed or movable Do) under your part. Metronome, count-in, and transposition are there too.</li>\n        <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. Select notes and use “Move selected notes to…” when a note was put in the wrong part.</li>\n        <li><b>Save / share</b> – Save an MP3 of what you hear (for example your part louder, to send to your choir), a MIDI file, or the score as MusicXML. The last 10 scores, with your part and mix, are kept under “Recent scores”.</li>",
+          "foot.guides": "<li><a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">How to use Sheet Music Harmonizer</a></li>\n<li><a href=\"/sheetmusicharmonizer/harmony-practice/\" target=\"_blank\" rel=\"noopener\">How to practice singing harmony</a></li>\n<li><a href=\"/sheetmusicharmonizer/chords/\" target=\"_blank\" rel=\"noopener\">How the chords are found, and how to fix them</a></li>\n<li><a href=\"/sheetmusicharmonizer/how-it-works/\" target=\"_blank\" rel=\"noopener\">How the harmony is written</a></li>\n<li><a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a></li>",
+          "help.body": "<li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB). No score at hand? Try a sample.</li>\n        <li><b>The melody</b> – The app chooses it: a single staff is the melody; with a song and a piano, the staff with the lyrics; piano music alone, the top notes of the right hand; a choir score, the top part. It says which staff it uses; tap “Change” to choose another.</li>\n        <li><b>The harmony</b> – Choose a 3rd above, a 3rd below, a 6th below, or 3 voices (several at once). The harmony is written in orange under the melody, in the melody's rhythm and with its lyrics. It uses the notes of the chord nearest to the melody, follows the scale on passing notes, and avoids unisons, 2nds, and big leaps. Tap an orange note to move it a semitone.</li>\n        <li><b>The chords</b> – Taken from the chord symbols in the score; otherwise worked out from the accompaniment; otherwise guessed from the melody (then shown dashed: please check them). Tap a chord to choose another or type one; the harmony is written again.</li>\n        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony louder”, “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>\n        <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. The harmony is written again from the corrected notes.</li>\n        <li><b>Save / share</b> – Save the score with the harmony and the chord symbols as MusicXML, a MIDI file, an MP3 of what you hear, a PDF (print), or PNG images. The last 10 scores, with their harmony settings and chord changes, are kept under “Recent scores”.</li>",
           "help.more": "More: <a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">guide</a> · <a href=\"/sheetmusicharmonizer/learn-your-part/\" target=\"_blank\" rel=\"noopener\">how to learn your part</a> · <a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a>",
-          "privacy.body": "<li><b>Your music stays on your device</b> – The photo, image, or PDF you open is read only in your browser and is never sent to a server. The photo you take with the camera is not saved. This app has no accounts.</li>\n        <li><b>Data saved in your browser</b> – Up to the last 10 scores you opened (the notes the app read, as MusicXML), with their titles, file names, tempo, transposition, and part settings (your part, names, and mix), are saved in your browser's storage so you can open them again. “Clear history” removes them. The app and its reading engine are saved there too, so they work offline. You can delete them by clearing this site's data in your browser settings.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page or file) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Usage analytics (only if you agree)</b> – If you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz) records how the app is used: the pages viewed and for how long, the buttons tapped, how long music is played, and the kind, number, and result of the files read (such as “PDF, 2 files, read in 40 seconds, 5 parts”), and the kind of part you choose (such as “voice”). Titles, file names, and the content of your music are never sent. Your choice and an ID to count returning visits are kept in cookies. You can change your choice at any time from “Cookie settings” at the bottom of the page.</li>\n        <li><b>Ads</b> – The app shows ads from Google AdSense. Google and its partners use cookies to show ads, which may be based on your visits to this and other sites. You can turn off personalized ads in <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener\">Google's Ads Settings</a> (or at <a href=\"https://www.aboutads.info/\" target=\"_blank\" rel=\"noopener\">aboutads.info</a>). Your music is never sent to them.</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> or <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
+          "privacy.body": "<li><b>Your music stays on your device</b> – The photo, image, or PDF you open is read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. The photo you take with the camera is not saved. This app has no accounts.</li>\n        <li><b>Data saved in your browser</b> – Up to the last 10 scores you opened (the notes the app read, as MusicXML), with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords you changed, the notes you moved, and the mix), are saved in your browser's storage so you can open them again. “Clear history” removes them. The app and its reading engine are saved there too, so they work offline. You can delete them by clearing this site's data in your browser settings.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page or file) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Usage analytics (only if you agree)</b> – If you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz) records how the app is used: the pages viewed and for how long, the buttons tapped, how long music is played, the kind, number, and result of the files read (such as “PDF, 2 files, read in 40 seconds, 3 parts”), how the melody and the chords were found, and which harmony parts are chosen (such as “3rd above”). Titles, file names, and the content of your music are never sent. Your choice and an ID to count returning visits are kept in cookies. You can change your choice at any time from “Cookie settings” at the bottom of the page.</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> or <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
           "about.license": "© 2026 ktkwmr · Licensed under the <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a> (the same as homr, the music recognition it uses) · <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
           "close": "Close",
           "loading": "Loading…"
         },
         ja: {
+          "sample": "楽譜が手元にないときは、見本で試せます：",
+          "sample.twinkle": "メロディだけ（きらきら星）",
+          "sample.grace": "歌＋ピアノ（アメイジング・グレイス）",
+          "sample.choir": "混声四部（オールド・ハンドレッド）",
+          "preset.harm": "ハモリを強調",
+          "preset.honly": "ハモリだけ",
+          "mel.use": "<b>{name}</b> の段をメロディとして使います。",
+          "mel.use1": "メロディ：<b>{name}</b>",
+          "mel.none": "メロディが見つかりませんでした。",
+          "mel.change": "変更",
+          "mel.title": "どの段をメロディにしますか？",
+          "mel.hint": "選んだ段にハモリを付けます。ほかの段はコードを推定するのに使います。",
+          "mel.empty": "音符がほとんどない",
+          "mel.chordy": "ほとんど和音",
+          "mel.lyrics": "歌詞あり",
+          "harm.label": "ハモリ",
+          "harm.up3": "3度上",
+          "harm.down3": "3度下",
+          "harm.down6": "6度下",
+          "harm.trio": "3声（上＋下）",
+          "harm.name.up3": "上ハモ（3度上）",
+          "harm.name.down3": "下ハモ（3度下）",
+          "harm.name.down6": "下ハモ（6度下）",
+          "ch.label": "コード",
+          "ch.src.symbols": "楽譜に書かれたコード",
+          "ch.src.accompaniment": "伴奏から推定",
+          "ch.src.melody": "メロディだけから推定しました。確かめてください",
+          "ch.hint": "コードをタップすると変えられ、ハモリも書き直します。楽譜のオレンジのハモリの音符をタップすると、音を動かせます。",
+          "ch.hint.guess": "伴奏がないので、コードは推定です。おかしいと感じたコードをタップして選び直してください。ハモリも書き直します。",
+          "ch.resetAll": "コードの変更をすべて戻す",
+          "ch.resetAll.confirm": "アプリが推定したコードに戻しますか？",
+          "ch.aria": "{m}小節目：{name}。タップで変更",
+          "ch.none": "コードなし",
+          "ch.title": "{m}小節目のコード",
+          "ch.now": "いま：{name}",
+          "ch.cands": "候補",
+          "ch.input": "または入力（C、Am7、G/B、F#m7-5 など）",
+          "ch.split": "2つに分ける",
+          "ch.undo": "推定に戻す",
+          "ch.apply": "決定",
+          "ch.bad": "コード名がわかりませんでした。C、Am、G7、Fmaj7、Bdim、Dsus4、N.C.（コードなし）のように入力してください。",
+          "nt.title": "{name}の音を動かす",
+          "nt.up": "半音上げる",
+          "nt.down": "半音下げる",
+          "nt.reset": "自動の音に戻す",
+          "act.pdf": "印刷・PDFで保存",
+          "act.png": "画像（PNG）で保存",
+          "err.png": "このブラウザでは画像を作れませんでした。「印刷・PDFで保存」をお試しください。",
+          "err.melody": "<b>この楽譜はメロディが判別できません。</b>",
+          "err.melody.few": "音符がほとんど読み取れませんでした。",
+          "err.melody.chords": "メロディに使う段が、ほとんど和音でした。",
+          "err.melody.tips": "明るい場所で、楽譜の正面から、1枚に1ページずつ撮り直してお試しください。",
+          "err.melody.change": "または「変更」でほかの段を選んでください。",
+          "st.melody": "メロディ・コード・ハモリを作っています…",
+          "mx.range": "音域",
+          "mx.range.lo": "{name}のいちばん低い音",
+          "mx.range.hi": "{name}のいちばん高い音",
           "settings": "設定",
-          "warn.split": "楽譜からパートを分けました。違うパートの音が混ざっているときは「編集」で直せます（音符を選んで「選んだ音符を移す先…」）。",
-          "warn.onepart": "パートが1つの楽譜です。そのまま再生します。楽譜を聴くだけなら <a href=\"/sheetmusicplayer/ja/\" target=\"_blank\" rel=\"noopener\">Sheet Music Player</a> も使えます。",
           "role.accompaniment": "伴奏",
-          "pick.ren.aria": "{name}の名前を変える",
-          "pick.rename": "「{name}」の新しい名前",
-          "pick.none": "パートを選ばずに全体を聴く",
-          "pick.hint": "選んだパートを大きく鳴らし、楽譜に色を付けます。パート名は楽譜から推定しています。違うときは ✎ で名前を変えられます。パートはあとからでも選び直せます。",
-          "pick.title": "あなたのパートは？",
           "names.letter": "C D E",
           "names.movable": "移動ド",
           "names.fixed": "固定ド",
@@ -834,26 +1023,21 @@
           "mixer": "ミキサー",
           "acc": "伴奏",
           "preset.all": "全体",
-          "preset.minus": "自分以外",
-          "preset.only": "自分のみ",
-          "preset.emph": "自分を強調",
-          "preset.label": "パートの聞こえ方",
-          "mine.aria": "自分のパート：{name}。タップで選び直す",
-          "mine.none": "未選択",
-          "mine": "自分のパート：",
+          "preset.minus": "ハモリなし",
+          "preset.label": "聞こえ方",
           "bpm.m5": "テンポを5下げる",
           "bpm.p5": "テンポを5上げる",
           "bpm.slider": "テンポのスライダー",
           "ed.move": "選んだ音符を移す先…",
-          "intro": "合唱のパート練習（音取り）に。楽譜を写真に撮る（PDF・MusicXML も可）と、パートごとに分けて再生します。自分のパートを選ぶと大きく、ほかのパートを小さく鳴らせるほか、自分のパートだけ・自分以外（マイナスワン）にも切り替えられます。テンポを落としたり、難しい小節をくり返したり、自分のパートにドレミを表示したりもできます。スマホ・PC対応。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要です。",
+          "intro": "楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下・3声）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要・オフライン対応です。",
           "open": "楽譜を開く",
           "score": "楽譜",
-          "pick": "ファイルを選ぶ",
+          "pick": "楽譜を撮影・選択",
           "camera": "写真を撮る",
-          "drop": "またはここにファイルをドロップ・画像（JPEG・PNGなど）・PDF・MusicXMLに対応",
+          "drop": "またはここにファイルをドロップ・写真や画像（JPEG・PNG・HEICなど）・PDF・MusicXMLに対応",
           "cancel": "キャンセル",
           "first": "初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。",
-          "tips": "<li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。ページは順番に追加します。</li>\n            <li>印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</li>\n            <li>読み取り結果には間違いが含まれることがあります。自分のパートを聴きながら確かめ、「編集」で直してください。</li>",
+          "tips": "<li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。1枚の写真に1ページずつ、順番に追加します。</li>\n            <li>印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</li>\n            <li>読み取り結果には間違いが含まれることがあります。メロディとコードを聴きながら確かめ、楽譜の上や「編集」で直してください。</li>",
           "play": "再生",
           "pause": "一時停止",
           "stop": "停止（最初に戻る）",
@@ -880,9 +1064,7 @@
           "act.mp3": "MP3（音声）で保存",
           "act.midi": "MIDI で保存",
           "act.xml": "MusicXML（楽譜）で保存",
-          "ex.names": "楽譜にドレミを表記（Note Namer）",
-          "names.url": "https://ktkwmr.com/notenamer/ja/",
-          "share.text": "楽譜「{title}」です。添付の MusicXML ファイルを パート練習プレイヤー（Sheet Music Harmonizer）で開くと、自分のパートを練習できます。",
+          "share.text": "ハモリを付けた楽譜「{title}」です。添付の MusicXML ファイルは Sheet Music Harmonizer（楽譜ソフトでも可）で開けます。",
           "share.saved": "MusicXML ファイルを保存しました。メッセージに添付してください。",
           "share.copied": "MusicXML ファイルを保存し、アプリのリンクをコピーしました。",
           "st.mp3": "MP3 を作成中…",
@@ -924,7 +1106,7 @@
           "track.upper": "上段",
           "track.lower": "下段",
           "track.only": "音符",
-          "empty": "読み込んだ楽譜がここに表示され、自分のパートに色が付きます。音符をクリックすると、そこにカーソルを移動します。",
+          "empty": "読み込んだ楽譜がここに表示されます。メロディは青、その下に加えたハモリはオレンジで、コードは楽譜の上に書きます。音符をクリックすると、そこにカーソルを移動します。",
           "keys": "<kbd>Space</kbd> 再生/一時停止　<kbd>Home</kbd> 停止（最初に戻る）　<kbd>↑</kbd><kbd>↓</kbd> テンポ ±1（<kbd>Shift</kbd>で±5）　音符をクリックでカーソルを移動",
           "foot": "楽譜はこの端末の中で読み取り、アップロードはしません。最近開いた楽譜はこのブラウザに保存されます。",
           "foot.fail": "このブラウザでは楽譜を保存できません（プライベートモードやサイトデータのブロックを確認してください）。",
@@ -983,17 +1165,17 @@
           "menu.about": "このアプリについて",
           "menu.apps": "ほかのアプリ",
           "rel.label": "関連アプリ",
-          "rel.1.text": "楽譜全体をそのまま再生",
-          "rel.1.href": "/sheetmusicplayer/ja/",
-          "rel.2.text": "音取りのあとで音程をチェック",
-          "rel.2.href": "/karaoketrainer/ja/",
+          "rel.1.text": "自分の声でハモリを作るなら",
+          "rel.1.href": "/vocalharmonymaker/ja/",
+          "rel.2.text": "楽譜をそのまま再生するなら",
+          "rel.2.href": "/sheetmusicplayer/ja/",
           "home.url": "https://ktkwmr.com/ja/",
           "foot.meta": "<span>Sheet Music Harmonizer · © 2026 ktkwmr</span>\n<a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie の設定</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer\" target=\"_blank\" rel=\"noopener\">GitHub のソースコード</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">ご意見・ご質問</a>\n<a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
           "foot.guidesTitle": "ガイド",
-          "foot.guides": "<li><a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/learn-your-part/\" target=\"_blank\" rel=\"noopener\">合唱の音取りのやり方</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a></li>",
-          "help.body": "<li><b>楽譜を読み込む</b> – 「写真を撮る」でページを撮る（画像・PDFを選ぶ、ドロップでも可）と一覧に並ぶので、「楽譜を読み取る」を押します。ページは順番に追加してください。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。読み取りには、端末の性能によって1ページ10秒〜1分ほどかかります。スマホ・PCのどちらでも使えます。</li>\n        <li><b>自分のパートを選ぶ</b> – 楽譜をパート（ソプラノ・アルト・テノール・バス・伴奏など）に分けます。1段に2声部が書かれた楽譜も上下に分けます。自分のパートをタップしてください。✎ で名前を変えられます。あとから「自分のパート」で選び直せます。</li>\n        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。カーソルが楽譜の上を進み、自分のパートに色が付きます。音符をクリックすると、そこから再生します。</li>\n        <li><b>パートの聞こえ方</b> – 「自分を強調」「自分のみ」「自分以外」（ほかのパートに合わせて自分のパートを歌う）「全体」を切り替えます。「伴奏」でピアノ伴奏のあり・なし、「ミキサー」でパートごとの音量・音色（ピアノ・オルガン・フルート・やわらかい声）・消音・ソロを設定できます。</li>\n        <li><b>テンポ・ループ・階名</b> – −5／+5・数字・スライダーでテンポを変えられます（楽譜のテンポは最初の小節の上に書きます）。「ループ」は楽譜でタップした小節をくり返します。「階名」で自分のパートにドレミ（固定ド・移動ド）を表示します。メトロノーム・カウントイン・移調もあります。</li>\n        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。違うパートに入った音符は、選んでから「選んだ音符を移す先…」で移します。</li>\n        <li><b>保存・共有</b> – 聞こえているとおりの MP3（自分のパートを強調した音源を合唱団の仲間に送るなど）、MIDI、MusicXML で保存できます。最近開いた10曲は、選んだパートやミキサーの設定と一緒に「最近の楽譜」に残ります。</li>",
+          "foot.guides": "<li><a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/harmony-practice/\" target=\"_blank\" rel=\"noopener\">ハモリの練習のしかた</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/chords/\" target=\"_blank\" rel=\"noopener\">コードの推定と直し方</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/how-it-works/\" target=\"_blank\" rel=\"noopener\">ハモリを作るしくみ</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a></li>",
+          "help.body": "<li><b>楽譜を読み込む</b> – 「楽譜を撮影・選択」で、写真・画像（HEIC も可）・PDF（全ページ）・MusicXML を選びます。ページは順番に追加し（ドラッグで並べ替え）、「楽譜を読み取る」を押します。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。楽譜がなければ見本で試せます。</li>\n        <li><b>メロディ</b> – アプリが選びます。1段だけならその段、歌とピアノなら歌詞のある段、ピアノだけなら右手のいちばん上の音、合唱譜ならいちばん上のパートです。どの段を使うかを表示するので、違うときは「変更」で選び直します。</li>\n        <li><b>ハモリ</b> – 3度上・3度下・6度下・3声から選びます（いくつでも同時に）。メロディの下にオレンジで、メロディと同じリズム・歌詞で書きます。メロディにいちばん近いコードの音を使い、経過音は音階に沿わせ、同じ音・2度・大きな跳躍を避けます。オレンジの音符をタップすると半音ずつ動かせます。</li>\n        <li><b>コード</b> – 楽譜にコードが書かれていればそれを、なければ伴奏から、伴奏もなければメロディから推定します（このときは点線で表示します。確かめてください）。コードをタップすると候補から選ぶか入力でき、ハモリも書き直します。</li>\n        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。「全体」「ハモリを強調」「ハモリだけ」「ハモリなし」（メロディに合わせてハモリを歌う）を切り替えます。「ミキサー」でパートごとの音量・音色・消音・ソロと、ハモリの音域を設定できます。テンポ・ループ・メトロノーム・カウントイン・階名・移調（音符とコード名を一緒に）もあります。</li>\n        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。直した音符からハモリを書き直します。</li>\n        <li><b>保存・共有</b> – ハモリとコードを書き込んだ楽譜を MusicXML、MIDI、聞こえているとおりの MP3、PDF（印刷）、PNG 画像で保存できます。最近開いた10曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</li>",
           "help.more": "詳しくは：<a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a>・<a href=\"/sheetmusicharmonizer/ja/learn-your-part/\" target=\"_blank\" rel=\"noopener\">合唱の音取りのやり方</a>・<a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a>",
-          "privacy.body": "<li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、サーバーに送ることはありません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>\n        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・パートの設定（自分のパート・パート名・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>\n        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・5 パート」など）、選んだパートの種類（「歌」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>\n        <li><b>広告</b> – アプリの画面に Google AdSense の広告を表示します。Google などの広告配信事業者は Cookie を使い、本サイトやほかのサイトへのアクセス情報に基づいて広告を表示することがあります。パーソナライズ広告は <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener\">Google の広告設定</a>（または <a href=\"https://www.aboutads.info/\" target=\"_blank\" rel=\"noopener\">aboutads.info</a>）で無効にできます。楽譜の内容が広告配信事業者に送られることはありません。</li>\n        <li><b>お問い合わせ</b> – ご質問・ご意見は <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> か <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub の Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
+          "privacy.body": "<li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>\n        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>\n        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>\n        <li><b>お問い合わせ</b> – ご質問・ご意見は <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> か <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub の Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a>（使用している楽譜認識 homr と同じライセンス）· <a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
           "close": "閉じる",
           "loading": "読み込み中…"
@@ -1052,12 +1234,43 @@
       // The open score is saved, so it is still there next time. A new file resets the tempo to the one on its page.
       // The last MAX_HISTORY scores are also kept in IndexedDB (recent scores); localStorage has the open one.
       const STATE_KEY = "sheetmusicharmonizer-state";
-      // Sheet Music Harmonizer: parts: [{ role, inst, vol, mute, solo }] per <part> of xml (names are the part-names in
-      // the xml) · mine: index of the singer's part (-1: not chosen) · preset: how the parts are heard · acc: the
-      // accompaniment is heard · names: note names on my part
+      // xml: the score as read (split into parts by parts.mjs, before the harmony is added) · parts: [{ role, inst, vol,
+      // mute, solo }] per <part> of xml · melody: the <part> used as the melody (-1: found by the app) · voices: the
+      // harmony parts written (up3 / down3 / down6) · hmix: { inst, vol, mute, solo } per harmony part · chordEdits:
+      // the chords the user changed ({ [start tick]: chord }) · fixed: harmony notes the user moved ({ voice: { [start
+      // tick]: MIDI } }, as written, before the transposition) · preset: how the parts are heard · acc: the accompaniment
+      // is heard · names: note names on the melody and the harmony · picked: the melody was confirmed
       const EMPTY = { id: "", title: "", xml: "", name: "", bpm: DEFAULT_BPM, scoreBpm: DEFAULT_BPM, tempoSource: "none", tempoTerm: "", notes: 0, transpose: 0, created: 0,
-        parts: [], mine: -1, preset: "emph", acc: true, names: "off", picked: false };
-      const ROLES = ["voice", "accompaniment", "instrument"], INSTS = ["piano", "organ", "flute", "voice"], PRESETS = ["emph", "only", "minus", "all"], NAME_MODES = ["off", "fixed", "movable"];
+        parts: [], melody: -1, voices: ["up3"], hmix: {}, chordEdits: {}, fixed: {}, ranges: {}, preset: "all", acc: true, names: "off", picked: false };
+      const ROLES = ["voice", "accompaniment", "instrument"], INSTS = ["piano", "organ", "flute", "voice"], PRESETS = ["all", "harm", "honly", "minus"], NAME_MODES = ["off", "fixed", "movable"];
+      const VOICE_IDS = ["up3", "down3", "down6"];
+      // The harmony is played on the flute by default: a held sound that is easy to tell from the melody's voice
+      const mixState = (inst) => ({ inst: inst, vol: 1, mute: false, solo: false });
+      const validMix = (x, inst) => x && typeof x === "object" ? { inst: INSTS.includes(x.inst) ? x.inst : inst, vol: clamp(+x.vol >= 0 ? +x.vol : 1, 0, 1), mute: x.mute === true, solo: x.solo === true } : mixState(inst);
+      const validChordEdits = function (o) {
+        const out = {};
+        if (!o || typeof o !== "object") return out;
+        Object.keys(o).slice(0, 400).forEach(function (k) {
+          const c = o[k];
+          if (!/^\d{1,7}$/.test(k) || !c || typeof c !== "object" || !(+c.end > +k)) return;
+          const root = Number.isInteger(c.root) ? clamp(c.root, -1, 11) : -1;
+          out[k] = { end: Math.round(+c.end), root: root, type: typeof c.type === "string" ? c.type.slice(0, 8) : "", bass: Number.isInteger(c.bass) ? clamp(c.bass, -1, 11) : -1,
+            tones: Array.isArray(c.tones) ? c.tones.filter(Number.isInteger).slice(0, 8).map((x) => clamp(x, 0, 24)) : undefined,
+            label: typeof c.label === "string" ? c.label.slice(0, 20) : undefined };
+        });
+        return out;
+      };
+      const validFixed = function (o) {
+        const out = {};
+        if (!o || typeof o !== "object") return out;
+        VOICE_IDS.forEach(function (v) {
+          if (!o[v] || typeof o[v] !== "object") return;
+          const m = {};
+          Object.keys(o[v]).slice(0, 2000).forEach((k) => { if (/^\d{1,7}$/.test(k) && Number.isInteger(o[v][k])) m[k] = clamp(o[v][k], 12, 120); });
+          out[v] = m;
+        });
+        return out;
+      };
       // Sung parts get a held, voice-like sound and the accompaniment the piano: the different sounds keep the voices
       // apart from the piano, and a held note is about as loud as a piano chord of 4–5 notes (a piano note decays
       // and was about 8 dB under the chords of the accompaniment)
@@ -1081,7 +1294,11 @@
           parts: (Array.isArray(s.parts) ? s.parts.slice(0, 60) : []).map((x) => x && typeof x === "object" ? {
             role: ROLES.includes(x.role) ? x.role : "voice", inst: INSTS.includes(x.inst) ? x.inst : "piano",
             vol: clamp(+x.vol >= 0 ? +x.vol : 1, 0, 1), mute: x.mute === true, solo: x.solo === true } : partState("voice")),
-          mine: Number.isInteger(s.mine) ? clamp(s.mine, -1, 59) : -1, preset: PRESETS.includes(s.preset) ? s.preset : "emph",
+          melody: Number.isInteger(s.melody) ? clamp(s.melody, -1, 59) : -1, preset: PRESETS.includes(s.preset) ? s.preset : "all",
+          voices: Array.isArray(s.voices) ? VOICE_IDS.filter((v) => s.voices.includes(v)) : ["up3"],
+          hmix: Object.fromEntries(VOICE_IDS.map((v) => [v, validMix(s.hmix && s.hmix[v], "flute")])),
+          chordEdits: validChordEdits(s.chordEdits), fixed: validFixed(s.fixed),
+          ranges: Object.fromEntries(VOICE_IDS.filter((v) => s.ranges && s.ranges[v] && +s.ranges[v].hi - +s.ranges[v].lo >= 12).map((v) => [v, { lo: clamp(Math.round(+s.ranges[v].lo), 24, 108), hi: clamp(Math.round(+s.ranges[v].hi), 36, 120) }])),
           acc: s.acc !== false, names: NAME_MODES.includes(s.names) ? s.names : "off", picked: s.picked === true,
         };
       }
@@ -1162,6 +1379,7 @@
         showFileCard();
         if (!state.picked) showPicker();
         saveState();
+        scrollToPlayer();
       }
       $("histClear").onclick = async function () {
         if (!confirm(t("hist.confirm"))) return;
@@ -1626,9 +1844,31 @@
         }
         return { xml: xml, bpm: bpm > 0 ? clamp(Math.round(bpm), 20, 300) : null };
       }
+      // A new score: the tempo from the page, no transposition, the melody found by the app, the harmony a 3rd above
+      function newScoreState(xml, split, o) {
+        const now = Date.now();
+        return Object.assign({}, EMPTY, {
+          id: newScoreId(), created: now, title: o.title || defaultTitle(now), xml: xml, name: o.name || "",
+          scoreBpm: o.bpm || DEFAULT_BPM, bpm: o.bpm || DEFAULT_BPM, tempoSource: o.tempoSource || "none", tempoTerm: o.term || "",
+          parts: split.parts.map((x) => partState(x.role)), voices: ["up3"], hmix: Object.fromEntries(VOICE_IDS.map((v) => [v, mixState("flute")])),
+          chordEdits: {}, fixed: {}, ranges: {},
+        });
+      }
+      // A sample score (MusicXML in samples/, public domain)
+      async function openSample(id) {
+        if (busy) return;
+        try {
+          const res = await fetch(new URL("samples/" + id + ".musicxml", document.baseURI).href);
+          if (!res.ok) throw new Error(res.status);
+          const f = new File([await res.text()], id + ".musicxml", { type: "application/xml" });
+          track("smh_sample", { id: id });
+          await openMusicXml(f, "xml");
+        } catch (e) { console.error(e); showError(t("err.xml")); }
+      }
+      document.querySelectorAll("[data-sample]").forEach((b) => { b.onclick = () => { try { ensureCtx(); } catch (e) {} openSample(b.dataset.sample); }; });
       async function openMusicXml(file, kind) {
         busy = true; stop(); resetEditor(); clearLoop();
-        $("score").classList.add("busy"); $("pageWarn").hidden = true; $("pickPanel").hidden = true;
+        $("score").classList.add("busy"); $("pageWarn").hidden = true; $("pickPanel").hidden = true; showError("");
         showStatus(t("st.xml.open"), {});
         try {
           const r = await readMusicXml(file, kind);
@@ -1636,22 +1876,16 @@
           P = P || await importApp("parts.mjs");
           const split = P.splitParts(SM.expandMultiRests(r.xml), { lang: lang, fromOmr: false, tempo: r.bpm });
           const xml = split.xml;
-          await showScore(xml);
+          const prev = state;
+          state = newScoreState(xml, split, { name: file.name || "", bpm: r.bpm, tempoSource: r.bpm ? "ocr" : "none", title: SM.scoreTitle(xml) });
+          try { await showCurrent(); } catch (e) { state = prev; throw e; }
           $("fileCard").hidden = false; $("thumb").removeAttribute("src"); $("thumb").hidden = true;
           $("fileName").textContent = file.name || ""; $("fileSub").textContent = t("file.xml");
-          const now = Date.now();
-          state = Object.assign({}, EMPTY, {
-            id: newScoreId(), created: now, title: SM.scoreTitle(xml) || defaultTitle(now),
-            xml: xml, name: file.name || "", scoreBpm: r.bpm || DEFAULT_BPM, bpm: r.bpm || DEFAULT_BPM,
-            tempoSource: r.bpm ? "ocr" : "none", notes: timeline.notes,
-            parts: split.parts.map((x) => partState(x.role)),
-          });
+          state.notes = timeline.notes;
           renderTitle(); startPicking();
           saveState();
-          if (state.parts.length === 1) { $("pageWarn").innerHTML = t("warn.onepart"); $("pageWarn").hidden = false; }
-          else if (!split.kept) { $("pageWarn").innerHTML = t("warn.split"); $("pageWarn").hidden = false; }
           showStatus(t("st.xml.done"), { bar: false });
-          track("smh_read", Object.assign({ result: "ok", kind: kind, files: 1 }, partCounts(split)));
+          track("smh_read", Object.assign({ result: "ok", kind: kind, files: 1 }, partCounts(split), harmCounts()));
           scrollToPlayer();
         } catch (e) {
           hideStatus();
@@ -1682,7 +1916,7 @@
         $("fileCard").hidden = true; $("thumb").removeAttribute("src");
         $("pageWarn").textContent = ""; $("pageWarn").hidden = true; $("pickPanel").hidden = true;
         hideStatus(); showError("");
-        state = Object.assign({}, EMPTY);
+        state = Object.assign({}, EMPTY); harm = null; outMap = []; renderHarm();
         saveState(); renderTitle();
         renderPlayer();
       }
@@ -1789,14 +2023,10 @@
           const split = P.splitParts(fixed, { lang: lang, fromOmr: true, tempo: tempo ? tempo.bpm : null });
           const xml = split.xml;
           showStatus(t("st.render"), {});
-          const prev = state, now = Date.now();
-          state = Object.assign({}, EMPTY, {
-            id: newScoreId(), created: now, title: defaultTitle(now), xml: xml, name: $("fileName").textContent,
-            scoreBpm: tempo ? tempo.bpm : DEFAULT_BPM, bpm: tempo ? tempo.bpm : DEFAULT_BPM,
-            tempoSource: tempo ? tempo.source : "none", tempoTerm: tempo && tempo.term ? tempo.term : "",
-            parts: split.parts.map((x) => partState(x.role)),
-          });
-          try { await showScore(xml); } catch (e) { state = prev; throw e; }
+          const prev = state;
+          state = newScoreState(xml, split, { name: $("fileName").textContent, bpm: tempo ? tempo.bpm : null, tempoSource: tempo ? tempo.source : "none", term: tempo && tempo.term ? tempo.term : "" });
+          showStatus(t("st.melody"), {});
+          try { await showCurrent(); } catch (e) { state = prev; throw e; }
           state.notes = timeline.notes; renderTitle();
           startPicking();
           saveState();
@@ -1805,10 +2035,8 @@
           // Repeats: the reader often misses the 1st / 2nd endings, which then play every time
           const warns = skipped.map((i) => t("err.nostaff.page", { i: i }));
           if (/<repeat /.test(xml)) warns.push(t("warn.repeats"));
-          if (state.parts.length === 1) warns.push(t("warn.onepart"));
-          else if (!split.kept) warns.push(t("warn.split"));
           if (warns.length) { $("pageWarn").innerHTML = warns.join(" "); $("pageWarn").hidden = false; }
-          track("smh_read", Object.assign({ result: "ok", kind: Array.from(new Set(items.map((q) => q.kind))).sort().join("+"), files: items.length, pages: xmls.length, seconds: secs, tempo: tempo ? tempo.source : "none" }, partCounts(split)));
+          track("smh_read", Object.assign({ result: "ok", kind: Array.from(new Set(items.map((q) => q.kind))).sort().join("+"), files: items.length, pages: xmls.length, seconds: secs, tempo: tempo ? tempo.source : "none" }, partCounts(split), harmCounts()));
           // Read: the next files chosen make a new score
           done = true;
           clearQueue();
@@ -1902,21 +2130,43 @@
       // again; m is its index in the score) · tracks: [{ key, name }], one per staff
       const EMPTY_TIMELINE = () => ({ steps: [], events: [], endQ: 0, notes: 0, measures: [], tracks: [] });
       let timeline = EMPTY_TIMELINE();
-      // The score as it is shown: the saved one, moved by the transposition
+      // ---------- The harmony (harmonize.mjs) ----------
+      // harm: the result of H.run for state.xml (the score with the harmony parts and the chord symbols, the
+      // melody, the chords, the key …) · outMap: per <part> of the shown score, { src: index in state.xml } or
+      // { voice: "up3" … } (the harmony parts come right after the melody)
+      let H = null, harm = null, outMap = [];
+      const harmNames = () => Object.fromEntries(VOICE_IDS.map((v) => [v, t("harm.name." + v)]));
+      function computeHarmony() {
+        harm = H.run(state.xml, state.parts.map((x) => x.role), {
+          melodyPart: state.melody, voices: state.voices, chordEdits: state.chordEdits, fixed: state.fixed, ranges: state.ranges, names: harmNames(),
+        });
+        outMap = [];
+        harm.parts.forEach(function (x, i) {
+          outMap.push({ src: i });
+          if (i === harm.melodyPart && !harm.error) harm.voices.forEach((v) => outMap.push({ voice: v.id }));
+        });
+        renderHarm();
+      }
+      const harmCounts = () => harm ? { melody: harm.why, chords: harm.error ? "none" : harm.chordSource, harmony: harm.error || "ok" } : {};
+      // The score as it is shown: the harmonized one, moved by the transposition (note names on the melody and the harmony)
       function shownXml(withNames) {
-        let xml = state.transpose && SM ? SM.transposeXml(state.xml, state.transpose) : state.xml;
+        let xml = harm ? harm.xml : state.xml;
+        if (state.transpose && SM) xml = SM.transposeXml(xml, state.transpose);
         if (withNames !== false && state.names !== "off" && NN) {
-          const only = state.mine >= 0 ? state.mine : (timeline.parts || []).length === 1 ? 0 : null;
-          if (only != null) xml = NN.addNoteNames(xml, state.names === "movable" ? (lang === "ja" ? "movable-katakana" : "movable-solfege") : lang === "ja" ? "katakana" : "letter", only);
+          const style = state.names === "movable" ? (lang === "ja" ? "movable-katakana" : "movable-solfege") : lang === "ja" ? "katakana" : "letter";
+          outMap.forEach(function (o, i) { if (o.voice || (harm && o.src === harm.melodyPart)) xml = NN.addNoteNames(xml, style, i); });
+          if (!outMap.length) xml = NN.addNoteNames(xml, style, null);
         }
         return xml;
       }
       async function showCurrent() {
-        if (state.transpose) SM = SM || await importApp("score-model.mjs");
+        SM = SM || await importApp("score-model.mjs");
+        H = H || await importApp("harmonize.mjs");
         if (state.names !== "off") NN = NN || await importApp("note-names.mjs");
+        computeHarmony();
         await showScore(shownXml());
         staleScore = false;
-        renderTitle(); renderTranspose();
+        renderTitle(); renderTranspose(); renderHarm();
       }
       async function showScore(xml) {
         await loadOsmd();
@@ -1930,7 +2180,7 @@
         }
         try {
           await osmd.load(xml);
-          colorMyPart();
+          colorParts();
           // Room for the note names under my part (the rules of Note Namer, a little wider than "compacttight")
           const R = osmd.EngravingRules, named = /<lyric/.test(xml);
           R.LyricsXPaddingWidthThreshold = named ? 0.6 : 1.7; R.LyricsXPaddingFactorForLongLyrics = named ? 1.3 : 1;
@@ -1941,24 +2191,56 @@
           lastWidth = box.clientWidth;
         } catch (e) { throw { code: "render", message: String(e) }; }
         $("empty").hidden = true;
+        markHarmonyNotes();
         buildTimeline();
         if (!timeline.events.length) throw { code: "no-staff" };
         setPosition(0);
         drawLoop(); renderMix();
         renderPlayer();
       }
-      // The notes of my part in the cursor's blue (OSMD draws a note's NoteheadColor and its voice's StemColor)
-      const MY_COLOR = "#2563eb";
-      function colorMyPart() {
-        const insts = osmd.Sheet.Instruments || [], mine = insts[state.mine];
-        if (!mine || insts.length < 2) return;
+      // The melody in the cursor's blue, the harmony in orange (OSMD draws a note's NoteheadColor and its voice's StemColor)
+      const MEL_COLOR = "#2563eb", HARM_COLOR = "#c2410c";
+      function partColor(p) {
+        const o = outMap[p];
+        if (!o || !harm || harm.error) return null;
+        return o.voice ? HARM_COLOR : o.src === harm.melodyPart && outMap.length > 1 ? MEL_COLOR : null;
+      }
+      function colorParts() {
+        const insts = osmd.Sheet.Instruments || [];
         for (const sm of osmd.Sheet.SourceMeasures || []) {
           for (const c of sm.VerticalSourceStaffEntryContainers || []) {
             for (const se of c.StaffEntries || []) {
-              if (!se || !se.ParentStaff || se.ParentStaff.ParentInstrument !== mine) continue;
+              if (!se || !se.ParentStaff) continue;
+              const color = partColor(insts.indexOf(se.ParentStaff.ParentInstrument));
+              if (!color) continue;
               for (const ve of se.VoiceEntries || []) {
-                ve.StemColor = MY_COLOR;
-                for (const n of ve.Notes || []) { n.NoteheadColor = MY_COLOR; if (n.Beam) n.Beam.color = MY_COLOR; }
+                ve.StemColor = color;
+                for (const n of ve.Notes || []) { n.NoteheadColor = color; if (n.Beam) n.Beam.color = color; }
+              }
+            }
+          }
+        }
+      }
+      // The harmony notes can be tapped (to move them a semitone): their SVG groups get .hnote, the voice and the tick
+      function markHarmonyNotes() {
+        if (!harm || harm.error || !osmd.GraphicSheet) return;
+        const insts = osmd.Sheet.Instruments || [], PPQ = 24;
+        for (const row of osmd.GraphicSheet.MeasureList || []) {
+          for (const gm of row || []) {
+            if (!gm) continue;
+            for (const gse of gm.staffEntries || []) {
+              for (const gve of gse.graphicalVoiceEntries || []) {
+                for (const gn of gve.notes || []) {
+                  const n = gn.sourceNote;
+                  if (!n || n.isRest() || !n.Pitch) continue;
+                  const se = n.ParentStaffEntry, o = outMap[insts.indexOf(se.ParentStaff.ParentInstrument)];
+                  if (!o || !o.voice) continue;
+                  if (n.NoteTie && n.NoteTie.StartNote !== n) continue;
+                  const tick = Math.round((se.VerticalContainerParent.ParentMeasure.AbsoluteTimestamp.RealValue + se.Timestamp.RealValue) * 4 * PPQ);
+                  const el = gn.getSVGGElement && gn.getSVGGElement();
+                  if (!el) continue;
+                  el.classList.add("hnote"); el.dataset.voice = o.voice; el.dataset.tick = String(tick);
+                }
               }
             }
           }
@@ -2025,7 +2307,7 @@
           const mine = events.filter((e) => partOfKey(e[3]) === p);
           return { name: (inst.Name || "").trim() || t("track.part", { n: p + 1 }), mean: mine.length ? mine.reduce((a, e) => a + e[2], 0) / mine.length : 60 };
         });
-        while (state.parts.length < parts.length) state.parts.push(partState("voice"));
+        while (state.parts.length < (harm ? harm.parts.length : parts.length)) state.parts.push(partState("voice"));
         timeline = { steps: steps, events: events, endQ: endQ, notes: notes, measures: measures, tracks: tracks, parts: parts };
       }
       // Re-measure the cursor positions after the score is laid out again (window size changed)
@@ -2321,51 +2603,62 @@
       // Each <part> of the score is one practice part (parts.mjs made them); a track key is "part:staff"
       const partOfKey = (key) => +String(key).split(":")[0] || 0;
       const partNames = () => (timeline.parts || []).map((x) => x.name);
+      // The mix of an output part: a part of the score (state.parts) or a harmony part (state.hmix)
+      function mixOf(p) {
+        const o = outMap[p];
+        if (o && o.voice) return state.hmix[o.voice] || (state.hmix[o.voice] = mixState("flute"));
+        const i = o ? o.src : p;
+        return state.parts[i] || (state.parts[i] = partState("voice"));
+      }
+      // melody · harmony · accompaniment · other (the other sung parts)
+      function kindOf(p) {
+        const o = outMap[p];
+        if (o && o.voice) return "harmony";
+        if (harm && o && o.src === harm.melodyPart) return "melody";
+        const ps = mixOf(p);
+        return ps.role === "accompaniment" ? "accompaniment" : "other";
+      }
       function partGain(p) {
-        const ps = state.parts[p] || partState("voice"), vol = ps.vol == null ? 1 : ps.vol;
-        if (state.parts.some((x) => x && x.solo)) return ps.solo ? vol : 0;
+        const ps = mixOf(p), vol = ps.vol == null ? 1 : ps.vol;
+        const n = (timeline.parts || []).length;
+        let anySolo = false;
+        for (let i = 0; i < n; i++) if (mixOf(i).solo) anySolo = true;
+        if (anySolo) return ps.solo ? vol : 0;
         if (ps.mute) return 0;
-        const acc = ps.role === "accompaniment";
-        if (acc && !state.acc) return 0;
-        const me = state.mine === p, chosen = state.mine >= 0 && state.mine < state.parts.length;
+        const kind = kindOf(p), hasHarm = outMap.some((o) => o.voice);
+        if (kind === "accompaniment" && !state.acc) return 0;
         // The accompaniment a little under the voices, so they stay easy to hear
-        let g = acc ? 0.7 : 1;
-        if (chosen && state.preset === "emph") g = me ? 1 : acc ? 0.3 : 0.22;
-        else if (chosen && state.preset === "only") g = me ? 1 : 0;
-        else if (chosen && state.preset === "minus") g = me ? 0 : 1;
+        let g = kind === "accompaniment" ? 0.7 : 1;
+        if (hasHarm && state.preset === "harm") g = kind === "harmony" ? 1 : kind === "melody" ? 0.4 : kind === "accompaniment" ? 0.3 : 0.25;
+        else if (hasHarm && state.preset === "honly") g = kind === "harmony" ? 1 : 0;
+        else if (hasHarm && state.preset === "minus") g = kind === "harmony" ? 0 : g;
         return g * vol;
       }
       function gainOf(key) { return partGain(partOfKey(key)); }
-      function instOf(key) { const ps = state.parts[partOfKey(key)]; return ps && INSTS.includes(ps.inst) ? ps.inst : "piano"; }
+      function instOf(key) { const ps = mixOf(partOfKey(key)); return ps && INSTS.includes(ps.inst) ? ps.inst : "piano"; }
       // The mix changed while playing: the notes already scheduled (0.15 s ahead) keep their volume
       function mixChanged() { saveState(); renderMix(); }
       function renderMix() {
         const parts = timeline.parts || [];
-        const many = parts.length > 1;
+        const many = parts.length > 1, hasHarm = outMap.some((o) => o.voice);
         $("mixGrp").hidden = !parts.length || !many;
         $("namesGrp").hidden = !parts.length;
-        const me = parts[state.mine];
-        $("mineName").textContent = me ? me.name : t("mine.none");
-        $("mineBtn").setAttribute("aria-label", t("mine.aria", { name: me ? me.name : t("mine.none") }));
-        document.querySelectorAll("#presets [data-preset]").forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b.dataset.preset === state.preset));
-          b.disabled = state.mine < 0 && b.dataset.preset !== "all";
-        });
-        const hasAcc = state.parts.some((x, i) => i < parts.length && x && x.role === "accompaniment");
+        $("presets").hidden = !hasHarm;
+        document.querySelectorAll("#presets [data-preset]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === state.preset)); });
+        const hasAcc = parts.some((x, i) => kindOf(i) === "accompaniment");
         $("accBtn").hidden = !hasAcc;
         $("accBtn").setAttribute("aria-pressed", String(state.acc));
-        $("accBtn").disabled = state.preset === "only" && state.mine >= 0;
+        $("accBtn").disabled = state.preset === "honly" && hasHarm;
         $("namesBtn").textContent = t(state.names === "off" ? "names.off" : state.names === "movable" ? "names.movable" : lang === "ja" ? "names.fixed" : "names.letter");
-        $("namesBtn").disabled = state.mine < 0 && parts.length > 1;
         const open = $("mixBtn").getAttribute("aria-expanded") === "true";
         const box = $("mixer");
         box.hidden = !open || !many;
         if (box.hidden) return;
         box.textContent = "";
         parts.forEach(function (part, p) {
-          const ps = state.parts[p] || (state.parts[p] = partState("voice"));
+          const ps = mixOf(p), kind = kindOf(p);
           const row = document.createElement("div");
-          row.className = "mx-row" + (p === state.mine ? " mine" : "");
+          row.className = "mx-row" + (kind === "melody" ? " melody" : kind === "harmony" ? " harmony" : "");
           const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = part.name; nm.title = part.name;
           const sel = document.createElement("select");
           sel.setAttribute("aria-label", t("mx.inst", { name: part.name }));
@@ -2386,15 +2679,38 @@
           solo.onclick = function () { ps.solo = !ps.solo; mixChanged(); };
           row.append(nm, sel, vol, mute, solo);
           box.appendChild(row);
+          // A harmony part: its range (the notes out of it are written an octave the other way)
+          const o = outMap[p];
+          if (o && o.voice) box.appendChild(rangeRow(o.voice, part.name));
         });
       }
+      const midiName = (m) => (H ? H.pcName(((m % 12) + 12) % 12, harm && harm.key ? harm.key.fifths : 0) : "") + (Math.floor(m / 12) - 1);
+      function rangeRow(id, name) {
+        const v = harm && harm.voices.find((x) => x.id === id), r = (state.ranges || {})[id] || (v && v.range) || { lo: 48, hi: 84 };
+        const row = document.createElement("div"); row.className = "mx-range";
+        const lbl = document.createElement("span"); lbl.textContent = t("mx.range");
+        const mk = function (which) {
+          const sel = document.createElement("select");
+          sel.setAttribute("aria-label", t(which === "lo" ? "mx.range.lo" : "mx.range.hi", { name: name }));
+          for (let m = 36; m <= 96; m++) { const o = document.createElement("option"); o.value = m; o.textContent = midiName(m + (state.transpose || 0)); sel.appendChild(o); }
+          sel.value = String(r[which]);
+          sel.onchange = function () {
+            const nr = Object.assign({}, r); nr[which] = +sel.value;
+            if (nr.hi - nr.lo < 12) { if (which === "lo") nr.hi = nr.lo + 12; else nr.lo = nr.hi - 12; }
+            state.ranges = Object.assign({}, state.ranges || {}); state.ranges[id] = nr;
+            regenerate();
+          };
+          return sel;
+        };
+        row.append(lbl, mk("lo"), document.createTextNode("–"), mk("hi"));
+        return row;
+      }
       document.querySelectorAll("#presets [data-preset]").forEach(function (b) {
-        b.onclick = function () { state.preset = b.dataset.preset; state.parts.forEach((x) => { if (x) x.solo = false; }); mixChanged(); };
+        b.onclick = function () { state.preset = b.dataset.preset; (timeline.parts || []).forEach((x, i) => { mixOf(i).solo = false; }); mixChanged(); };
       });
       $("accBtn").onclick = function () { state.acc = !state.acc; mixChanged(); };
       $("mixBtn").onclick = function () { const open = this.getAttribute("aria-expanded") === "true"; this.setAttribute("aria-expanded", String(!open)); renderMix(); };
-      $("mineBtn").onclick = function () { showPicker(); };
-      // Note names on my part: off → fixed Do (C D E in English) → movable Do
+      // Note names on the melody and the harmony: off → fixed Do (C D E in English) → movable Do
       $("namesBtn").onclick = async function () {
         state.names = NAME_MODES[(NAME_MODES.indexOf(state.names) + 1) % NAME_MODES.length];
         saveState(); renderMix();
@@ -2412,57 +2728,256 @@
         if (was) start();
       }
 
-      // Which part do you sing? Shown after a score is read (and from "My part")
+      // Which staff is the melody? Shown after a score with several parts is opened (and from "Change")
       function startPicking() {
-        state.mine = -1; state.preset = "emph"; state.acc = true; state.picked = false;
-        if ((timeline.parts || []).length <= 1) { state.mine = (timeline.parts || []).length ? 0 : -1; state.preset = "all"; state.picked = true; $("pickPanel").hidden = true; renderMix(); return; }
+        state.picked = (harm ? harm.parts.length : 0) <= 1 || !!(harm && harm.sure);
+        if (state.picked) { $("pickPanel").hidden = true; renderMix(); return; }
         showPicker();
       }
       function showPicker() {
-        const parts = timeline.parts || [], grid = $("pickGrid");
+        const parts = harm ? harm.parts : [], grid = $("pickGrid");
         if (parts.length < 2) return;
         grid.textContent = "";
         parts.forEach(function (part, p) {
           const item = document.createElement("div"); item.className = "pick-item";
           const b = document.createElement("button");
-          b.type = "button"; b.className = "big" + (p === state.mine ? "" : " secondary");
-          const nm = document.createElement("span"); nm.textContent = part.name; b.appendChild(nm);
-          const role = (state.parts[p] || {}).role;
-          if (role === "accompaniment" && part.name.toLowerCase() !== t("role.accompaniment").toLowerCase()) { const sm = document.createElement("small"); sm.textContent = t("role.accompaniment"); b.appendChild(sm); }
-          b.onclick = function () { pickPart(p); };
-          const ren = document.createElement("button");
-          ren.type = "button"; ren.className = "chip ren"; ren.textContent = "✎";
-          ren.setAttribute("aria-label", t("pick.ren.aria", { name: part.name })); ren.title = t("pick.ren.aria", { name: part.name });
-          ren.onclick = function () { renamePart(p); };
-          item.append(b, ren);
+          b.type = "button"; b.className = "big" + (p === harm.melodyPart ? "" : " secondary");
+          b.setAttribute("aria-pressed", String(p === harm.melodyPart));
+          const nm = document.createElement("span"); nm.textContent = srcName(p); b.appendChild(nm);
+          const sm = document.createElement("small");
+          sm.textContent = part.notes < 4 ? t("mel.empty") : part.chordy > 0.6 ? t("mel.chordy") : part.lyrics ? t("mel.lyrics") : part.role === "accompaniment" ? t("role.accompaniment") : "";
+          if (sm.textContent) b.appendChild(sm);
+          b.onclick = function () { pickMelody(p); };
+          item.append(b);
           grid.appendChild(item);
         });
         $("pickPanel").hidden = false;
         requestAnimationFrame(function () { $("pickPanel").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
       }
-      async function pickPart(p) {
+      // The name of a part of the score as read
+      function srcName(i) {
+        const p = outMap.findIndex((o) => o.src === i), parts = timeline.parts || [];
+        return (parts[p] && parts[p].name) || (harm && harm.parts[i] && harm.parts[i].name) || t("track.part", { n: i + 1 });
+      }
+      async function pickMelody(p) {
         try { ensureCtx(); } catch (e) {} // in the tap: the audio is ready when Play is pressed
-        const changed = state.mine !== p;
-        track("smh_pick", { role: p >= 0 && state.parts[p] ? state.parts[p].role : "none", parts: (timeline.parts || []).length });
-        state.mine = p; state.picked = true;
-        if (p >= 0 && state.preset === "all") state.preset = "emph";
-        if (p < 0) state.preset = "all";
+        const changed = !harm || harm.melodyPart !== p;
+        track("smh_melody", { role: state.parts[p] ? state.parts[p].role : "none", parts: harm ? harm.parts.length : 0, auto: harm && p === harm.melodyPart && state.melody < 0 ? 1 : 0 });
+        state.picked = true;
         $("pickPanel").hidden = true;
-        saveState(); renderMix();
-        if (changed) await redraw();
-      }
-      $("pickNone").onclick = () => pickPart(-1);
-      async function renamePart(p) {
-        const parts = timeline.parts || [], old = parts[p] ? parts[p].name : "";
-        const name = prompt(t("pick.rename", { name: old }), old);
-        if (name == null || !name.trim() || name.trim() === old) return;
-        P = P || await importApp("parts.mjs");
-        state.xml = P.renamePart(state.xml, p, name.trim());
-        if (model && modelXml) { resetEditor(); }
+        if (changed) { state.melody = p; state.fixed = {}; state.ranges = {}; }
         saveState();
-        await redraw();
-        if (!state.picked) showPicker(); else renderMix();
+        if (changed) await redraw(); else renderHarm();
       }
+      $("melChange").onclick = function () { if ($("pickPanel").hidden) showPicker(); else $("pickPanel").hidden = true; };
+      // The harmony parts written (several at once); "3 voices" is the 3rd above and the 3rd below
+      document.querySelectorAll("[data-voice]").forEach(function (b) {
+        b.onclick = function () {
+          const v = b.dataset.voice;
+          let list = state.voices.slice();
+          if (v === "trio") list = list.length === 2 && list.includes("up3") && list.includes("down3") ? ["up3"] : ["up3", "down3"];
+          else list = list.includes(v) ? list.filter((x) => x !== v) : VOICE_IDS.filter((x) => x === v || list.includes(x));
+          state.voices = list;
+          track("smh_voices", { voices: list.join("+") || "none" });
+          regenerate();
+        };
+      });
+      // Write the harmony again (after a chord, a note, the range or the voices changed) and keep the position
+      let regenTimer = null;
+      function regenerate(delay) {
+        saveState();
+        clearTimeout(regenTimer);
+        regenTimer = setTimeout(() => { redraw(); }, delay || 0);
+      }
+      // The bar above the score: the melody, the harmony parts, and the chords (tap one to change it)
+      function renderHarm() {
+        const on = !!(state.xml && harm);
+        $("harmBar").hidden = !on;
+        if (!on) return;
+        const err = harm.error;
+        const name = harm.melodyPart >= 0 ? srcName(harm.melodyPart) : "";
+        $("melText").innerHTML = harm.melodyPart < 0 ? esc(t("mel.none")) : t(harm.parts.length > 1 ? "mel.use" : "mel.use1", { name: esc(name) });
+        $("melChange").hidden = harm.parts.length < 2;
+        document.querySelectorAll("[data-voice]").forEach(function (b) {
+          const v = b.dataset.voice;
+          const on = v === "trio" ? state.voices.length === 2 && state.voices.includes("up3") && state.voices.includes("down3") : state.voices.includes(v);
+          b.setAttribute("aria-pressed", String(on));
+          b.disabled = !!err;
+        });
+        // The melody cannot be used: the error, with what to try
+        if (err) showError(t("err.melody") + " " + t(err === "few" ? "err.melody.few" : "err.melody.chords") + "<br>" + t("err.melody.tips") + (harm.parts.length > 1 ? " " + t("err.melody.change") : ""), true);
+        else if ($("error").dataset.melody) showError("");
+        $("error").dataset.melody = err ? "1" : "";
+        $("chordBox").hidden = !!err;
+        if (!err) renderChords();
+      }
+      const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const chordLabel = (c) => c.root < 0 ? "N.C." : H.chordName(H.mod12 ? Object.assign({}, c, { root: H.mod12(c.root + (state.transpose || 0)), bass: c.bass >= 0 ? H.mod12(c.bass + (state.transpose || 0)) : -1, label: state.transpose ? undefined : c.label }) : c, keyFifths());
+      // The key signature as shown (moved by the transposition), for the spelling of the chord names
+      function keyFifths() {
+        if (!harm || !harm.key) return 0;
+        if (!state.transpose) return harm.key.fifths;
+        const tonic = ((harm.key.tonic + state.transpose) % 12 + 12) % 12, major = harm.key.minor ? (tonic + 3) % 12 : tonic;
+        return [0, -5, 2, -3, 4, -1, 6, 1, -4, 3, -2, 5][major];
+      }
+      function renderChords() {
+        const list = $("chordList"), m = harm.model, chords = harm.chords;
+        list.textContent = "";
+        const src = harm.chordSource;
+        $("chordSrc").textContent = t("ch.src." + src);
+        $("chordSrc").classList.toggle("guess", src === "melody");
+        $("chordBox").classList.toggle("guessed", src === "melody");
+        $("chordHint").textContent = t(src === "melody" ? "ch.hint.guess" : "ch.hint");
+        $("chordReset").hidden = !Object.keys(state.chordEdits).length;
+        const pickup = m.measures[0] && m.measures[0].pickup ? 1 : 0;
+        m.measures.forEach(function (ms, i) {
+          const end = ms.start + ms.len;
+          const here = chords.filter((c) => c.end > ms.start && c.start < end);
+          const bar = document.createElement("span"); bar.className = "ch-bar";
+          const num = document.createElement("i"); num.textContent = i + 1 - pickup; bar.appendChild(num);
+          if (!here.length) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "ch-chip"; b.textContent = "–";
+            b.setAttribute("aria-label", t("ch.aria", { m: i + 1 - pickup, name: t("ch.none") }));
+            b.onclick = () => openChord({ start: ms.start, end: end, root: -1, type: "", bass: -1 }, i + 1 - pickup);
+            bar.appendChild(b);
+          }
+          here.forEach(function (c) {
+            const seg = Object.assign({}, c, { start: Math.max(c.start, ms.start), end: Math.min(c.end, end) });
+            const b = document.createElement("button"); b.type = "button";
+            b.className = "ch-chip" + (c.edited ? " edited" : "");
+            b.textContent = chordLabel(c);
+            b.setAttribute("aria-label", t("ch.aria", { m: i + 1 - pickup, name: b.textContent }));
+            b.onclick = () => openChord(seg, i + 1 - pickup);
+            bar.appendChild(b);
+          });
+          list.appendChild(bar);
+        });
+      }
+      $("chordReset").onclick = function () { if (!confirm(t("ch.resetAll.confirm"))) return; state.chordEdits = {}; regenerate(); };
+
+      // ---------- Changing a chord ----------
+      let chordSeg = null, chordPick = null;
+      function openChord(seg, mnum) {
+        if (busy || !harm || harm.error) return;
+        chordSeg = seg; chordPick = null;
+        $("chordTitle").textContent = t("ch.title", { m: mnum });
+        $("chordNow").textContent = t("ch.now", { name: seg.root < 0 ? t("ch.none") : chordLabel(seg) });
+        $("chordInput").value = ""; $("chordErr").hidden = true;
+        // Suggestions: the estimate here and its runners-up, then the chords of the key
+        const est = H.chordAt(harm.estimated, seg.start);
+        const cands = [];
+        const add = (c) => { if (c && c.root >= 0 && !cands.some((x) => x.root === c.root && x.type === c.type && (x.bass | 0) === (c.bass | 0))) cands.push({ root: c.root, type: c.type, bass: c.bass == null ? -1 : c.bass }); };
+        if (seg.root >= 0) add(seg);
+        if (est) { add(est); (est.alts || []).forEach(add); }
+        H.keyChords(harm.key).forEach(add);
+        const box = $("chordCands"); box.textContent = "";
+        cands.slice(0, 14).forEach(function (c) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "chip";
+          b.textContent = chordLabel(c);
+          b.setAttribute("aria-pressed", String(seg.root >= 0 && c.root === seg.root && c.type === seg.type));
+          b.onclick = function () {
+            chordPick = c; $("chordInput").value = ""; $("chordErr").hidden = true;
+            box.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            preview(c);
+          };
+          box.appendChild(b);
+        });
+        $("chordSplit").disabled = seg.end - seg.start < 48;
+        $("chordUndo").disabled = !Object.keys(state.chordEdits).some((k) => +k < seg.end && state.chordEdits[k].end > seg.start);
+        openDlg($("chordDlg"));
+        function preview(c) { try { ensureCtx(); const tr = state.transpose || 0; H.chordTones(c).forEach((pc, i) => playNote(48 + ((pc + tr) % 12 + 12) % 12 + (i ? 12 : 0), ctx.currentTime + 0.02, 0.6, 0.5, "piano")); } catch (e) {} }
+      }
+      // A typed chord is as written (in the key shown): the transposition is taken off before it is stored
+      function typedChord() {
+        const txt = $("chordInput").value.trim();
+        if (!txt) return null;
+        const c = H.parseChord(txt);
+        if (!c) return false;
+        const tr = state.transpose || 0;
+        if (c.root < 0 || !tr) return c;
+        return Object.assign({}, c, { root: H.mod12(c.root - tr), bass: c.bass >= 0 ? H.mod12(c.bass - tr) : -1, tones: undefined, label: undefined });
+      }
+      function setChordEdit(seg, c) {
+        const e = Object.assign({}, state.chordEdits);
+        Object.keys(e).forEach((k) => { if (+k >= seg.start && e[k].end <= seg.end) delete e[k]; });
+        e[seg.start] = { end: seg.end, root: c.root, type: c.type || "", bass: c.bass == null ? -1 : c.bass, tones: c.tones, label: c.label };
+        state.chordEdits = e;
+      }
+      $("chordOk").onclick = function () {
+        const typed = typedChord();
+        if (typed === false) { $("chordErr").textContent = t("ch.bad"); $("chordErr").hidden = false; return; }
+        const c = typed || chordPick;
+        $("chordDlg").close();
+        if (!c) return;
+        setChordEdit(chordSeg, c);
+        track("smh_chord", { how: typed ? "typed" : "pick", source: harm.chordSource });
+        regenerate();
+      };
+      $("chordInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("chordOk").click(); } };
+      $("chordCancel").onclick = () => $("chordDlg").close();
+      // Split in two on a beat: the same chord twice, so each half can be changed
+      $("chordSplit").onclick = function () {
+        const s = chordSeg, mid = s.start + Math.max(24, Math.round((s.end - s.start) / 2 / 24) * 24);
+        if (mid >= s.end) return;
+        const c = { root: s.root, type: s.type, bass: s.bass, tones: s.tones, label: s.label };
+        setChordEdit({ start: s.start, end: mid }, c); setChordEdit({ start: mid, end: s.end }, c);
+        $("chordDlg").close();
+        regenerate();
+      };
+      $("chordUndo").onclick = function () {
+        const s = chordSeg, e = Object.assign({}, state.chordEdits);
+        Object.keys(e).forEach((k) => { if (+k < s.end && e[k].end > s.start) delete e[k]; });
+        state.chordEdits = e;
+        $("chordDlg").close();
+        regenerate();
+      };
+
+      // ---------- Moving a harmony note (a semitone up or down) ----------
+      let noteSel = null;
+      function harmNote(v, tick) {
+        const hv = harm && harm.voices.find((x) => x.id === v);
+        return hv ? hv.notes.find((n) => Math.abs(n.start - tick) <= 1) : null;
+      }
+      function openNote(v, tick) {
+        const n = harmNote(v, tick);
+        if (!n || busy) return;
+        noteSel = { v: v, tick: n.start };
+        $("noteTitle").textContent = t("nt.title", { name: t("harm.name." + v) });
+        renderNoteDlg();
+        openDlg($("noteDlg")); opener = $("score");
+      }
+      function renderNoteDlg() {
+        const n = harmNote(noteSel.v, noteSel.tick);
+        $("noteName").textContent = n ? midiName(n.midi + (state.transpose || 0)) : "";
+        $("noteReset").disabled = !(state.fixed[noteSel.v] && state.fixed[noteSel.v][noteSel.tick] != null);
+      }
+      function moveNote(d) {
+        const n = harmNote(noteSel.v, noteSel.tick);
+        if (!n) return;
+        const f = Object.assign({}, state.fixed); f[noteSel.v] = Object.assign({}, f[noteSel.v] || {});
+        f[noteSel.v][noteSel.tick] = clamp(n.midi + d, 12, 120);
+        state.fixed = f;
+        n.midi = f[noteSel.v][noteSel.tick];
+        try { ensureCtx(); playNote(n.midi + (state.transpose || 0), ctx.currentTime + 0.02, 0.5, 0.8, mixOf(outMap.findIndex((o) => o.voice === noteSel.v)).inst); } catch (e) {}
+        renderNoteDlg();
+        regenerate(450);
+      }
+      $("noteUp").onclick = () => moveNote(1);
+      $("noteDown").onclick = () => moveNote(-1);
+      $("noteReset").onclick = function () {
+        const f = Object.assign({}, state.fixed); f[noteSel.v] = Object.assign({}, f[noteSel.v] || {});
+        delete f[noteSel.v][noteSel.tick]; state.fixed = f;
+        $("noteDlg").close();
+        regenerate();
+      };
+      $("noteClose").onclick = () => $("noteDlg").close();
+      // A tap on a harmony note opens it (before the cursor handler below)
+      $("score").addEventListener("click", function (e) {
+        const el = e.target.closest && e.target.closest(".hnote");
+        if (!el || loopPick || mode === "edit") return;
+        e.stopImmediatePropagation();
+        openNote(el.dataset.voice, +el.dataset.tick);
+      }, true);
 
       // ---------- Edit mode (score-model.mjs + editor.mjs) ----------
       // The notes are edited as boxes on a piano roll. Going back to Score (or saving) turns them
@@ -2472,7 +2987,7 @@
       let mode = "score", SM = null, P = null, NN = null, model = null, modelXml = null, editor = null, dirty = false, staleScore = false;
       function trackName(i) {
         const tr = model.tracks[i], part = model.parts[tr.part];
-        return staffName(tr.part, tr.staff, model.parts.length, part.staves, partNames()[tr.part] || "");
+        return staffName(tr.part, tr.staff, model.parts.length, part.staves, srcName(tr.part));
       }
       function preview(midi) { try { ensureCtx(); playNote(midi, ctx.currentTime + 0.01, 0.3); } catch (e) {} }
       function onModelChange() {
@@ -2522,7 +3037,7 @@
             const E = await importApp("editor.mjs");
             // The editor shows and plays the notes transposed (the model keeps them as written).
             // Taps on the player keep a selected measure (Play starts from it)
-            editor = E.createEditor($("editWrap"), { model: model, t: t, track: state.mine >= 0 ? Math.max(0, model.tracks.findIndex((tr) => tr.part === state.mine)) : null, trackName: trackName, preview: preview, onChange: onModelChange, transpose: state.transpose || 0, keepSelectionIn: "#playerBar" });
+            editor = E.createEditor($("editWrap"), { model: model, t: t, track: harm && harm.melodyPart >= 0 ? Math.max(0, model.tracks.findIndex((tr) => tr.part === harm.melodyPart)) : null, trackName: trackName, preview: preview, onChange: onModelChange, transpose: state.transpose || 0, keepSelectionIn: "#playerBar" });
           } else editor.setTranspose(state.transpose || 0);
           editor.focus();
         } else {
@@ -2548,7 +3063,8 @@
       let playSrc = timeline;
       function source() {
         if (!(mode === "edit" && model)) return timeline;
-        const keys = model.tracks.map((tr) => tr.part + ":" + tr.staff), tr = state.transpose || 0;
+        // The parts of the score as read are mixed as they are in the shown score (the harmony is not played while editing)
+        const keys = model.tracks.map((tr) => Math.max(0, outMap.findIndex((o) => o.src === tr.part)) + ":" + tr.staff), tr = state.transpose || 0;
         return {
           events: SM.modelEvents(model).map((e) => [e[0], e[1], e[2] + tr, keys[e[3]]]),
           endQ: SM.modelEnd(model) / SM.PPQ,
@@ -2683,7 +3199,7 @@
         const ready = mode === "edit" ? !!(model && model.notes.length) : timeline.events.length > 0;
         $("playBtn").disabled = !ready || busy; $("stopBtn").disabled = !ready || busy;
         $("clearBtn").disabled = !state.xml || busy;
-        ["actShare", "actMp3", "actMidi", "actXml"].forEach((id) => { $(id).disabled = !state.xml || busy || exporting; });
+        ["actShare", "actMp3", "actMidi", "actXml", "actPdf", "actPng"].forEach((id) => { $(id).disabled = !state.xml || busy || exporting; });
         $("loopBtn").disabled = !ready || busy || mode === "edit";
         $("modeEdit").disabled = !state.xml || busy || !timeline.events.length;
         $("modeScore").setAttribute("aria-pressed", mode === "score"); $("modeEdit").setAttribute("aria-pressed", mode === "edit");
@@ -2803,6 +3319,48 @@
         download(new Blob([bytes], { type: "audio/midi" }), fileBase() + ".mid");
         track("smh_export", { type: "midi", result: "ok" });
       };
+      // Print / PDF: the browser's print dialog, with only the score (see @media print)
+      $("actPdf").onclick = async function () {
+        if (!state.xml) return;
+        if (mode === "edit") await setMode("score");
+        let pt = document.querySelector(".print-title");
+        if (!pt) { pt = document.createElement("div"); pt.className = "print-title"; $("score").before(pt); }
+        pt.textContent = state.title || "";
+        track("smh_export", { type: "pdf", result: "ok" });
+        window.print();
+      };
+      // Images: each page of the score as a PNG (OSMD draws one SVG per page)
+      $("actPng").onclick = async function () {
+        if (!state.xml || busy) return;
+        if (mode === "edit") await setMode("score");
+        const svgs = Array.from($("score").querySelectorAll("svg"));
+        try {
+          for (let i = 0; i < svgs.length; i++) {
+            const blob = await svgToPng(svgs[i]);
+            download(blob, fileBase() + (svgs.length > 1 ? "-" + (i + 1) : "") + ".png");
+          }
+          track("smh_export", { type: "png", result: "ok" });
+        } catch (e) { console.error(e); track("smh_export", { type: "png", result: "error" }); showError(t("err.png")); }
+      };
+      function svgToPng(svg) {
+        const w = svg.clientWidth || svg.getBoundingClientRect().width, h = svg.clientHeight || svg.getBoundingClientRect().height;
+        const copy = svg.cloneNode(true);
+        copy.setAttribute("xmlns", "http://www.w3.org/2000/svg"); copy.setAttribute("width", w); copy.setAttribute("height", h);
+        copy.querySelectorAll(".hnote").forEach((el) => el.classList.remove("hnote"));
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
+        return new Promise(function (resolve, reject) {
+          const img = new Image();
+          img.onload = function () {
+            const scale = 2, c = document.createElement("canvas");
+            c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+            const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.scale(scale, scale); g.drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            c.toBlob((b) => b ? resolve(b) : reject(new Error("png")), "image/png");
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("svg")); };
+          img.src = url;
+        });
+      }
       let lameLoading = null;
       function loadLame() {
         if (window.lamejs) return Promise.resolve(window.lamejs);
@@ -2940,7 +3498,7 @@
       $("menuHelp").addEventListener("click", function () { closeMenu(false); openDlg(helpDlg); opener = settingsBtn; });
       $("menuPrivacy").addEventListener("click", function () { closeMenu(false); openDlg(privacyDlg); opener = settingsBtn; });
       $("menuAbout").addEventListener("click", function () { closeMenu(false); loadLicenses(); openDlg(aboutDlg); opener = settingsBtn; });
-      [[helpDlg, "helpClose"], [privacyDlg, "privacyClose"], [aboutDlg, "aboutClose"], [$("camDlg"), null], [$("previewDlg"), "previewClose"]].forEach(function (pair) {
+      [[helpDlg, "helpClose"], [privacyDlg, "privacyClose"], [aboutDlg, "aboutClose"], [$("camDlg"), null], [$("previewDlg"), "previewClose"], [$("chordDlg"), null], [$("noteDlg"), null]].forEach(function (pair) {
         const dlg = pair[0];
         if (pair[1]) $(pair[1]).addEventListener("click", function () { dlg.close(); });
         dlg.addEventListener("close", function () { if (opener && opener.focus) opener.focus(); opener = null; });

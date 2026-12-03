@@ -32,11 +32,12 @@ const BASE_URL = "https://ktkwmr.com/sheetmusicharmonizer/";
 const JA_URL = BASE_URL + "ja/";
 
 // Japanese text for search results and social media shares
-const TITLE = "合唱の楽譜を撮るだけで音取り・パート練習（無料・スマホ対応）― パート練習プレイヤー";
-const DESCRIPTION = "合唱のパート練習（音取り）用の無料Webアプリ。楽譜を写真に撮る（PDF・MusicXMLも可）とパートに分け、自分のパートを大きく、ほかを小さく再生します。自分のパートのみ・自分以外（マイナスワン）、テンポ50〜150%、区間ループ、ドレミ表示、MP3保存。スマホ・PC対応、登録不要、楽譜はアップロードされません。";
-const OG_DESCRIPTION = "合唱の楽譜を撮って自分のパートを選ぶと、そのパートを大きく鳴らす音取り音源に。テンポ変更・ループ・ドレミ表示も。無料・登録不要・スマホ／PC対応。";
-const OG_IMAGE_ALT = "パート練習プレイヤー：合唱譜の自分のパートを強調し、パートごとのミキサーで再生";
-const LD_DESCRIPTION = "合唱などの楽譜の写真・画像・PDF・MusicXMLを読み取ってパートに分け、自分のパートを強調して再生する、音取り（パート練習）用のWebアプリ。";
+const TITLE = "Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）";
+const DESCRIPTION = "楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下・3声のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。";
+const OG_DESCRIPTION = "楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要・オフライン対応。";
+const OG_IMAGE_ALT = "Sheet Music Harmonizer：メロディの下にハモリのパートを加え、上にコードを書いた楽譜";
+const LD_DESCRIPTION = "楽譜の写真・画像・PDF・MusicXMLを読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えるWebアプリ。再生・編集・移調・保存ができます。";
+const LD_KEYWORDS = "ハモリ, ハモリ 作成, 楽譜 ハモリ, コード 推定, ハーモニー, 無料, 登録不要, オフライン";
 
 const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const escapeText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -69,6 +70,7 @@ replaceOnce(/(<meta property="og:url" content=")[^"]*(")/, `$1${JA_URL}$2`, "og:
 replaceOnce(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escapeAttr(OG_IMAGE_ALT)}$2`, "og:image:alt");
 replaceOnce(/("url": ")https:\/\/ktkwmr\.com\/sheetmusicharmonizer\/(")/, `$1${JA_URL}$2`, "JSON-LD url");
 replaceOnce(/("description": ")[^"]*(")/, `$1${LD_DESCRIPTION}$2`, "JSON-LD description");
+replaceOnce(/("keywords": ")[^"]*(")/, `$1${LD_KEYWORDS}$2`, "JSON-LD keywords");
 replaceOnce(/"inLanguage": "en"/, '"inLanguage": "ja"', "JSON-LD inLanguage");
 
 let html = head + src.slice(headEnd);

@@ -3,7 +3,7 @@
   "compatibility_date": "2026-10-01",
   "observability": { "enabled": true },
   // Regenerates ja/index.html, the info pages, and sitemap.xml before deploy / dev
-  "build": { "command": "node scripts/build-ja.mjs && node scripts/build-pages.mjs" },
+  "build": { "command": "node scripts/make-samples.mjs && node scripts/build-ja.mjs && node scripts/build-pages.mjs" },
   // Required by `wrangler preview`, which Workers Builds runs for non-production branches
   "previews": {},
   // Twelfth app on ktkwmr.com: this Worker only serves /sheetmusicharmonizer/*.
