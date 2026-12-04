@@ -1,19 +1,23 @@
 # 残りの作業（TODO）
 
-最終更新: 2026-12-04。終わったものは消すか、各資料（`baseline-status.md`・`article-review.md`・CLAUDE.md）に結果を書いてから消す。
+最終更新: 2026-12-04（「いつ」の列を追加。ベースライン §12-15、ktkwmr/webapp-baseline#38）。終わったものは消すか、各資料（`baseline-status.md`・`article-review.md`・CLAUDE.md）に結果を書いてから消す。
 担当: 👤 人間 / 🤖 Claude / 🤝 人間が決めて Claude が作業
 
 ## 1. 公開まで（順番どおり）
 
-| # | 担当 | 作業 | メモ |
-|---|---|---|---|
-| 1-1 | ✅ | PR を作る | ktkwmr/SheetMusicHarmonizer#1・ktkwmr/ktkwmr.com#26（2026-12-04）。トップページの #26 はアプリの公開後にマージする（先にマージするとリンク切れ）。#26 は Cloudflare のプレビュービルドが成功 |
-| 1-2 | 👤 | Cloudflare の GitHub App にこのリポジトリを許可し、Workers Builds に接続（Production branch `main`） | ベースライン §1-8・§2-11。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録される。接続するまで #1 にはプレビュービルドが出ない（いまは GitHub Actions の test だけ、成功） |
-| 1-3 | 👤 | PR のプレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
-| 1-4 | 👤 | PR のプレビューで実機確認（下の表） | iPhone Safari・Android Chrome は Claude の環境では確かめられない |
-| 1-5 | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_sample`・`smh_melody`・`smh_voices`・`smh_chord` が新しい） |
-| 1-6 | 👤 | squash マージ → 本番の動作確認 → `ktkwmr.com` の PR をマージ | |
-| 1-7 | 👤 | GitHub の About（Description・Website・Topics）、SNS のカードの表示 | ベースライン §13 |
+いつ確かめるかは WEBAPP_BASELINE.md §12-15（①初回作成直後 → ②PR のプレビューでマージ前 → ③マージ後の本番）。
+
+| # | いつ（始める合図） | 担当 | 作業 | メモ |
+|---|---|---|---|---|
+| 1-1 | — | ✅ | PR を作る | ktkwmr/SheetMusicHarmonizer#1・ktkwmr/ktkwmr.com#26（2026-12-04）。#26 は Cloudflare のプレビュービルドが成功 |
+| 1-1b | **1-2 の前に** | 🤝 | `main` の `wrangler.jsonc` の `name`・`routes` を `sheetmusicharmonizer` に直す（ベースライン §2-19 の③） | `main` はコピーしたままで `name: partpracticeplayer`・ルート `ktkwmr.com/partpracticeplayer*`。このまま接続すると Part Practice Player のルートを付けようとする。人間が了承したら Claude が `main` に 1 コミット push する |
+| 1-2 | 1-1b が終わったら | 👤 | Cloudflare の GitHub App にこのリポジトリを許可し、Workers Builds に接続（Production branch `main`） | ベースライン §1-8・§2-11。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録される。接続したら Claude に伝える（Claude が #1 のプレビュービルドを確かめ、プレビュー URL を渡す） |
+| 1-3 | ② #1 に Workers Builds のチェックが success で付き、プレビュー URL が出たら | 👤 | プレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
+| 1-4 | ② 同上（1-3 と同時でよい） | 👤 | プレビューで実機確認（下の表） | 不具合は Claude が #1 で直し、直した所だけもう一度確かめる。問題がなければ 1-6 へ |
+| 1-5 | 1-6 の前後どちらでも | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_sample`・`smh_melody`・`smh_voices`・`smh_chord` が新しい）。同意バナーはプレビューにはないので、確かめるのは 1-6 の本番で |
+| 1-6 | 1-3・1-4 で問題がなくなったら | 👤 | #1 を squash マージ | |
+| 1-7 | ③ 本番デプロイが Active になったら（ベースライン §2-13） | 👤 | 本番で確かめる: 日英・スマホ・PC、PWA として追加して起動・オフライン、同意バナーと GA4、Web Analytics の beacon（§11-4） | プレビューは workers.dev の別のドメインなので、PWA とキャッシュは本番で試し直す |
+| 1-8 | ③ 1-7 が済んだら | 👤 | ktkwmr/ktkwmr.com#26 をマージし、トップページのカードからアプリが開くか確かめる。GitHub の About（Description・Website・Topics）、SNS のカード（ベースライン §13） | #26 を先にマージするとカードのリンクが 404 になる |
 
 ### 実機確認（1-4）
 
@@ -40,7 +44,7 @@
 | 3-1 | 相互リンク。仕様は「Sheet Music Player・Vocal Harmony Maker からこのアプリへ」も求めるが、ベースライン §9-18 は相互リンクを避ける | 案: このアプリからの片方向だけにする（今の状態）。`webapp-baseline` の `related-apps.json` にこのアプリの行を足す PR は、決まったら 🤖 |
 | 3-2 | 利用状況の計測（Zaraz → GA4）。ベースライン §17 では初回は入れないが、Part Practice Player から引き継いで入れたまま | 残す（今の状態）／外す |
 | 3-3 | 下ハモの度数。仕様は「5度下／6度下」で、6度下だけを作った | 6度下だけ（今の状態）／5度下も足す（🤖 `harmonize.mjs` の `VOICES` とチップ・文言・記事） |
-| 3-4 | ベースラインへの追記案「既存アプリをコピーして新しいアプリを作る手順」 | 了承されたら 🤖 が `webapp-baseline` に PR（`docs/baseline-status.md` の末尾に案） |
+| 3-4 | ベースライン §2-19（既存アプリのコピー）への追記案: 元のアプリ固有のもの（広告・計測・関連リンク・記事・アイコン・OG 画像・引き継ぎ資料）の一覧を作って順に外す。英語ページの静的な文言（`data-i18n` の要素の中身）も `I18N.en` に合わせ直す | 了承されたら 🤖 が `webapp-baseline` に PR（`docs/baseline-status.md` の末尾） |
 
 ## 4. まだ作っていないもの（🤖、優先度順）
 
