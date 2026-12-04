@@ -11,7 +11,7 @@
 ## 共通ベースライン
 - 独自機能以外の共通項目は ktkwmr/webapp-baseline（非公開）の WEBAPP_BASELINE.md に従う。
   セッションに無ければ add_repo（read。更新するときは push）で追加して読む。
-- 各項目の状態は docs/baseline-status.md に記録する。
+- 各項目の状態は docs/baseline-status.md に記録する。残りの作業（人間の作業・判断待ち・未実装・未確認）は docs/todo.md にまとめ、終わったら消す。
 - どのアプリにも当てはまる新しい作業・設定・落とし穴が出てきたら、作業の最後に
   ベースラインへの追記案を出す（ユーザーが了承したらベースラインのリポジトリに PR）。
 - 共通部分のファイル（`wrangler.jsonc`、`public/_headers`、`sw.js`、workflows など）を直したら、`webapp-baseline/templates/` の同じファイルも直す案を出す。
@@ -88,7 +88,7 @@
   - ハモリ（`harmonize`）: 候補はメロディから 3〜12 半音（同音・2度なし）の調の音とコードの音。点数は欲しい音程（`VOICES`）、メロディがコードの音ならコードの音、経過音なら音階で 3度／6度の音（`scaleStep`）、跳躍の大きさ・メロディと反対向きの跳躍。フレーズ全体で動的計画法（1 拍以上の休符で区切る）。音域（`defaultRange`＝メロディ ±12 半音、`state.ranges`）を外れた候補は 1 オクターブ反対側へ。利用者が動かした音は `state.fixed[voice][開始 tick]`（移調前の MIDI）。
   - 出力（`buildOutput`）: 元の `<harmony>` を消し、コードをメロディのパートに書く（音の途中は `<offset>`）。ハモリのパートはメロディのパートの写しを `buildXml` で書き直して作り（id `H1`…）、メロディの歌詞を写す。
   - 画面: メロディの表示と［変更］（`#harmBar`・`#pickPanel`、`renderHarm`・`showPicker`）、ハモリの種類のチップ（`data-voice`。「3声」は 3度上＋3度下）、小節ごとのコードのチップ（`renderChords`）とコードの画面（`#chordDlg`。候補は推定・次点・調のコード、入力は `parseChord`、移調中は移調ぶんを引いて記録、2 つに分ける・推定に戻す）、ハモリの音符のタップ（`markHarmonyNotes` が OSMD の音符の SVG に `.hnote` を付け、`#noteDlg` で半音ずつ動かす）。メロディは青（`MEL_COLOR`）、ハモリはオレンジ（`HARM_COLOR`）。設定を変えたら `regenerate` で描き直す。編集画面（ピアノロール）は元の楽譜を直すもので、ハモリは鳴らさない。
-  - 仕様のうち、ハモリを同じ段に書く表示（任意）と、画面写真つきの記事はまだない。
+  - 仕様のうち、ハモリを同じ段に書く表示（任意）と、画面写真つきの記事はまだない（`docs/todo.md`）。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 本番サイト・Cloudflare 管理画面・外部 CDN にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。
 - 動作確認は `npx wrangler dev`（`_headers` が効く）＋ Playwright の Chromium で、テスト用の楽譜画像の読み取り → 表示 → 再生 → カーソルの移動と、MusicXML（.musicxml・.mxl）の読み込みまで通す。テスト用のブラウザプロファイルは使い回さない（Tesseract.js や Cache Storage に古いデータが残ると結果が変わる）。

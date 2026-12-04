@@ -115,6 +115,7 @@ wrangler.jsonc                  # Cloudflare Workers (static assets, route ktkwm
 CLAUDE.md                       # instructions for Claude Code
 docs/baseline-status.md         # status of the shared web app baseline items
 docs/spec.md                    # the requirements (実装依頼)
+docs/todo.md                    # remaining work: human tasks, open decisions, not built yet, unverified
 tests/                          # unit tests (score-model, parts, note-names, harmonize); tests/scores/: choral test scores and images
 ```
 
