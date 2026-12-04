@@ -10,8 +10,8 @@
 | # | いつ（始める合図） | 担当 | 作業 | メモ |
 |---|---|---|---|---|
 | 1-1 | — | ✅ | PR を作る | ktkwmr/SheetMusicHarmonizer#1・ktkwmr/ktkwmr.com#26（2026-12-04）。#26 は Cloudflare のプレビュービルドが成功 |
-| 1-1b | **1-2 の前に** | 🤝 | `main` の `wrangler.jsonc` の `name`・`routes` を `sheetmusicharmonizer` に直す（ベースライン §2-19 の③） | `main` はコピーしたままで `name: partpracticeplayer`・ルート `ktkwmr.com/partpracticeplayer*`。このまま接続すると Part Practice Player のルートを付けようとする。人間が了承したら Claude が `main` に 1 コミット push する |
-| 1-2 | 1-1b が終わったら | 👤 | Cloudflare の GitHub App にこのリポジトリを許可し、Workers Builds に接続（Production branch `main`） | ベースライン §1-8・§2-11。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録される。接続したら Claude に伝える（Claude が #1 のプレビュービルドを確かめ、プレビュー URL を渡す） |
+| 1-1b | — | ✅ | `main` の `wrangler.jsonc` の `name`・`routes` を `sheetmusicharmonizer` に直す（ベースライン §2-19 の③） | 2026-12-04、`main` の `24c8c4a`。直す前の `main` は Cloudflare でビルドされていない（Part Practice Player のルートには触れていない） |
+| 1-2 | — | ✅ | Cloudflare に接続 | 2026-12-04。`main` の本番ビルドと #1 のプレビュービルド（`previews/claude-keen-edison-yd3zoo`）がどちらも成功。本番は `main` がまだコピーのままなので、マージまで `/sheetmusicharmonizer/` は 404 |
 | 1-3 | ② #1 に Workers Builds のチェックが success で付き、プレビュー URL が出たら | 👤 | プレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
 | 1-4 | ② 同上（1-3 と同時でよい） | 👤 | プレビューで実機確認（下の表） | 不具合は Claude が #1 で直し、直した所だけもう一度確かめる。問題がなければ 1-6 へ |
 | 1-5 | 1-6 の前後どちらでも | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_sample`・`smh_melody`・`smh_voices`・`smh_chord` が新しい）。同意バナーはプレビューにはないので、確かめるのは 1-6 の本番で |
