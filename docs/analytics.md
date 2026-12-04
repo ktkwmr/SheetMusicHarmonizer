@@ -5,10 +5,10 @@
 
 ## しくみ
 
-- `index.html`・記事のページ（`scripts/pages/layout.mjs`）の `<head>` で `/cdn-cgi/zaraz/i.js`（Zaraz）と `/partpracticeplayer/usage-events.js` を読む。
+- `index.html`・記事のページ（`scripts/pages/layout.mjs`）の `<head>` で `/cdn-cgi/zaraz/i.js`（Zaraz）と `/sheetmusicharmonizer/usage-events.js` を読む。
   Zaraz の「Auto-inject script」は切ってあるので、Zaraz が動くのはこのタグを書いたページだけ。
-- `usage-events.js`: タップ（`ppp_tap`）と、ページが見えていた時間・再生した時間（`ppp_engaged`）を送る。`window.smpTrack(name, params)` と `window.smpPlaying(on)` を `index.html` に渡す。フッターの「Cookie の設定」（`.cookie-settings`）で `zaraz.showConsentModal()` を開く。
-- `index.html`: ファイルを選んだとき（`ppp_open`）、読み取りの結果（`ppp_read`）、書き出し・共有（`ppp_export`）を送る。
+- `usage-events.js`: タップ（`smh_tap`）と、ページが見えていた時間・再生した時間（`smh_engaged`）を送る。`window.smpTrack(name, params)` と `window.smpPlaying(on)` を `index.html` に渡す。フッターの「Cookie の設定」（`.cookie-settings`）で `zaraz.showConsentModal()` を開く。
+- `index.html`: ファイルを選んだとき（`smh_open`）、読み取りの結果（`smh_read`）、書き出し・共有（`smh_export`）を送る。
 - Zaraz がないとき（`wrangler dev`、workers.dev のプレビュー、ブラウザがブロック）は何も送らない。`i.js` が 404 になるだけで、アプリは動く。
 - 同じオリジン（`/cdn-cgi/zaraz/…`）なので CSP・COEP は変えていない。Zaraz が GA4 に送るのは Cloudflare のサーバーからで、ブラウザは Google に直接つながない。
 - `sw.js` は `/cdn-cgi/` をキャッシュしない（Zaraz のスクリプトはリクエストごとに作られる）。
@@ -21,14 +21,17 @@
 
 | イベント | パラメーター | いつ |
 |---|---|---|
-| `ppp_tap` | `button` | ボタン・リンクを押したとき。名前は要素の `id`（なければ `data-track`、テンポの ±5 は `bpm+5`、聞こえ方は `preset:emph` など、リンクは `link:/partpracticeplayer/guide/` や `link:github.com`、「Cookie の設定」は `cookie-settings`、それ以外は「上にある id:クラス名」）。アプリが自分で起こすクリック（ダウンロードなど）は数えない |
-| `ppp_engaged` | `seconds`, `play_seconds` | ページが隠れたとき・閉じたとき。前回から、ページが見えていた秒数と再生していた秒数 |
-| `ppp_open` | `via`（file / camera）, `kind`（image / pdf / xml / mxl / other、複数は `+` でつなぐ）, `files` | ファイルを選んだとき |
-| `ppp_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）、成功したときは `parts`（パートの数）, `voices`（歌のパートの数）, `acc`（伴奏あり 1）, `split`（1 段の 2 声部などを分けた 1） | 読み取り（MusicXML を開くのも含む）が終わったとき。合唱以外の楽譜がどのくらい使われているかを見る（引き継ぎ資料の未決事項） |
-| `ppp_pick` | `role`（voice / accompaniment / instrument / none）, `parts` | 自分のパートを選んだとき（名前は送らない） |
-| `ppp_export` | `type`（musicxml / midi / mp3 / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
+| `smh_tap` | `button` | ボタン・リンクを押したとき。名前は要素の `id`（なければ `data-track`、テンポの ±5 は `bpm+5`、聞こえ方は `preset:hacc` など、リンクは `link:/sheetmusicharmonizer/guide/` や `link:github.com`、「Cookie の設定」は `cookie-settings`、それ以外は「上にある id:クラス名」）。アプリが自分で起こすクリック（ダウンロードなど）は数えない |
+| `smh_engaged` | `seconds`, `play_seconds` | ページが隠れたとき・閉じたとき。前回から、ページが見えていた秒数と再生していた秒数 |
+| `smh_open` | `via`（file / camera）, `kind`（image / pdf / xml / mxl / other、複数は `+` でつなぐ）, `files` | ファイルを選んだとき |
+| `smh_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）、成功したときは `parts`（パートの数）, `voices`（歌のパートの数）, `acc`（伴奏あり 1）, `split`（1 段の 2 声部などを分けた 1）, `melody`（メロディの決め方 single / lyrics / voice / piano / top / none）, `chords`（コードの出どころ symbols / accompaniment / parts / melody / none）, `harmony`（ok / few / chords＝メロディが判別できない理由） | 読み取り（MusicXML・見本を開くのも含む）が終わったとき。メロディが判別できない楽譜・メロディだけの楽譜がどのくらいあるかを見る |
+| `smh_melody` | `role`（選んだ段の役割。voice / accompaniment / instrument）, `parts`, `auto`（アプリが選んだ段のまま 1） | メロディの段を確かめた・選び直したとき（名前は送らない） |
+| `smh_voices` | `voices`（up3 / down3 / down6 のどれか。2026-12-04 まではいくつも選べ、`+` でつないでいた） | ハモリの種類を変えたとき |
+| `smh_chord` | `how`（pick / typed）, `source`（symbols / accompaniment / parts / melody） | コードを変えたとき（どのコードかは送らない） |
+| `smh_nosound` | `reason`（interrupted / no-clock / stalled / create / start）, `times`（続けて何回目か） | ▶ で音が出なかった・止まったとき（`audioFailed`） |
+| `smh_export` | `type`（musicxml / midi / mp3 / pdf / png / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
 
-イベント名を足すときは `ppp_` で始める（GA4 で絞り込みやすくするため）。
+イベント名を足すときは `smh_` で始める（GA4 で絞り込みやすくするため）。
 
 ## 設定（Cloudflare・GA4。2026-11-13 に設定）
 
@@ -36,7 +39,7 @@
 - Zaraz（`ktkwmr.com`）: ツール GA4（自動のアクション Pageviews・Events はオン、E-commerce はオフ、Hide Originating IP はオフ）。
   Settings: Auto-inject script オフ、Data layer compatibility オフ、SPA support オフ、Trim IP addresses オン、Automatic Pageview Tracking オン。
   Consent: 有効、バナーを自動で表示、目的「Analytics」（ID `ZSup`）に GA4 を割り当て、Cookie 名 `zaraz-consent`。バナーの文言とボタンは英日。
-- Configuration Rule: このアプリを出すまでは Zaraz を全ページで止めていた。出したあとは「パスが `/partpracticeplayer` と `/cdn-cgi/` で始まらないページだけ Zaraz を止める」（ほかのアプリはプライバシーの説明を直してから広げる）。
+- Configuration Rule: このアプリを出すまでは Zaraz を全ページで止めていた。出したあとは「パスが `/sheetmusicharmonizer` と `/cdn-cgi/` で始まらないページだけ Zaraz を止める」（ほかのアプリはプライバシーの説明を直してから広げる）。
 
 ## GA4 で登録するカスタム定義
 
@@ -44,7 +47,7 @@ GA4 → 管理 → カスタム定義。登録しないとレポートに出な�
 
 | 種類 | 名前（パラメーター） | 範囲・単位 |
 |---|---|---|
-| カスタムディメンション | `button`, `via`, `kind`, `result`, `type`, `tempo`, `ui_lang` | イベント |
+| カスタムディメンション | `button`, `via`, `kind`, `result`, `type`, `tempo`, `ui_lang`, `melody`, `chords`, `harmony`, `voices`, `how`, `source`, `id` | イベント |
 | カスタム指標 | `seconds`, `play_seconds` | イベント・秒 |
 | カスタム指標 | `files`, `pages` | イベント・標準 |
 

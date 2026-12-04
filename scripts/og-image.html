@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of public/partpracticeplayer/og-image.png (1200x630). Regenerate with:
+<!-- Source of public/sheetmusicharmonizer/og-image.png (1200x630). Regenerate with:
      node scripts/render-og-image.mjs -->
 <html lang="en">
 <head>
@@ -7,32 +7,31 @@
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; background: #fff; color: #000;
     font-family: "Inter", "Segoe UI", system-ui, "Noto Sans CJK JP", "Noto Sans JP", sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { box-sizing: border-box; height: 100%; padding: 64px 96px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 28px; }
-  .brand svg { width: 104px; height: 104px; }
-  h1 { margin: 0; font-size: 72px; font-weight: 700; letter-spacing: -0.02em; }
-  p { margin: 0; font-size: 34px; color: #525252; line-height: 1.4; }
-  .mix { display: grid; grid-template-columns: 170px 1fr; gap: 14px 24px; align-items: center; font-size: 28px; font-weight: 700; }
-  .bar { height: 18px; border-radius: 9px; background: #e5e5e5; position: relative; }
-  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; background: #a3a3a3; }
-  .me { color: #2563eb; } .me + .bar i { background: #2563eb; }
-  .url { font-size: 28px; color: #737373; }
+  .wrap { box-sizing: border-box; height: 100%; padding: 64px 72px; display: grid; grid-template-columns: 1fr 560px; gap: 24px; }
+  .left { display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 24px; }
+  .brand svg { width: 96px; height: 96px; flex: none; }
+  h1 { margin: 0; font-size: 58px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+  p { margin: 0; font-size: 32px; color: #525252; line-height: 1.4; }
+  .key { display: flex; gap: 28px; font-size: 26px; font-weight: 700; }
+  .key .m { color: #2563eb; } .key .h { color: #c2410c; }
+  .url { font-size: 26px; color: #737373; }
+  .right { display: flex; align-items: center; }
+  .score { width: 560px; height: auto; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand">
-      <svg viewBox="0 0 28 28"><rect width="28" height="28" rx="7"/><path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/></svg>
-      <h1>Part Practice Player</h1>
+    <div class="left">
+      <div class="brand">
+        <svg viewBox="0 0 28 28"><rect width="28" height="28" rx="7"/><path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/></svg>
+        <h1>Sheet Music<br />Harmonizer</h1>
+      </div>
+      <p>Photograph a score and get a harmony part under the melody, with the chords.</p>
+      <div class="key"><span class="m">● Melody</span><span class="h">● Harmony</span></div>
+      <div class="url">ktkwmr.com/sheetmusicharmonizer</div>
     </div>
-    <p>Photograph a choral score, choose your part,<br />and hear it louder than the others.</p>
-    <div class="mix">
-      <span>Soprano</span><div class="bar"><i style="width:24%"></i></div>
-      <span class="me">Alto</span><div class="bar"><i style="width:100%"></i></div>
-      <span>Tenor</span><div class="bar"><i style="width:24%"></i></div>
-      <span>Bass</span><div class="bar"><i style="width:24%"></i></div>
-    </div>
-    <div class="url">ktkwmr.com/partpracticeplayer</div>
+    <div class="right"><svg class="score" viewBox="0 0 700 300" width="700" height="300"><text x="80" y="34" font-size="28" font-weight="700" fill="#000">C</text><text x="392" y="34" font-size="28" font-weight="700" fill="#000">F</text><text x="548" y="34" font-size="28" font-weight="700" fill="#000">C</text><text x="626" y="34" font-size="28" font-weight="700" fill="#000">G7</text><path d="M20 70h660 M20 84h660 M20 98h660 M20 112h660 M20 126h660" stroke="#a3a3a3" stroke-width="2"/><path d="M64 140h32" stroke="#a3a3a3" stroke-width="2"/><ellipse cx="80" cy="140" rx="10" ry="7.5" transform="rotate(-20 80 140)" fill="#2563eb"/><path d="M89 138v-46" stroke="#2563eb" stroke-width="2.6"/><path d="M142 140h32" stroke="#a3a3a3" stroke-width="2"/><ellipse cx="158" cy="140" rx="10" ry="7.5" transform="rotate(-20 158 140)" fill="#2563eb"/><path d="M167 138v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="236" cy="112" rx="10" ry="7.5" transform="rotate(-20 236 112)" fill="#2563eb"/><path d="M245 110v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="314" cy="112" rx="10" ry="7.5" transform="rotate(-20 314 112)" fill="#2563eb"/><path d="M323 110v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="392" cy="105" rx="10" ry="7.5" transform="rotate(-20 392 105)" fill="#2563eb"/><path d="M401 103v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="470" cy="105" rx="10" ry="7.5" transform="rotate(-20 470 105)" fill="#2563eb"/><path d="M479 103v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="548" cy="112" rx="10" ry="7.5" transform="rotate(-20 548 112)" fill="#2563eb"/><path d="M557 110v-46" stroke="#2563eb" stroke-width="2.6"/><ellipse cx="626" cy="119" rx="10" ry="7.5" transform="rotate(-20 626 119)" fill="#2563eb"/><path d="M635 117v-46" stroke="#2563eb" stroke-width="2.6"/><path d="M20 190h660 M20 204h660 M20 218h660 M20 232h660 M20 246h660" stroke="#a3a3a3" stroke-width="2"/><path d="M64 260h32" stroke="#a3a3a3" stroke-width="2"/><path d="M64 274h32" stroke="#a3a3a3" stroke-width="2"/><ellipse cx="80" cy="274" rx="10" ry="7.5" transform="rotate(-20 80 274)" fill="#c2410c"/><path d="M89 272v-46" stroke="#c2410c" stroke-width="2.6"/><path d="M142 260h32" stroke="#a3a3a3" stroke-width="2"/><path d="M142 274h32" stroke="#a3a3a3" stroke-width="2"/><ellipse cx="158" cy="274" rx="10" ry="7.5" transform="rotate(-20 158 274)" fill="#c2410c"/><path d="M167 272v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="236" cy="246" rx="10" ry="7.5" transform="rotate(-20 236 246)" fill="#c2410c"/><path d="M245 244v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="314" cy="246" rx="10" ry="7.5" transform="rotate(-20 314 246)" fill="#c2410c"/><path d="M323 244v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="392" cy="239" rx="10" ry="7.5" transform="rotate(-20 392 239)" fill="#c2410c"/><path d="M401 237v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="470" cy="239" rx="10" ry="7.5" transform="rotate(-20 470 239)" fill="#c2410c"/><path d="M479 237v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="548" cy="246" rx="10" ry="7.5" transform="rotate(-20 548 246)" fill="#c2410c"/><path d="M557 244v-46" stroke="#c2410c" stroke-width="2.6"/><ellipse cx="626" cy="253" rx="10" ry="7.5" transform="rotate(-20 626 253)" fill="#c2410c"/><path d="M635 251v-46" stroke="#c2410c" stroke-width="2.6"/></svg></div>
   </div>
 </body>
 </html>

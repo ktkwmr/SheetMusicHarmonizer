@@ -1,199 +1,133 @@
-// How to use the app, step by step.
-import { link, DEFAULT_BPM, MAX_FILES, BPM_RANGE } from "./parts.mjs";
+// How to use Sheet Music Harmonizer (the main guide), step by step.
+import { link, MAX_FILES, BPM_RANGE } from "./parts.mjs";
 
 export default {
   slug: "guide",
-  published: "2026-11-29",
+  published: "2026-12-03",
   en: {
-    title: "How to Practice Your Choir Part from a Photo of the Score (Guide)",
-    heading: "How to practice your choir part from a photo of the score",
-    nav: "How to use Part Practice Player",
-    description: "Step-by-step guide to Part Practice Player: photograph a choral score (or open a PDF or MusicXML file), choose your part, hear it louder than the others, slow it down, loop the hard measures, show note names, fix reading mistakes, and save an MP3 for your choir.",
+    title: "How to Add Harmony to Sheet Music from a Photo (Free Guide)",
+    heading: "How to use Sheet Music Harmonizer",
+    nav: "How to use Sheet Music Harmonizer",
+    description: "Step by step: photograph a score (or open a PDF or MusicXML file), check the melody the app found, choose a harmony a 3rd above, a 3rd below, or a 6th below, fix the chords, and play, transpose, or save the result as MusicXML, MIDI, MP3, or PDF. Free, no sign-up, offline.",
     body: () => `
-<p class="lead">Part Practice Player turns a photo of a choral score into a practice track for your own part. It reads the notes in your browser, sorts them into parts (soprano, alto, tenor, bass, accompaniment …), and plays your part louder than the others — or on its own, or everything except yours. It works on phones and computers, and it is free.</p>
+<p class="lead">Sheet Music Harmonizer adds a harmony part to sheet music. You give it a score — a photo, an image, a PDF, or a MusicXML file — and it finds the melody, works out the chords, and writes a harmony line next to the melody. Everything happens in your browser; the score is never uploaded.</p>
 
 <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
-  <li><a href="#need">What you need</a></li>
-  <li><a href="#open">Photograph or open the score</a></li>
-  <li><a href="#read">Wait for the reading</a></li>
-  <li><a href="#part">Choose your part</a></li>
-  <li><a href="#play">Play, and choose how the parts are heard</a></li>
-  <li><a href="#speed">Tempo, loop, and note names</a></li>
-  <li><a href="#fix">Fix reading mistakes</a></li>
-  <li><a href="#save">Save an MP3 for your choir</a></li>
-  <li><a href="#kinds">Which scores work</a></li>
-  <li><a href="#trouble">When it does not work</a></li>
+  <li><a href="#open">1. Open a score</a></li>
+  <li><a href="#melody">2. Check the melody</a></li>
+  <li><a href="#harmony">3. Choose the harmony</a></li>
+  <li><a href="#chords">4. Check the chords</a></li>
+  <li><a href="#notes">5. Move a harmony note</a></li>
+  <li><a href="#play">6. Play and practice</a></li>
+  <li><a href="#save">7. Save and share</a></li>
 </ol></nav>
 
-<h2 id="need">What you need</h2>
+<h2 id="open">1. Open a score</h2>
+<p>Tap <b>Take a photo or choose a file</b>. You can choose photos and images (JPEG, PNG, HEIC from an iPhone …), PDFs (every page is added), or a MusicXML file (.musicxml, .xml, .mxl). For a score of several pages, add the pages in order — one page per photo — and drag them to reorder if needed; up to ${MAX_FILES} files are read as one piece. Then press <b>Read the score</b>.</p>
+<p>The first time, the app downloads its reading engine (about 130 MB). After that it starts right away, even offline. Reading takes from about ten seconds to a minute per page. A MusicXML file opens at once, because it already contains the notes.</p>
+<p>For a good photo: straight on, in good light, the whole page in the frame, and no shadows across the staves. Printed music works best; handwriting is not supported.</p>
+
+<h2 id="melody">2. Check the melody</h2>
+<p>The app decides which staff is the melody, and says so above the score (“Melody: Soprano — the harmony is written for this staff”). Its rules:</p>
 <ul>
-  <li><b>A phone or a computer.</b> Tested on Safari on iPhone (iOS 27.2 or later), Chrome on Android, and Chrome or Edge (137 or later) on a computer. The reading engine needs a browser feature called JavaScript Promise Integration (JSPI); browsers without it show a message instead.</li>
-  <li><b>An internet connection the first time.</b> The app downloads its reading engine once (about 130 MB). After that it starts right away and also works offline — even in airplane mode.</li>
-  <li><b>Printed sheet music</b> in standard notation. Handwritten music, tablature, and chord charts cannot be read.</li>
+  <li>A single staff without chords is the melody.</li>
+  <li>A song with piano: the staff with the lyrics.</li>
+  <li>Piano music alone: the top notes of the right hand.</li>
+  <li>A score with several sung parts (a choir score): the top part — the app asks you to confirm.</li>
 </ul>
-<p>There is no account and nothing to install. The score is read inside your browser and never uploaded.</p>
+<p>Tap <b>Change</b> to choose another staff. If the app cannot use any staff as a melody — almost no notes were read, or the staff is mostly chords — it says “The melody could not be found in this score”. A brighter photo taken straight on, with one page per photo, usually fixes it.</p>
 
-<h2 id="open">1. Photograph or open the score</h2>
-<p>Press <b>Take a photo</b> and photograph the first page: straight on, in good light, with the whole page in the frame. Then add the next page the same way. The pages go into a numbered list (up to ${MAX_FILES} files); drag the handle to change the order. Press <b>Read the score</b> to read them in that order as one piece.</p>
-<p>You can also <b>Choose a file</b>: photos and scans (JPEG, PNG, HEIC on iPhone, …), PDFs, or a MusicXML file. A MusicXML file (for example one downloaded from a choir library or exported from MuseScore) opens immediately and gives the most accurate result, because nothing has to be read from a picture.</p>
+<h2 id="harmony">3. Choose the harmony</h2>
+<p>Under <b>Harmony</b>, choose one: <b>3rd above</b>, <b>3rd below</b>, or <b>6th below</b>. The harmony is its own staff, in orange: the 3rd above right over the melody (in blue), the others right under it. The chord names are on the top staff. The harmony has the melody's rhythm and lyrics, so it can be sung on the same words. How the notes are chosen is explained in ${link("en", "how-it-works", "How the harmony is written")}.</p>
 
-<h2 id="read">2. Wait for the reading</h2>
-<p>A progress bar shows each step. Reading takes roughly 10 to 60 seconds per page, depending on the device and the number of staves; a choral score with many staves takes longer than a melody. The screen stays on while the app reads. You can cancel at any time.</p>
+<h2 id="chords">4. Check the chords</h2>
+<p>The chord symbols are written above the score and listed by measure under <b>Chords</b>. They come from, in this order:</p>
+<ol>
+  <li>chord symbols written in the score (in a MusicXML file);</li>
+  <li>the accompaniment (piano or the other parts), beat by beat;</li>
+  <li>the melody alone, when there is nothing else — then the chords are shown with dashed borders: they are a guess, so please check them.</li>
+</ol>
+<p>Tap a chord to change it: choose one of the suggestions (the app's runners-up and the chords of the key), or type a name such as <code>Am7</code>, <code>G/B</code>, or <code>N.C.</code>. <b>Split in two</b> lets a measure have two chords. The harmony is written again at once. See ${link("en", "chords", "How the chords are found, and how to fix them")}.</p>
 
-<h2 id="part">3. Choose your part</h2>
-<p>When the score is read, the app asks <b>“Which part do you sing?”</b> and shows a button for each part it found:</p>
+<h2 id="notes">5. Move a harmony note</h2>
+<p>Tap an orange note on the score to move it a semitone up or down. The rest of the line stays as it was, and the note is kept when you change other things. <b>Back to the automatic note</b> undoes it. To change the range of a harmony part (for example for a lower voice), open <b>Mixer</b> and set its <b>Range</b>; notes outside it are written an octave the other way.</p>
+
+<h2 id="play">6. Play and practice</h2>
+<p>▶ plays and ❚❚ pauses; ■ stops and goes back to the start. Click a note to start from there. What you hear:</p>
 <ul>
-  <li>Each staff becomes a part. When two voices share a staff (soprano and alto on one staff, or tenor and bass), they are split into an upper and a lower part. In a chord on one stem, the top note goes to the upper part and the lower note to the lower part; a single note goes to both, because both voices sing it.</li>
-  <li>A piano accompaniment on two staves stays together as one part, “Accompaniment”.</li>
-  <li>The names come from the score when they can be read (Soprano, S., Alto, Women, Men …); otherwise they are guessed from the number of parts and their range. Tap <b>✎</b> to rename a part.</li>
+  <li><b>All</b> — the melody, the harmony, and the accompaniment.</li>
+  <li><b>Harmony + accompaniment</b> — the harmony with the accompaniment, without the melody or the other singing parts.</li>
+  <li><b>Harmony only</b> — the harmony on its own.</li>
+  <li><b>Without harmony</b> — sing the harmony yourself against the melody.</li>
 </ul>
-<p>Tap your part. You can choose again at any time with <b>My part</b> above the score, or pick <b>Just listen to all the parts</b>.</p>
+<p>The tempo can be changed with −5 / +5, the number, or the slider (${BPM_RANGE[0]}–${BPM_RANGE[1]}). <b>Loop</b> repeats the measures you tap. <b>Transpose</b> moves everything — the notes and the chord names — by semitones, to fit your voice. <b>Note names</b> shows Do Re Mi (or C D E) under the melody and the harmony. ${link("en", "harmony-practice", "How to practice singing harmony")} has a practice routine.</p>
 
-<h2 id="play">4. Play, and choose how the parts are heard</h2>
-<p>Press <b>▶</b>. A blue cursor moves along the score, and your part is shown in blue. <b>❚❚</b> pauses and <b>■</b> stops and goes back to the beginning. Click a note to start from there.</p>
-<p>Four buttons set how the parts are heard:</p>
-<ul>
-  <li><b>Mine louder</b>: your part clearly, the others softly — the usual way to learn a part.</li>
-  <li><b>Mine only</b>: just your part.</li>
-  <li><b>All but mine</b>: everything except your part (a “minus one”). Sing your part against the others to check that you can hold it.</li>
-  <li><b>All</b>: every part at the same volume.</li>
-</ul>
-<p><b>Accompaniment</b> turns the piano on or off. <b>Mixer</b> opens one row per part with its volume, its sound (piano, organ, flute, or a soft voice), and mute (M) and solo (S) buttons. The sung parts start with the soft voice, a held sound that is easy to sing along with, and the accompaniment with the piano, so the voices stand out from the piano.</p>
-
-<h2 id="speed">5. Tempo, loop, and note names</h2>
-<ul>
-  <li><b>Tempo</b>: <b>−5</b> / <b>+5</b>, typing a number, or the slider (${BPM_RANGE[0]}–${BPM_RANGE[1]}) change the tempo, even while it plays. It starts at the tempo of the score, which the app reads from the metronome mark or tempo word on the page and writes above the first measure (♩ = ${DEFAULT_BPM} when there is none), so you can always see how far you have slowed down.</li>
-  <li><b>Loop</b>: tap Loop, then the first and the last measure on the score. Those measures repeat until you tap Loop again.</li>
-  <li><b>Note names</b>: shows the names under the notes of your part — fixed Do (ド レ ミ / C D E) or movable Do (Do is the key note). Tap again to switch, or to turn them off.</li>
-  <li><b>Metronome</b> and <b>Count-in</b> (one measure of clicks before the music starts) help you come in on time. <b>Transpose</b> moves everything up or down by semitones.</li>
-</ul>
-<p>For a way to use these step by step, see ${link("en", "learn-your-part", "how to learn your choir part")}.</p>
-
-<h2 id="fix">6. Fix reading mistakes</h2>
-<p>Reading a photo is never perfect: a note may be a step off, a rhythm may be wrong, or a note may land in the wrong part. Listen to your part and compare it with the page. To fix it, switch to <b>Edit</b>:</p>
-<ul>
-  <li>Each note is a box on a piano roll. Drag it up or down for the pitch, sideways for the timing, and drag its right edge for the length. Click an empty spot to add a note; right-click (or select and press Delete) to remove one.</li>
-  <li>Choose the part to edit with the buttons at the top. To move notes to another part, select them (drag over them) and choose the part in <b>Move selected notes to…</b>.</li>
-  <li>Measures marked <b>!</b> did not add up when they were read; check them first.</li>
-</ul>
-<p>Press ▶ while you edit to hear the change right away. Back in <b>Score</b>, the score is drawn again with your changes.</p>
-
-<h2 id="save">7. Save an MP3 for your choir</h2>
-<p><b>Save MP3</b> records exactly what you hear — for example the alto part louder and slowed down — so you can send it to the other altos or play it in the car. <b>Save MIDI</b> saves one track per part, and the MusicXML file opens in MuseScore and other notation apps. <b>Share</b> sends the app's link with the MusicXML file. The last 10 scores are kept under <b>Recent scores</b>, with your part, names, and mix.</p>
-
-<h2 id="kinds">Which scores work</h2>
-<ul>
-  <li><b>Choir with piano</b> (each voice on its own staff, or two voices per staff): the voices become parts and the piano becomes the accompaniment. This is what the app is made for.</li>
-  <li><b>Hymn style</b> (soprano and alto on the upper staff, tenor and bass on the lower): four parts.</li>
-  <li><b>Piano music</b>: right hand and left hand, for practicing one hand.</li>
-  <li><b>Band and ensemble parts</b>: one part per staff. Transposing instruments are played as written.</li>
-  <li><b>A single melody</b>: played as one part. To simply hear a score, <a href="/sheetmusicplayer/">Sheet Music Player</a> works well too.</li>
-</ul>
-
-<h2 id="trouble">When it does not work</h2>
-<ul>
-  <li><b>No staves were found</b>: take the photo again straight on, closer, in better light. Tablature and chord charts cannot be read.</li>
-  <li><b>The parts are mixed up</b>: when a system changes the number of staves (a piano-only introduction, for example), the app matches the parts by their range; check the result and move notes in <b>Edit</b> if needed. Reading each page separately can also help.</li>
-  <li><b>Out of memory</b> (more likely on a phone): close other tabs and read fewer pages at a time.</li>
-  <li><b>No sound on an iPhone</b>: turn up the volume. The app plays even when the phone is in silent mode, but some older iOS versions may stay silent; then switch silent mode off.</li>
-</ul>
-<p>More answers are in the ${link("en", "faq", "FAQ")}.</p>
+<h2 id="save">7. Save and share</h2>
+<p>Under the score: <b>Share</b>, <b>Save MP3</b> (what you hear, at your tempo and mix), <b>Save MIDI</b>, <b>Save as MusicXML</b> (the score with the harmony parts and the chord symbols, which opens in MuseScore and other notation apps), <b>Print / save as PDF</b>, and <b>Save as images (PNG)</b>. The last 10 scores, with their harmony settings and chord changes, are kept under <b>Recent scores</b>.</p>
+<p>If the reading made a mistake in the notes, fix it in <b>Edit</b> (drag a note to change its pitch or timing); the harmony is written again from the corrected notes.</p>
 `,
   },
   ja: {
-    title: "合唱の楽譜を撮るだけで音取り：パート練習プレイヤーの使い方",
-    heading: "パート練習プレイヤーの使い方（合唱の音取り）",
+    title: "楽譜の写真からハモリを作る方法（使い方ガイド）",
+    heading: "Sheet Music Harmonizer の使い方：楽譜にハモリを付ける",
     nav: "使い方ガイド",
-    description: "パート練習プレイヤーの使い方。合唱の楽譜を写真に撮る（PDF・MusicXML も可）と、パートごとに分けて再生。自分のパートを選んで大きく鳴らし、テンポを落としたり、難しい小節をくり返したり、ドレミを表示したりして音取りができます。読み取りミスの直し方、合唱団で共有する MP3 の作り方も。",
+    description: "楽譜を撮る（PDF・MusicXMLも可）だけでハモリを作る手順。アプリが見つけたメロディの確認、3度上・3度下・6度下のハモリの選び方、コードの直し方、再生・移調、MusicXML・MIDI・MP3・PDFでの保存まで。無料・登録不要・オフライン対応。",
     body: () => `
-<p class="lead">パート練習プレイヤーは、合唱の楽譜の写真から、自分のパートの音取り音源を作るアプリです。ブラウザの中で音符を読み取り、ソプラノ・アルト・テノール・バス・伴奏などのパートに分けて、自分のパートを大きく、ほかを小さく鳴らします。自分のパートだけ、自分以外（マイナスワン）にも切り替えられます。スマホ・PC のどちらでも、無料で使えます。</p>
+<p class="lead">Sheet Music Harmonizer は、楽譜にハモリのパートを付ける Web アプリです。楽譜（写真・画像・PDF・MusicXML）を開くと、メロディを見つけてコードを推定し、メロディにハモリを書き加えます。すべてブラウザの中で行い、楽譜をアップロードすることはありません。</p>
 
 <nav class="toc" aria-label="目次"><b>目次</b><ol>
-  <li><a href="#need">必要なもの</a></li>
-  <li><a href="#open">楽譜を撮る・開く</a></li>
-  <li><a href="#read">読み取りを待つ</a></li>
-  <li><a href="#part">自分のパートを選ぶ</a></li>
-  <li><a href="#play">再生とパートの聞こえ方</a></li>
-  <li><a href="#speed">テンポ・ループ・階名</a></li>
-  <li><a href="#fix">読み取りミスを直す</a></li>
-  <li><a href="#save">合唱団で共有する MP3 を作る</a></li>
-  <li><a href="#kinds">使える楽譜</a></li>
-  <li><a href="#trouble">うまくいかないとき</a></li>
+  <li><a href="#open">1. 楽譜を開く</a></li>
+  <li><a href="#melody">2. メロディを確かめる</a></li>
+  <li><a href="#harmony">3. ハモリを選ぶ</a></li>
+  <li><a href="#chords">4. コードを確かめる</a></li>
+  <li><a href="#notes">5. ハモリの音を動かす</a></li>
+  <li><a href="#play">6. 再生して練習する</a></li>
+  <li><a href="#save">7. 保存・共有する</a></li>
 </ol></nav>
 
-<h2 id="need">必要なもの</h2>
+<h2 id="open">1. 楽譜を開く</h2>
+<p>「<b>楽譜を撮影・選択</b>」を押します。写真や画像（JPEG・PNG・iPhone の HEIC など）、PDF（全ページを追加）、MusicXML（.musicxml・.xml・.mxl）を選べます。何ページもある楽譜は、1 枚の写真に 1 ページずつ順番に追加し、必要ならドラッグで並べ替えます。${MAX_FILES} ファイルまで 1 曲として読み取ります。最後に「<b>楽譜を読み取る</b>」を押します。</p>
+<p>初回だけ読み取りエンジン（約 130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。読み取りには 1 ページ 10 秒〜1 分ほどかかります。MusicXML は音符がそのまま入っているので、すぐに開きます。</p>
+<p>うまく読み取るコツ：楽譜の正面から、明るい場所で、ページ全体が入るように、五線に影がかからないように撮ります。印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</p>
+
+<h2 id="melody">2. メロディを確かめる</h2>
+<p>アプリがどの段をメロディにするかを決め、楽譜の上に「<b>ソプラノ の段をメロディとして使います。</b>」のように表示します。決め方は次のとおりです。</p>
 <ul>
-  <li><b>スマホか PC。</b>動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。読み取りエンジンには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します。</li>
-  <li><b>初回だけインターネット接続。</b>読み取りエンジン（約 130MB）を一度だけダウンロードします。2 回目からはすぐに始まり、オフライン（機内モード）でも使えます。</li>
-  <li><b>印刷された楽譜</b>（五線譜）。手書きの楽譜、TAB 譜、コード譜は読み取れません。</li>
+  <li>和音のない 1 段だけの楽譜は、その段</li>
+  <li>歌とピアノの楽譜は、歌詞のある段</li>
+  <li>ピアノだけの楽譜は、右手のいちばん上の音</li>
+  <li>歌のパートがいくつもある楽譜（合唱譜）は、いちばん上のパート（確認を求めます）</li>
 </ul>
-<p>登録もインストールも要りません。楽譜はブラウザの中で読み取り、アップロードしません。</p>
+<p>違うときは「<b>変更</b>」で選び直します。メロディに使える段がない（音符がほとんど読み取れなかった、ほとんど和音だった）ときは「この楽譜はメロディが判別できません」と表示します。明るい場所で、正面から、1 枚に 1 ページずつ撮り直すと読み取れることが多いです。</p>
 
-<h2 id="open">1. 楽譜を撮る・開く</h2>
-<p>「写真を撮る」を押して、1 ページ目を撮ります。正面から、明るい場所で、ページ全体が入るように撮ってください。続けて次のページも同じように追加します。ページは番号付きの一覧に並び（${MAX_FILES} ファイルまで）、ハンドルをドラッグすると順番を変えられます。「楽譜を読み取る」を押すと、並んだ順に 1 曲として読み取ります。</p>
-<p>「ファイルを選ぶ」から、写真やスキャン（JPEG・PNG、iPhone の HEIC など）、PDF、MusicXML も開けます。MusicXML（合唱曲のライブラリからダウンロードしたものや、MuseScore で書き出したもの）は画像からの読み取りがいらないので、すぐに開けて、いちばん正確です。</p>
+<h2 id="harmony">3. ハモリを選ぶ</h2>
+<p>「<b>ハモリ</b>」で <b>3度上</b>・<b>3度下</b>・<b>6度下</b>から 1 つ選びます。ハモリはオレンジの段として、3度上はメロディ（青）のすぐ上に、ほかはすぐ下に加わります。コード名はいちばん上の段に書きます。ハモリはメロディと同じリズム・同じ歌詞なので、同じ言葉で歌えます。音の選び方は「${link("ja", "how-it-works", "ハモリを作るしくみ")}」で説明しています。</p>
 
-<h2 id="read">2. 読み取りを待つ</h2>
-<p>進み具合がバーで表示されます。端末の性能と段の数によって、1 ページ 10〜60 秒ほどかかります。段の多い合唱譜は、単旋律より時間がかかります。読み取りのあいだは画面が消えないようにしています。途中でキャンセルもできます。</p>
+<h2 id="chords">4. コードを確かめる</h2>
+<p>コードは楽譜の上に書き、「<b>コード</b>」に小節ごとに並べます。次の順で決めます。</p>
+<ol>
+  <li>楽譜（MusicXML）に書かれたコード</li>
+  <li>伴奏（ピアノやほかのパート）から、拍ごとに推定</li>
+  <li>どちらもないときは、メロディだけから推定（点線で表示します。推測なので確かめてください）</li>
+</ol>
+<p>コードをタップすると変えられます。候補（アプリの次点の推定と、その調のコード）から選ぶか、<code>Am7</code>・<code>G/B</code>・<code>N.C.</code> のように入力します。「<b>2つに分ける</b>」で 1 小節に 2 つのコードを置けます。ハモリはすぐに書き直します。詳しくは「${link("ja", "chords", "コードの推定と直し方")}」をご覧ください。</p>
 
-<h2 id="part">3. 自分のパートを選ぶ</h2>
-<p>読み取りが終わると「あなたのパートは？」と聞かれ、見つかったパートのボタンが並びます。</p>
+<h2 id="notes">5. ハモリの音を動かす</h2>
+<p>楽譜のオレンジの音符をタップすると、半音ずつ上げ下げできます。ほかの音はそのままで、ほかの設定を変えても動かした音は残ります。「<b>自動の音に戻す</b>」で元に戻ります。ハモリの音域（低い声で歌うときなど）は「<b>ミキサー</b>」の「<b>音域</b>」で変えられ、音域を外れる音は 1 オクターブ反対側に書きます。</p>
+
+<h2 id="play">6. 再生して練習する</h2>
+<p>▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。音符をクリックすると、そこから再生します。聞こえ方は次の 4 つです。</p>
 <ul>
-  <li>段ごとに 1 つのパートになります。1 段に 2 声部が書かれているとき（ソプラノとアルトが 1 段、テノールとバスが 1 段など）は、上のパートと下のパートに分けます。1 本の符尾の和音は、上の音を上のパート、下の音を下のパートにします。音が 1 つだけのところは、両方のパートが同じ音を歌うものとして両方に入れます。</li>
-  <li>2 段のピアノ伴奏は、まとめて 1 つの「伴奏」パートにします。</li>
-  <li>パート名は、楽譜に書かれた名前（Soprano、S.、ソプラノ、女声、男声など）が読めればそれを使い、読めなければパートの数と音域から推定します。違うときは ✎ で名前を変えられます。</li>
+  <li><b>全体</b>：メロディ・ハモリ・伴奏</li>
+  <li><b>ハモリと伴奏</b>：メロディとほかの歌のパートを消して、ハモリと伴奏だけで歌うとき</li>
+  <li><b>ハモリだけ</b>：ハモリだけを聴く</li>
+  <li><b>ハモリなし</b>：メロディに合わせて自分でハモリを歌う</li>
 </ul>
-<p>自分のパートをタップしてください。あとから楽譜の上の「自分のパート」でいつでも選び直せます。「パートを選ばずに全体を聴く」もあります。</p>
+<p>テンポは −5／+5・数字・スライダー（${BPM_RANGE[0]}〜${BPM_RANGE[1]}）で変えられます。「<b>ループ</b>」はタップした小節をくり返します。「<b>移調</b>」は音符とコード名を一緒に半音ずつ動かすので、自分の声に合わせられます。「<b>階名</b>」でメロディとハモリにドレミを表示します。練習の進め方は「${link("ja", "harmony-practice", "ハモリの練習のしかた")}」にまとめています。</p>
 
-<h2 id="play">4. 再生とパートの聞こえ方</h2>
-<p>▶ を押すと、青いカーソルが楽譜の上を進み、自分のパートが青く表示されます。❚❚ で一時停止、■ で止めて最初に戻ります。音符をクリックすると、そこから再生します。</p>
-<p>パートの聞こえ方は 4 つのボタンで切り替えます。</p>
-<ul>
-  <li><b>自分を強調</b>：自分のパートをはっきり、ほかのパートを小さく。音取りのふつうの使い方です。</li>
-  <li><b>自分のみ</b>：自分のパートだけ。</li>
-  <li><b>自分以外</b>：自分のパート以外（マイナスワン）。ほかのパートに合わせて歌い、自分のパートを保てるか確かめます。</li>
-  <li><b>全体</b>：すべてのパートを同じ音量で。</li>
-</ul>
-<p>「伴奏」でピアノ伴奏のあり・なしを切り替えます。「ミキサー」を開くと、パートごとに音量、音色（ピアノ・オルガン・フルート・やわらかい声）、消音（M）、ソロ（S）を設定できます。最初は、歌のパートが音の伸びる「やわらかい声」、伴奏がピアノなので、ピアノの中でも声のパートが聞き取りやすくなっています。</p>
-
-<h2 id="speed">5. テンポ・ループ・階名</h2>
-<ul>
-  <li><b>テンポ</b>：<b>−5</b>／<b>+5</b>、数字の入力、スライダー（${BPM_RANGE[0]}〜${BPM_RANGE[1]}）で変えられます。再生中でも変えられます。最初は楽譜のテンポで始まります。楽譜のテンポはページのメトロノーム記号や速度記号から読み取り、楽譜の最初の小節の上に書きます（見つからないときは ♩ = ${DEFAULT_BPM}）。どれだけ遅くしているかが、いつでも見比べられます。</li>
-  <li><b>ループ</b>：「ループ」を押してから、楽譜の上で最初の小節と最後の小節をタップします。もう一度「ループ」を押すまで、その小節をくり返します。</li>
-  <li><b>階名</b>：自分のパートの音符の下にドレミを表示します。固定ド（ハ長調のドが常にド）と移動ド（調の主音をドとする）を切り替えられ、もう一度押すと消えます。</li>
-  <li><b>メトロノーム</b>と<b>カウントイン</b>（再生の前に 1 小節ぶんクリック）で入りのタイミングをつかめます。<b>移調</b>で全体を半音ずつ上げ下げできます。</li>
-</ul>
-<p>これらを使った練習の進め方は、${link("ja", "learn-your-part", "合唱の音取りのやり方")}にまとめています。</p>
-
-<h2 id="fix">6. 読み取りミスを直す</h2>
-<p>写真からの読み取りは完全ではありません。音が 1 つずれたり、リズムが違ったり、音符が違うパートに入ったりすることがあります。自分のパートを聴きながら楽譜と見比べ、違うところは「編集」で直します。</p>
-<ul>
-  <li>音符はピアノロールの四角で表示されます。上下にドラッグで音の高さ、左右でタイミング、右端をドラッグで長さを変えます。空いている所をクリックで追加、右クリック（または選んで Delete）で削除します。</li>
-  <li>直すパートは上のボタンで選びます。音符を別のパートに移すときは、ドラッグで囲んで選び、「選んだ音符を移す先…」でパートを選びます。</li>
-  <li><b>!</b> の付いた小節は、読み取ったときに拍の合計が合わなかった小節です。先に確かめてください。</li>
-</ul>
-<p>直しながら ▶ を押すと、その場で音を確かめられます。「楽譜」に戻ると、直した内容で楽譜を描き直します。</p>
-
-<h2 id="save">7. 合唱団で共有する MP3 を作る</h2>
-<p>「MP3（音声）で保存」は、聞こえているとおりの音（たとえば「アルトを強調・テンポを落として」）を MP3 にします。パートの仲間に LINE で送ったり、移動中に聴いたりできます。「MIDI で保存」はパートごとのトラックで、MusicXML は MuseScore などの楽譜ソフトで開けます。「共有」ではアプリのリンクと MusicXML を送れます。最近開いた 10 曲は、選んだパート・パート名・ミキサーの設定と一緒に「最近の楽譜」に残ります。</p>
-
-<h2 id="kinds">使える楽譜</h2>
-<ul>
-  <li><b>合唱＋ピアノ伴奏</b>（各パート 1 段ずつ、または 1 段に 2 声部）：声のパートと伴奏に分けます。このアプリがいちばん得意な楽譜です。</li>
-  <li><b>讃美歌型の 4 声</b>（上の段にソプラノとアルト、下の段にテノールとバス）：4 つのパートに分けます。</li>
-  <li><b>ピアノ曲</b>：右手と左手に分けます（片手練習に）。</li>
-  <li><b>吹奏楽・アンサンブルの楽譜</b>：段ごとに 1 パート。移調楽器は書かれた音のまま鳴ります。</li>
-  <li><b>1 段だけの楽譜</b>：1 つのパートとしてそのまま再生します。楽譜を聴くだけなら <a href="/sheetmusicplayer/ja/">Sheet Music Player</a> も使えます。</li>
-</ul>
-
-<h2 id="trouble">うまくいかないとき</h2>
-<ul>
-  <li><b>五線が見つからない</b>：正面から、もっと近くで、明るい場所で撮り直してください。TAB 譜やコード譜は読み取れません。</li>
-  <li><b>パートが入れ替わる・混ざる</b>：途中で段の数が変わる楽譜（前奏がピアノだけの段など）では、音域でパートを対応づけています。結果を確かめ、必要なら「編集」で音符を移してください。ページを 1 枚ずつ読み取ると直ることもあります。</li>
-  <li><b>メモリが足りない</b>（スマホで起きやすい）：ほかのタブを閉じ、一度に読み取るページを減らしてください。</li>
-  <li><b>iPhone で音が出ない</b>：音量を上げてください。マナーモードでも音が出るようにしていますが、古い iOS では出ないことがあります。そのときはマナーモードを切ってください。</li>
-</ul>
-<p>ほかの質問は${link("ja", "faq", "よくある質問")}をご覧ください。</p>
+<h2 id="save">7. 保存・共有する</h2>
+<p>楽譜の下に、「<b>共有</b>」「<b>MP3（音声）で保存</b>」（聞こえているとおりのテンポ・音量）、「<b>MIDI で保存</b>」、「<b>MusicXML（楽譜）で保存</b>」（ハモリのパートとコードを書き込んだ楽譜。MuseScore などの楽譜ソフトで開けます）、「<b>印刷・PDFで保存</b>」、「<b>画像（PNG）で保存</b>」があります。最近開いた 10 曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</p>
+<p>読み取りで音符を間違えたときは「<b>編集</b>」で直せます（音符をドラッグして高さやタイミングを変える）。直した音符からハモリを書き直します。</p>
 `,
   },
 };

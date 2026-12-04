@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Generates public/partpracticeplayer/ja/index.html (the Japanese page) from
-// public/partpracticeplayer/index.html, so only index.html is edited by hand.
+// Generates public/sheetmusicharmonizer/ja/index.html (the Japanese page) from
+// public/sheetmusicharmonizer/index.html, so only index.html is edited by hand.
 //
 // - <head>: lang, title, description, canonical, Open Graph, and JSON-LD are
-//   replaced with the Japanese versions below. <base href="/partpracticeplayer/">
+//   replaced with the Japanese versions below. <base href="/sheetmusicharmonizer/">
 //   is added so relative URLs (icons, manifest, sw.js, THIRD_PARTY_LICENSES.md)
-//   still point to the files in public/partpracticeplayer/.
+//   still point to the files in public/sheetmusicharmonizer/.
 // - <body>: the text of data-i18n / data-i18n-html / data-i18n-attr elements
 //   is replaced with the Japanese strings from the I18N object in index.html,
 //   so search engines see Japanese text without running JavaScript.
@@ -24,19 +24,20 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const SRC = fileURLToPath(new URL("../public/partpracticeplayer/index.html", import.meta.url));
-const OUT = fileURLToPath(new URL("../public/partpracticeplayer/ja/index.html", import.meta.url));
+const SRC = fileURLToPath(new URL("../public/sheetmusicharmonizer/index.html", import.meta.url));
+const OUT = fileURLToPath(new URL("../public/sheetmusicharmonizer/ja/index.html", import.meta.url));
 const CHECK = process.argv.includes("--check");
 
-const BASE_URL = "https://ktkwmr.com/partpracticeplayer/";
+const BASE_URL = "https://ktkwmr.com/sheetmusicharmonizer/";
 const JA_URL = BASE_URL + "ja/";
 
 // Japanese text for search results and social media shares
-const TITLE = "合唱の楽譜を撮るだけで音取り・パート練習（無料・スマホ対応）― パート練習プレイヤー";
-const DESCRIPTION = "合唱のパート練習（音取り）用の無料Webアプリ。楽譜を写真に撮る（PDF・MusicXMLも可）とパートに分け、自分のパートを大きく、ほかを小さく再生します。自分のパートのみ・自分以外（マイナスワン）、テンポ50〜150%、区間ループ、ドレミ表示、MP3保存。スマホ・PC対応、登録不要、楽譜はアップロードされません。";
-const OG_DESCRIPTION = "合唱の楽譜を撮って自分のパートを選ぶと、そのパートを大きく鳴らす音取り音源に。テンポ変更・ループ・ドレミ表示も。無料・登録不要・スマホ／PC対応。";
-const OG_IMAGE_ALT = "パート練習プレイヤー：合唱譜の自分のパートを強調し、パートごとのミキサーで再生";
-const LD_DESCRIPTION = "合唱などの楽譜の写真・画像・PDF・MusicXMLを読み取ってパートに分け、自分のパートを強調して再生する、音取り（パート練習）用のWebアプリ。";
+const TITLE = "Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）";
+const DESCRIPTION = "楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。";
+const OG_DESCRIPTION = "楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要・オフライン対応。";
+const OG_IMAGE_ALT = "Sheet Music Harmonizer：メロディの下にハモリのパートを加え、上にコードを書いた楽譜";
+const LD_DESCRIPTION = "楽譜の写真・画像・PDF・MusicXMLを読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えるWebアプリ。再生・編集・移調・保存ができます。";
+const LD_KEYWORDS = "ハモリ, ハモリ 作成, 楽譜 ハモリ, コード 推定, ハーモニー, 無料, 登録不要, オフライン";
 
 const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const escapeText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -57,7 +58,7 @@ function replaceOnce(pattern, replacement, label) {
 
 // ---------- <head> ----------
 replaceOnce(/<html lang="en">/, '<html lang="ja" data-page-lang="ja">', "html lang");
-replaceOnce(/(<meta charset="UTF-8" \/>\n)/, '$1  <base href="/partpracticeplayer/" />\n', "base");
+replaceOnce(/(<meta charset="UTF-8" \/>\n)/, '$1  <base href="/sheetmusicharmonizer/" />\n', "base");
 replaceOnce(/<title>[^<]*<\/title>/, `<title>${escapeText(TITLE)}</title>`, "title");
 replaceOnce(/(<meta name="description" content=")[^"]*(")/, `$1${escapeAttr(DESCRIPTION)}$2`, "description");
 replaceOnce(/(<link rel="canonical" href=")[^"]*(")/, `$1${JA_URL}$2`, "canonical");
@@ -67,8 +68,9 @@ replaceOnce(/(<meta property="og:locale" content=")[^"]*(")/, "$1ja_JP$2", "og:l
 replaceOnce(/(<meta property="og:locale:alternate" content=")[^"]*(")/, "$1en_US$2", "og:locale:alternate");
 replaceOnce(/(<meta property="og:url" content=")[^"]*(")/, `$1${JA_URL}$2`, "og:url");
 replaceOnce(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escapeAttr(OG_IMAGE_ALT)}$2`, "og:image:alt");
-replaceOnce(/("url": ")https:\/\/ktkwmr\.com\/partpracticeplayer\/(")/, `$1${JA_URL}$2`, "JSON-LD url");
+replaceOnce(/("url": ")https:\/\/ktkwmr\.com\/sheetmusicharmonizer\/(")/, `$1${JA_URL}$2`, "JSON-LD url");
 replaceOnce(/("description": ")[^"]*(")/, `$1${LD_DESCRIPTION}$2`, "JSON-LD description");
+replaceOnce(/("keywords": ")[^"]*(")/, `$1${LD_KEYWORDS}$2`, "JSON-LD keywords");
 replaceOnce(/"inLanguage": "en"/, '"inLanguage": "ja"', "JSON-LD inLanguage");
 
 let html = head + src.slice(headEnd);

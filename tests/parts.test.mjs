@@ -1,4 +1,4 @@
-// Unit tests for public/partpracticeplayer/parts.mjs (splitting a score into practice parts).
+// Unit tests for public/sheetmusicharmonizer/parts.mjs (splitting a score into practice parts).
 // Run: npm install && npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,8 +7,8 @@ import { JSDOM } from "jsdom";
 const { window } = new JSDOM("");
 globalThis.DOMParser = window.DOMParser;
 globalThis.XMLSerializer = window.XMLSerializer;
-const P = await import("../public/partpracticeplayer/parts.mjs");
-const SM = await import("../public/partpracticeplayer/score-model.mjs");
+const P = await import("../public/sheetmusicharmonizer/parts.mjs");
+const SM = await import("../public/sheetmusicharmonizer/score-model.mjs");
 
 // ---------- A small MusicXML writer for the test scores ----------
 // part: { name, staves (1 or 2), measures: [[note, …], …] }
