@@ -153,7 +153,7 @@ test("chords from the piano accompaniment of Amazing Grace", () => {
 test("chords from the other voices of a choir score, with an inversion", () => {
   const { xml, roles } = prepared("old-hundredth.musicxml");
   const r = H.run(xml, roles);
-  assert.equal(r.chordSource, "accompaniment");
+  assert.equal(r.chordSource, "parts");
   const n = names(r);
   assert.equal(n[0], "G");
   assert.equal(n[n.length - 1], "G");

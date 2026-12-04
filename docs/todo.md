@@ -7,8 +7,8 @@
 
 | # | 担当 | 作業 | メモ |
 |---|---|---|---|
-| 1-1 | 🤝 | PR を作る（このリポジトリと `ktkwmr/ktkwmr.com`） | どちらもブランチ `claude/keen-edison-yd3zoo` に push 済み。PR は未作成。トップページ（`ktkwmr.com`）はアプリの公開後にマージする（先にマージするとリンク切れ） |
-| 1-2 | 👤 | Cloudflare の GitHub App にこのリポジトリを許可し、Workers Builds に接続（Production branch `main`） | ベースライン §1-8・§2-11。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録される |
+| 1-1 | ✅ | PR を作る | ktkwmr/SheetMusicHarmonizer#1・ktkwmr/ktkwmr.com#26（2026-12-04）。トップページの #26 はアプリの公開後にマージする（先にマージするとリンク切れ）。#26 は Cloudflare のプレビュービルドが成功 |
+| 1-2 | 👤 | Cloudflare の GitHub App にこのリポジトリを許可し、Workers Builds に接続（Production branch `main`） | ベースライン §1-8・§2-11。ルート `ktkwmr.com/sheetmusicharmonizer*` は本番デプロイで登録される。接続するまで #1 にはプレビュービルドが出ない（いまは GitHub Actions の test だけ、成功） |
 | 1-3 | 👤 | PR のプレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
 | 1-4 | 👤 | PR のプレビューで実機確認（下の表） | iPhone Safari・Android Chrome は Claude の環境では確かめられない |
 | 1-5 | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_sample`・`smh_melody`・`smh_voices`・`smh_chord` が新しい） |
@@ -47,7 +47,6 @@
 | # | 内容 | メモ |
 |---|---|---|
 | 4-1 | 受け入れ基準のうち未確認の 2 つを Playwright で確かめる | オフラインで写真の読み取り → 書き出し（いまはオフラインで開いて見本を表示するところまで）、処理中に外部へ通信しないこと（Network の記録） |
-| 4-2 | 合唱譜でのコードの出どころの表示 | 伴奏のない 4 声の楽譜で、ほかの声部から推定したときも「伴奏から推定」と出る。「ほかのパートから推定」などに分ける |
 | 4-3 | 記事の画面写真 | ベースライン §10-4。Sheet Music Player の `render-guide-images.mjs` を参考に。写真を載せたら記事の人間の確認も要る |
 | 4-4 | ハモリをメロディと同じ段に 2 声で書く表示（仕様では「できると良い」） | |
 | 4-5 | 読み取り・表示・再生の自動 E2E テスト | いまは単体テスト（`npm test`）だけ。E2E は手動の Playwright |

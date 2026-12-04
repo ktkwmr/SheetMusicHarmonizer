@@ -838,6 +838,7 @@ export function buildOutput(xml, plan, model) {
 // ---------- The whole step: score -> harmonized score ----------
 // settings: { melodyPart (-1: automatic), voices: ["up3", …], chordEdits, ranges: { [voice]: { lo, hi } },
 //             fixed: { [voice]: { [start]: midi } }, names: { [voice]: name } }
+// chordSource: symbols / accompaniment / parts (other sung parts only) / melody
 // -> { xml, melodyPart, sure, why, error, key, chords, chordSource, voices: [{ id, part, notes, range }], melody }
 export function run(xml, roles, settings = {}) {
   const a = analyze(xml, roles);
@@ -852,7 +853,12 @@ export function run(xml, roles, settings = {}) {
   let chords = readChordSymbols(xml, a.model), chordSource = "symbols";
   const accNotes = a.model.notes.filter((n) => a.model.tracks[n.track].part !== melodyPart).length;
   if (!chords.length) {
-    if (accNotes >= Math.max(8, melody.length * 0.5)) { chords = chordsFromNotes(a.model, { melodyPart, key, melody }); chordSource = "accompaniment"; }
+    if (accNotes >= Math.max(8, melody.length * 0.5)) {
+      chords = chordsFromNotes(a.model, { melodyPart, key, melody });
+      // "parts": only other sung parts (a choir score), no piano or instrument to go by
+      const others = a.parts.filter((p) => p.index !== melodyPart && p.notes);
+      chordSource = others.some((p) => p.role !== "voice") ? "accompaniment" : "parts";
+    }
     else { chords = chordsFromMelody(a.model, { key, melody }); chordSource = "melody"; }
   }
   const estimated = chords;
