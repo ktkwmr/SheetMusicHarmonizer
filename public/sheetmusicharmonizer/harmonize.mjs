@@ -767,7 +767,8 @@ function clefFor(notes) {
   return mean < 55 ? { sign: "F", line: 4, octave: 0 } : { sign: "G", line: 2, octave: 0 };
 }
 
-// The score with the chord symbols on the melody part and the harmony parts right under it.
+// The score with the harmony parts next to the melody: a harmony above the melody (3rd above) right above it,
+// one below right under it. The chord symbols go on the top one of these staves.
 //   plan: { melodyPart, chords, fifths, voices: [{ id, name, notes }] }
 // The chord symbols already in the score are replaced (they are in `chords` when they were used).
 export function buildOutput(xml, plan, model) {
@@ -777,12 +778,11 @@ export function buildOutput(xml, plan, model) {
   const partEls = Array.from(doc.querySelectorAll("score-partwise > part"));
   const mel = partEls[plan.melodyPart];
   if (!mel) return serialize(doc);
-  if (plan.chords && plan.chords.length) insertChords(mel, plan.chords, model, plan.fifths || 0);
   const lyrics = lyricsByTick(mel, model);
   const list = doc.querySelector("part-list");
   const melId = mel.getAttribute("id");
-  let afterPart = mel;
-  let afterSp = list && Array.from(list.querySelectorAll("score-part")).find((sp) => sp.getAttribute("id") === melId);
+  const melSp = list && Array.from(list.querySelectorAll("score-part")).find((sp) => sp.getAttribute("id") === melId);
+  let afterPart = mel, afterSp = melSp, top = mel;
   const used = new Set(partEls.map((p) => p.getAttribute("id")));
   (plan.voices || []).forEach((v, k) => {
     let id = "H" + (k + 1);
@@ -823,15 +823,17 @@ export function buildOutput(xml, plan, model) {
       idx++;
     });
     const imported = doc.importNode(newPart, true);
-    afterPart.after(imported);
-    afterPart = imported;
+    const above = (VOICES[v.id] || {}).dir > 0;
+    // Above the melody (after the other harmony parts above it), or under it
+    if (above) { mel.before(imported); if (top === mel) top = imported; } else { afterPart.after(imported); afterPart = imported; }
     if (list) {
       const sp = parse(`<score-part id="${id}"><part-name>${escapeXml(v.name)}</part-name></score-part>`).documentElement;
       const spNode = doc.importNode(sp, true);
-      if (afterSp) afterSp.after(spNode); else list.appendChild(spNode);
-      afterSp = spNode;
+      if (above && melSp) melSp.before(spNode);
+      else { if (afterSp) afterSp.after(spNode); else list.appendChild(spNode); afterSp = spNode; }
     }
   });
+  if (plan.chords && plan.chords.length) insertChords(top, plan.chords, model, plan.fifths || 0);
   return serialize(doc);
 }
 

@@ -33,7 +33,7 @@ const JA_URL = BASE_URL + "ja/";
 
 // Japanese text for search results and social media shares
 const TITLE = "Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）";
-const DESCRIPTION = "楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下・3声のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。";
+const DESCRIPTION = "楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。";
 const OG_DESCRIPTION = "楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要・オフライン対応。";
 const OG_IMAGE_ALT = "Sheet Music Harmonizer：メロディの下にハモリのパートを加え、上にコードを書いた楽譜";
 const LD_DESCRIPTION = "楽譜の写真・画像・PDF・MusicXMLを読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えるWebアプリ。再生・編集・移調・保存ができます。";

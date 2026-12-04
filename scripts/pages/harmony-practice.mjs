@@ -28,7 +28,6 @@ export default {
   <li><b>3rd below</b> is the easiest for most people. It moves with the melody, just under it, and is the classic “second voice” of folk songs and hymns.</li>
   <li><b>3rd above</b> sits over the melody. It sounds bright, but it is harder, because the melody is right under your note and pulls you down to it.</li>
   <li><b>6th below</b> is a 3rd above, an octave lower. It suits a low voice singing with a high one.</li>
-  <li><b>3 voices</b> writes the 3rd above and the 3rd below, for a trio.</li>
 </ul>
 
 <h2 id="listen">Step 1: listen with the harmony louder</h2>
@@ -79,7 +78,6 @@ export default {
   <li><b>3度下</b>（下ハモ）：多くの人にとっていちばん歌いやすいハモリです。メロディのすぐ下を一緒に動きます。</li>
   <li><b>3度上</b>（上ハモ）：メロディの上で明るく響きますが、すぐ下のメロディに引っぱられやすく、少し難しくなります。</li>
   <li><b>6度下</b>：3度上を 1 オクターブ下げた音です。高い声と低い声で歌うときに向いています。</li>
-  <li><b>3声</b>：3度上と 3度下の両方を書きます。3 人で歌うときに。</li>
 </ul>
 
 <h2 id="listen">ステップ 1：ハモリを強調して聴く</h2>

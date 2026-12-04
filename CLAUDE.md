@@ -1,6 +1,6 @@
 # Sheet Music Harmonizer
 
-楽譜の写真・画像・PDF・MusicXML を、ブラウザ内の光学楽譜認識（homr）で読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下・3声）を書き加えて、楽譜と音で出す Web アプリ。日本語の副題は「楽譜にハモリを付ける」（アプリ名は英日とも Sheet Music Harmonizer）。公開 URL: https://ktkwmr.com/sheetmusicharmonizer/ （日本語: /sheetmusicharmonizer/ja/）
+楽譜の写真・画像・PDF・MusicXML を、ブラウザ内の光学楽譜認識（homr）で読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えて、楽譜と音で出す Web アプリ。日本語の副題は「楽譜にハモリを付ける」（アプリ名は英日とも Sheet Music Harmonizer）。公開 URL: https://ktkwmr.com/sheetmusicharmonizer/ （日本語: /sheetmusicharmonizer/ja/）
 構成・開発・デプロイの詳細は README.md、仕様（実装依頼）は `docs/spec.md` を参照。
 
 ## 流用元
@@ -81,13 +81,13 @@
 - 記事（ガイド）は 5 本（`scripts/pages/` の `guide`・`harmony-practice`・`chords`・`how-it-works`・`faq`。仕様の「使い方・ハモリ練習・コード推定と修正・しくみ・FAQ」）。英語を先に考え（検索対策は英語優先）、日本語の title・description・見出しには「ハモリ」「楽譜」「コード」を入れる。記事の画面写真はまだない。記事の追加・変更は PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7、`docs/article-review.md`）。
   - 記事の説明（ボタン名・手順・既定値）はアプリと合わせる。既定のテンポ・一度に読み取れるファイル数（`MAX_FILES`）・テンポのスライダーの範囲（`bpmSlider`）は `scripts/pages/parts.mjs` が `index.html` から読む。画面・文言・操作を変えたら、該当する記事も直す。
   - 見本・テスト用の楽譜はパブリックドメインのもの（`samples/`（`scripts/make-samples.mjs`。Twinkle, Twinkle・Amazing Grace・Old Hundredth。伴奏・声部は自作）、`tests/scores/` の Old Hundredth など）。著作権のある曲・楽譜の画像は使わない。
-- ハモリ（`harmonize.mjs`、`tests/harmonize.test.mjs`）: `state.xml` はパートに分けたあと・ハモリを付ける前の楽譜のまま持ち、表示・再生・書き出しのたびに `H.run(state.xml, roles, 設定)` で作り直す（`computeHarmony`。結果は `harm`、表示の楽譜のパートと元のパートの対応は `outMap`（`{src}` か `{voice}`。ハモリのパートはメロディのすぐ後ろ））。移調は `run` の結果に `transposeXml` をかける。`harmonize.mjs` を変えたら `npm test` を通し、見本 3 曲をアプリで開いて確かめる（Amazing Grace の伴奏からのコードが `G C G D D7 G C G Em D7 G` になること）。
+- ハモリ（`harmonize.mjs`、`tests/harmonize.test.mjs`）: `state.xml` はパートに分けたあと・ハモリを付ける前の楽譜のまま持ち、表示・再生・書き出しのたびに `H.run(state.xml, roles, 設定)` で作り直す（`computeHarmony`。結果は `harm`、表示の楽譜のパートと元のパートの対応は `outMap`（`{src}` か `{voice}`。3度上のハモリのパートはメロディのすぐ前、ほかはすぐ後ろ））。移調は `run` の結果に `transposeXml` をかける。`harmonize.mjs` を変えたら `npm test` を通し、見本 3 曲をアプリで開いて確かめる（Amazing Grace の伴奏からのコードが `G C G D D7 G C G Em D7 G` になること）。
   - メロディ（`pickMelody`・`checkMelody`）: 仕様の決め方（1 段 → その段、歌詞のある段、ピアノだけ → 右手の上の音、歌のパートが複数 → いちばん上で確認を求める＝`sure: false`）。エラーは `few`（音符 4 つ未満）と `chords`（ピアノでない段で和音の割合 0.6 超）の 2 つだけ。`state.melody` が -1 のあいだはアプリが選ぶ。
   - 調（`estimateKey`）: Krumhansl–Kessler のプロファイルとの相関に、調号・最後の音・終わりのいちばん低い音のボーナスを足す。
   - コード: 楽譜の `<harmony>`（`readChordSymbols`）→ 伴奏（`chordsFromNotes`。伴奏の音が 8 つ以上かつメロディの半分以上のとき。拍ごとの音名の重み（拍の頭で鳴る音 1.4 倍、拍の途中の短い音 0.5 倍、いちばん低い音に +0.6、メロディ 0.35 倍、調の中のコードに少し加点）、ビタビ（`makeTrans`：コードを変えると −3、小節線と半小節の位置ではそのぶんを戻す（+2.2・+1.2）、5度下への進行（V→I・ii→V）・主和音・同じルートを軽く）、伴奏が鳴る前の拍は空、転回形はベースがその和音の拍の 6 割以上。ピアノ・楽器がなく歌のパートだけのとき（合唱譜）は出どころを `parts`（「ほかのパートから推定」）と表示）→ メロディだけ（`chordsFromMelody`。半小節ごとのダイアトニックコード、終止の V→I）。メロディだけのときは UI で点線・「確かめてください」にする（仕様）。利用者の変更は `state.chordEdits`（開始 tick → `{end, root, type, bass, tones, label}`、`applyChordEdits`）。
   - ハモリ（`harmonize`）: 候補はメロディから 3〜12 半音（同音・2度なし）の調の音とコードの音。点数は欲しい音程（`VOICES`）、メロディがコードの音ならコードの音、経過音なら音階で 3度／6度の音（`scaleStep`）、跳躍の大きさ・メロディと反対向きの跳躍。フレーズ全体で動的計画法（1 拍以上の休符で区切る）。音域（`defaultRange`＝メロディ ±12 半音、`state.ranges`）を外れた候補は 1 オクターブ反対側へ。利用者が動かした音は `state.fixed[voice][開始 tick]`（移調前の MIDI）。
-  - 出力（`buildOutput`）: 元の `<harmony>` を消し、コードをメロディのパートに書く（音の途中は `<offset>`）。ハモリのパートはメロディのパートの写しを `buildXml` で書き直して作り（id `H1`…）、メロディの歌詞を写す。
-  - 画面: メロディの表示と［変更］（`#harmBar`・`#pickPanel`、`renderHarm`・`showPicker`）、ハモリの種類のチップ（`data-voice`。「3声」は 3度上＋3度下）、小節ごとのコードのチップ（`renderChords`）とコードの画面（`#chordDlg`。候補は推定・次点・調のコード、入力は `parseChord`、移調中は移調ぶんを引いて記録、2 つに分ける・推定に戻す）、ハモリの音符のタップ（`markHarmonyNotes` が OSMD の音符の SVG に `.hnote` を付け、`#noteDlg` で半音ずつ動かす）。メロディは青（`MEL_COLOR`）、ハモリはオレンジ（`HARM_COLOR`）。設定を変えたら `regenerate` で描き直す。編集画面（ピアノロール）は元の楽譜を直すもので、ハモリは鳴らさない。
+  - 出力（`buildOutput`）: 元の `<harmony>` を消す。ハモリのパートはメロディのパートの写しを `buildXml` で書き直して作り（id `H1`…）、メロディの歌詞を写す。上に向かうハモリ（`VOICES` の `dir` > 0＝3度上）はメロディのすぐ上、ほかはすぐ下に置き（`index.html` の `outMap` も同じ順）、コードはいちばん上の段（3度上のときはハモリのパート）に書く（音の途中は `<offset>`）。
+  - 画面: メロディの表示と［変更］（`#harmBar`・`#pickPanel`、`renderHarm`・`showPicker`）、ハモリの種類のチップ（`data-voice`。1 つだけ選ぶ。2026-12-04 に「3声」（3度上＋3度下）はなくした。保存した楽譜に複数あれば最初の 1 つ）、小節ごとのコードのチップ（`renderChords`）とコードの画面（`#chordDlg`。候補は推定・次点・調のコード、入力は `parseChord`、移調中は移調ぶんを引いて記録、2 つに分ける・推定に戻す）、ハモリの音符のタップ（`markHarmonyNotes` が OSMD の音符の SVG に `.hnote` を付け、`#noteDlg` で半音ずつ動かす）。メロディは青（`MEL_COLOR`）、ハモリはオレンジ（`HARM_COLOR`）。設定を変えたら `regenerate` で描き直す。編集画面（ピアノロール）は元の楽譜を直すもので、ハモリは鳴らさない。
   - 仕様のうち、ハモリを同じ段に書く表示（任意）と、画面写真つきの記事はまだない（`docs/todo.md`）。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 本番サイト・Cloudflare 管理画面・外部 CDN にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。

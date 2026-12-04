@@ -27,7 +27,7 @@
 | `smh_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）、成功したときは `parts`（パートの数）, `voices`（歌のパートの数）, `acc`（伴奏あり 1）, `split`（1 段の 2 声部などを分けた 1）, `melody`（メロディの決め方 single / lyrics / voice / piano / top / none）, `chords`（コードの出どころ symbols / accompaniment / parts / melody / none）, `harmony`（ok / few / chords＝メロディが判別できない理由） | 読み取り（MusicXML・見本を開くのも含む）が終わったとき。メロディが判別できない楽譜・メロディだけの楽譜がどのくらいあるかを見る |
 | `smh_sample` | `id`（twinkle / amazing-grace / old-hundredth） | 見本の楽譜を開いたとき |
 | `smh_melody` | `role`（選んだ段の役割。voice / accompaniment / instrument）, `parts`, `auto`（アプリが選んだ段のまま 1） | メロディの段を確かめた・選び直したとき（名前は送らない） |
-| `smh_voices` | `voices`（up3 / down3 / down6 を `+` でつなぐ、なしは none） | ハモリの種類を変えたとき |
+| `smh_voices` | `voices`（up3 / down3 / down6 のどれか。2026-12-04 まではいくつも選べ、`+` でつないでいた） | ハモリの種類を変えたとき |
 | `smh_chord` | `how`（pick / typed）, `source`（symbols / accompaniment / parts / melody） | コードを変えたとき（どのコードかは送らない） |
 | `smh_export` | `type`（musicxml / midi / mp3 / pdf / png / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
 

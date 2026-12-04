@@ -262,20 +262,23 @@ test("scaleStep moves along the scale", () => {
 });
 
 // ---------- Output ----------
-test("the output: harmony parts under the melody, chord symbols, the lyrics copied", () => {
+test("the output: the 3rd above over the melody, the 3rd below under it, chord symbols on top, the lyrics copied", () => {
   const { xml, roles } = prepared("amazing-grace.musicxml");
   const r = H.run(xml, roles, { voices: ["up3", "down3"], names: { up3: "Harmony (upper)", down3: "Harmony (lower)" } });
   const doc = new DOMParser().parseFromString(r.xml, "application/xml");
   const parts = Array.from(doc.querySelectorAll("score-partwise > part"));
   assert.equal(parts.length, 4);
-  assert.deepEqual(Array.from(doc.querySelectorAll("score-part part-name")).map((x) => x.textContent), ["Melody", "Harmony (upper)", "Harmony (lower)", "Accompaniment"]);
+  assert.deepEqual(Array.from(doc.querySelectorAll("score-part part-name")).map((x) => x.textContent), ["Harmony (upper)", "Melody", "Harmony (lower)", "Accompaniment"]);
+  // The chord symbols on the top staff only
   assert.equal(parts[0].querySelectorAll("harmony").length, r.chords.length);
+  assert.equal(parts[1].querySelectorAll("harmony").length, 0);
   // The harmony is sung to the same words
-  assert.equal(parts[1].querySelectorAll("lyric").length, parts[0].querySelectorAll("lyric").length);
+  assert.equal(parts[0].querySelectorAll("lyric").length, parts[1].querySelectorAll("lyric").length);
+  assert.equal(parts[2].querySelectorAll("lyric").length, parts[1].querySelectorAll("lyric").length);
   // Read back: the harmony notes are there, with the same lengths (the pickup kept)
   const m = SM.parseScore(r.xml);
   assert.equal(m.measures[0].pickup, true);
-  const harm = m.notes.filter((n) => m.tracks[n.track].part === 1).sort((a, b) => a.start - b.start);
+  const harm = m.notes.filter((n) => m.tracks[n.track].part === 0).sort((a, b) => a.start - b.start);
   assert.deepEqual(harm.map((n) => [n.start, n.dur, n.midi]), r.voices[0].notes.map((n) => [n.start, n.dur, n.midi]));
   // The chord symbols are read back as they were written
   assert.deepEqual(H.readChordSymbols(r.xml).map((c) => H.chordName(c, 1)), names(r));
@@ -285,7 +288,8 @@ test("a chord change under a held note is written with an offset", () => {
   const xml = lead([[67, 4], [64, 4], [65, 2], [62, 2], [60, 4]], [[0, "C"], [4, "C"], [8, "G"], [12, "C"]]);
   // Am from beat 3 of the held G (no note starts there)
   const r = H.run(xml, ["voice"], { voices: ["up3"], chordEdits: { [2 * Q]: { end: 4 * Q, ...H.parseChord("Am") } } });
-  assert.ok(/<offset>4<\/offset>/.test(r.xml), "Am at beat 3 of the held G");
+  // (the chords are on the harmony part above the melody: its divisions are its own, so only check that an offset is there)
+  assert.ok(/<offset>\d+<\/offset>/.test(r.xml), "Am at beat 3 of the held G");
   assert.deepEqual(H.readChordSymbols(r.xml).map((c) => c.start / Q), [0, 2, 4, 8, 12]);
 });
 
@@ -305,7 +309,7 @@ test("choosing another part as the melody harmonizes that part", () => {
   assert.equal(r.melodyPart, 1);
   assert.equal(r.why, "user");
   const doc = new DOMParser().parseFromString(r.xml, "application/xml");
-  assert.deepEqual(Array.from(doc.querySelectorAll("score-part part-name")).map((x) => x.textContent), ["Soprano", "Alto", "up3", "Tenor", "Bass"]);
+  assert.deepEqual(Array.from(doc.querySelectorAll("score-part part-name")).map((x) => x.textContent), ["Soprano", "up3", "Alto", "Tenor", "Bass"]);
   // The alto's line is harmonized (the soprano now counts as accompaniment for the chords)
   assert.equal(r.melody[0].midi, 62);
 });
