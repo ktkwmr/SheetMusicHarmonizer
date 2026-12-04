@@ -13,24 +13,11 @@
 | 1-1b | — | ✅ | `main` の `wrangler.jsonc` の `name`・`routes` を `sheetmusicharmonizer` に直す（ベースライン §2-19 の③） | 2026-12-04、`main` の `24c8c4a`。直す前の `main` は Cloudflare でビルドされていない（Part Practice Player のルートには触れていない） |
 | 1-2 | — | ✅ | Cloudflare に接続 | 2026-12-04。`main` の本番ビルドと #1 のプレビュービルド（`previews/claude-keen-edison-yd3zoo`）がどちらも成功。本番は `main` がまだコピーのままなので、マージまで `/sheetmusicharmonizer/` は 404 |
 | 1-3 | ② いま（#1 のプレビュービルドは成功済み。リンクは #1 の本文の「動作確認のリンク」） | 👤 | プレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
-| 1-4 | ② 同上（1-3 と同時でよい。本番の URL はマージまでコピー元の 404 ページなので使わない） | 👤 | プレビューで実機確認（下の表） | 不具合は Claude が #1 で直し、直した所だけもう一度確かめる。問題がなければ 1-6 へ |
+| 1-4 | — | ✅ | プレビューで実機確認 | 2026-12-04、ユーザーが一通り確認（iPhone の ▶ が鳴らない不具合は、時計の止まった AudioContext を作り直す修正のあと解消） |
 | 1-5 | 1-6 の前後どちらでも | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_melody`・`smh_voices`・`smh_chord` が新しい）。同意バナーはプレビューにはないので、確かめるのは 1-6 の本番で |
 | 1-6 | 1-3・1-4 で問題がなくなったら | 👤 | #1 を squash マージ | |
 | 1-7 | ③ 本番デプロイが Active になったら（ベースライン §2-13） | 👤 | 本番で確かめる: 日英・スマホ・PC、PWA として追加して起動・オフライン、同意バナーと GA4、Web Analytics の beacon（§11-4） | プレビューは workers.dev の別のドメインなので、PWA とキャッシュは本番で試し直す |
 | 1-8 | ③ 1-7 が済んだら | 👤 | ktkwmr/ktkwmr.com#26 をマージし、トップページのカードからアプリが開くか確かめる。GitHub の About（Description・Website・Topics）、SNS のカード（ベースライン §13） | #26 を先にマージするとカードのリンクが 404 になる |
-
-### 実機確認（1-4）
-
-| 端末 | 手順 | 確認すること |
-|---|---|---|
-| PC Chrome | 見本の MusicXML（プレビューの `/sheetmusicharmonizer/samples/amazing-grace.musicxml` を保存）を開く → ▶ | コードが G C G D D7 G…、オレンジのハモリが鳴る |
-| PC Chrome | コードのチップをタップ → Am7 に変える | ハモリが書き直される |
-| iPhone Safari | 楽譜を撮影 → 読み取る → ▶ | メロディの確認・ハモリ・再生ができ、マナーモードでも鳴る |
-| iPhone Safari | 3度下 → MP3 で保存 | ハモリ入りで保存できる |
-| iPhone Safari | 楽譜を読み取る → ▶ → 別の楽譜を読み取る → ▶ | 鳴る。鳴らないときは再生の段に出る文（「音が出ませんでした（…）」など）を Claude に送る |
-| PC / スマホ | 聞こえ方「ハモリと伴奏」 | メロディが消え、ハモリと伴奏が鳴る |
-| Android Chrome | 一度開いたあと、機内モードで開き直す → 楽譜を読み取る → 書き出す | オフラインで読み取りから書き出しまで動く（仕様の受け入れ基準） |
-| 縦長のスマホ | 全体を操作する | ボタン・ダイアログ（コード・ハモリの音）が画面からはみ出さない |
 
 ## 2. 公開後
 
@@ -63,7 +50,6 @@
 確認済み（2026-12-04、`wrangler dev`＋Playwright の Chromium）: 一度開いて読み取ったあと、オフラインで写真の読み取り（31 秒）→ MusicXML（ハモリのパート・コード入り）・MIDI・PNG・MP3 の書き出しまで動く。外部への通信はページを開いたときの Web Analytics の beacon だけで、読み取り・書き出しの間はない。
 
 
-- iPhone Safari・Android Chrome の実機での動作全般（読み取り・メモリ・再生・マナーモード・MP3）。
 - Firefox 153・Mac／iPad の Safari 27 での動作。
 - 本番の URL・Cloudflare での動作、Zaraz・GA4 への送信。
 - 記事の内容（人間の確認待ち）。
