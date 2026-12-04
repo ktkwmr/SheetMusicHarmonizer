@@ -205,9 +205,10 @@
     .stop-btn svg { width: 14px; height: 14px; }
     .chip.toggle[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
     .chip.toggle.picking { border-color: var(--cursor); color: var(--cursor); }
-    .play:disabled { opacity: .4; cursor: default; }
-    .play:active:not(:disabled) { background: var(--press); }
-    @media (hover: hover) { .play:hover:not(:disabled) { background: var(--press-hover); } }
+    /* Play is never really disabled (aria-disabled): a tap then says why it cannot play instead of doing nothing */
+    .play[aria-disabled="true"] { opacity: .4; cursor: default; }
+    .play:active:not([aria-disabled="true"]) { background: var(--press); }
+    @media (hover: hover) { .play:hover:not([aria-disabled="true"]) { background: var(--press-hover); } }
     .tempo { display: flex; align-items: center; gap: 6px; flex: 1 1 320px; min-width: 0; }
     .tempo .note-sym { font-size: 18px; line-height: 1; }
     .bpm-input { appearance: textfield; -moz-appearance: textfield; width: 4.2ch; height: var(--ctl-h); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 700; text-align: center; padding: 0; }
@@ -217,6 +218,10 @@
     /* Clear: at the right end of the play row. On wide screens the bar is one flex row (.player and .player-sub
        have no box), so order puts it after the tempo, with the loop / metronome / parts / transpose row below */
     .clear-btn { margin-left: auto; order: 1; }
+    /* Messages about Play (the sound did not start …): in the play row, which stays on screen. The status in the
+       left panel is above the score on phones, off screen while playing, and these messages were not seen there */
+    .play-msg { flex-basis: 100%; order: 1; margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink); }
+    .play-msg.err { color: var(--error); font-weight: 600; }
     .practice { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; flex-basis: 100%; order: 2; }
     .practice .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
     .practice .lbl { font-size: 12px; color: var(--subtle); margin-right: 2px; }
@@ -251,9 +256,7 @@
     .pick-item .ren { flex: none; width: 44px; height: 52px; padding: 0; }
     .pick .linkish { align-self: flex-start; }
     .error a, .warn a { color: inherit; }
-    /* Samples, melody, harmony voices, chords */
-    .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
-    .samples .lbl { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+    /* Melody, harmony voices, chords */
     .harm { margin: 12px 16px 0; display: flex; flex-direction: column; gap: 10px; }
     .mel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: var(--radius); background: var(--cursor-fill); }
     .mel-row b { color: var(--cursor); }
@@ -454,12 +457,6 @@
             <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
           </div>
 
-          <div class="samples" id="samples">
-            <span class="lbl" data-i18n="sample">No score at hand? Try a sample:</span>
-            <button type="button" class="chip" data-sample="twinkle" data-i18n="sample.twinkle">Melody only (Twinkle, Twinkle)</button>
-            <button type="button" class="chip" data-sample="amazing-grace" data-i18n="sample.grace">Song + piano (Amazing Grace)</button>
-            <button type="button" class="chip" data-sample="old-hundredth" data-i18n="sample.choir">Choir, 4 parts (Old Hundredth)</button>
-          </div>
 
           <div class="queue" id="queue" hidden>
             <div class="q-head"><span id="queueCount"></span><button type="button" class="linkish" id="queueClear" data-i18n="q.clear">Delete all</button></div>
@@ -500,10 +497,11 @@
             <button type="button" class="chip" id="modeEdit" aria-pressed="false" disabled data-i18n="mode.edit">Edit</button>
           </div>
           <div class="transport">
-            <button type="button" class="play" id="playBtn" aria-label="Play" disabled></button>
+            <button type="button" class="play" id="playBtn" aria-label="Play" aria-disabled="true"></button>
             <button type="button" class="chip stop-btn" id="stopBtn" aria-label="Stop (back to the beginning)" data-i18n-attr="aria-label:stop" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="currentColor"></rect></svg></button>
           </div>
           <button type="button" class="chip clear-btn" id="clearBtn" disabled data-i18n="clear">Clear</button>
+          <p class="play-msg" id="playMsg" role="status" hidden></p>
         </div>
         <div class="player-sub">
           <div class="tempo">
@@ -523,7 +521,7 @@
           <div class="mix" id="mixGrp" hidden>
             <div class="seg" role="group" id="presets" aria-label="What you hear" data-i18n-attr="aria-label:preset.label">
               <button type="button" class="chip" data-preset="all" aria-pressed="true" data-i18n="preset.all">All</button>
-              <button type="button" class="chip" data-preset="harm" aria-pressed="false" data-i18n="preset.harm">Harmony louder</button>
+              <button type="button" class="chip" data-preset="hacc" aria-pressed="false" data-i18n="preset.hacc">Harmony + accompaniment</button>
               <button type="button" class="chip" data-preset="honly" aria-pressed="false" data-i18n="preset.honly">Harmony only</button>
               <button type="button" class="chip" data-preset="minus" aria-pressed="false" data-i18n="preset.minus">Without harmony</button>
             </div>
@@ -661,11 +659,11 @@
   <dialog class="msg help" id="helpDlg" tabindex="-1" aria-labelledby="helpTitle">
     <h2 id="helpTitle" data-i18n="menu.help">How to use</h2>
     <div class="help-body">
-      <ol class="help-list" data-i18n-html="help.body"><li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB). No score at hand? Try a sample.</li>
+      <ol class="help-list" data-i18n-html="help.body"><li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB).</li>
         <li><b>The melody</b> – The app chooses it: a single staff is the melody; with a song and a piano, the staff with the lyrics; piano music alone, the top notes of the right hand; a choir score, the top part. It says which staff it uses; tap “Change” to choose another.</li>
         <li><b>The harmony</b> – Choose a 3rd above, a 3rd below, or a 6th below. The harmony is written in orange, above the melody for the 3rd above and under it for the others, in the melody's rhythm and with its lyrics. It uses the notes of the chord nearest to the melody, follows the scale on passing notes, and avoids unisons, 2nds, and big leaps. Tap an orange note to move it a semitone.</li>
         <li><b>The chords</b> – Taken from the chord symbols in the score; otherwise worked out from the accompaniment; otherwise guessed from the melody (then shown dashed: please check them). Tap a chord to choose another or type one; the harmony is written again.</li>
-        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony louder”, “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>
+        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony + accompaniment” (no melody), “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>
         <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. The harmony is written again from the corrected notes.</li>
         <li><b>Save / share</b> – Save the score with the harmony and the chord symbols as MusicXML, a MIDI file, an MP3 of what you hear, a PDF (print), or PNG images. The last 10 scores, with their harmony settings and chord changes, are kept under “Recent scores”.</li></ol>
       <p class="help-more" data-i18n-html="help.more">More: <a href="/sheetmusicharmonizer/guide/" target="_blank" rel="noopener">guide</a> · <a href="/sheetmusicharmonizer/harmony-practice/" target="_blank" rel="noopener">practicing harmony</a> · <a href="/sheetmusicharmonizer/chords/" target="_blank" rel="noopener">chords</a> · <a href="/sheetmusicharmonizer/faq/" target="_blank" rel="noopener">FAQ</a></p>
@@ -712,11 +710,7 @@
       // ---------- English / Japanese ----------
       const I18N = {
         en: {
-          "sample": "No score at hand? Try a sample:",
-          "sample.twinkle": "Melody only (Twinkle, Twinkle)",
-          "sample.grace": "Song + piano (Amazing Grace)",
-          "sample.choir": "Choir, 4 parts (Old Hundredth)",
-          "preset.harm": "Harmony louder",
+          "preset.hacc": "Harmony + accompaniment",
           "preset.honly": "Harmony only",
           "mel.use": "Melody: <b>{name}</b> — the harmony is written for this staff.",
           "mel.use1": "Melody: <b>{name}</b> — the harmony is written for it.",
@@ -835,6 +829,9 @@
           "st.mp3.done": "Saved the MP3.",
           "st.nosound": "The sound did not start. Press ▶ again.",
           "st.audioWait": "Starting the sound…",
+          "st.playWait": "Getting the score ready… It plays when ready.",
+          "st.noNotes": "There are no notes to play.",
+          "st.noScore": "Open a score first.",
           "st.audioStuck": "The sound cannot start. Close Safari completely (swipe it away) and open it again; reloading the page may not be enough.",
           "err.mp3": "The MP3 could not be made. ({msg})",
           "bpm": "Tempo (BPM)",
@@ -938,7 +935,7 @@
           "foot.meta": "<span>Sheet Music Harmonizer · © 2026 ktkwmr</span>\n<a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n<a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie settings</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n<a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
           "foot.guidesTitle": "Guides",
           "foot.guides": "<li><a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">How to use Sheet Music Harmonizer</a></li>\n<li><a href=\"/sheetmusicharmonizer/harmony-practice/\" target=\"_blank\" rel=\"noopener\">How to practice singing harmony</a></li>\n<li><a href=\"/sheetmusicharmonizer/chords/\" target=\"_blank\" rel=\"noopener\">How the chords are found, and how to fix them</a></li>\n<li><a href=\"/sheetmusicharmonizer/how-it-works/\" target=\"_blank\" rel=\"noopener\">How the harmony is written</a></li>\n<li><a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a></li>",
-          "help.body": "<li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB). No score at hand? Try a sample.</li>\n        <li><b>The melody</b> – The app chooses it: a single staff is the melody; with a song and a piano, the staff with the lyrics; piano music alone, the top notes of the right hand; a choir score, the top part. It says which staff it uses; tap “Change” to choose another.</li>\n        <li><b>The harmony</b> – Choose a 3rd above, a 3rd below, or a 6th below. The harmony is written in orange, above the melody for the 3rd above and under it for the others, in the melody's rhythm and with its lyrics. It uses the notes of the chord nearest to the melody, follows the scale on passing notes, and avoids unisons, 2nds, and big leaps. Tap an orange note to move it a semitone.</li>\n        <li><b>The chords</b> – Taken from the chord symbols in the score; otherwise worked out from the accompaniment; otherwise guessed from the melody (then shown dashed: please check them). Tap a chord to choose another or type one; the harmony is written again.</li>\n        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony louder”, “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>\n        <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. The harmony is written again from the corrected notes.</li>\n        <li><b>Save / share</b> – Save the score with the harmony and the chord symbols as MusicXML, a MIDI file, an MP3 of what you hear, a PDF (print), or PNG images. The last 10 scores, with their harmony settings and chord changes, are kept under “Recent scores”.</li>",
+          "help.body": "<li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB).</li>\n        <li><b>The melody</b> – The app chooses it: a single staff is the melody; with a song and a piano, the staff with the lyrics; piano music alone, the top notes of the right hand; a choir score, the top part. It says which staff it uses; tap “Change” to choose another.</li>\n        <li><b>The harmony</b> – Choose a 3rd above, a 3rd below, or a 6th below. The harmony is written in orange, above the melody for the 3rd above and under it for the others, in the melody's rhythm and with its lyrics. It uses the notes of the chord nearest to the melody, follows the scale on passing notes, and avoids unisons, 2nds, and big leaps. Tap an orange note to move it a semitone.</li>\n        <li><b>The chords</b> – Taken from the chord symbols in the score; otherwise worked out from the accompaniment; otherwise guessed from the melody (then shown dashed: please check them). Tap a chord to choose another or type one; the harmony is written again.</li>\n        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony + accompaniment” (no melody), “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>\n        <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. The harmony is written again from the corrected notes.</li>\n        <li><b>Save / share</b> – Save the score with the harmony and the chord symbols as MusicXML, a MIDI file, an MP3 of what you hear, a PDF (print), or PNG images. The last 10 scores, with their harmony settings and chord changes, are kept under “Recent scores”.</li>",
           "help.more": "More: <a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">guide</a> \u00b7 <a href=\"/sheetmusicharmonizer/harmony-practice/\" target=\"_blank\" rel=\"noopener\">practicing harmony</a> \u00b7 <a href=\"/sheetmusicharmonizer/chords/\" target=\"_blank\" rel=\"noopener\">chords</a> \u00b7 <a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a>",
           "privacy.body": "<li><b>Your music stays on your device</b> – The photo, image, or PDF you open is read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. The photo you take with the camera is not saved. This app has no accounts.</li>\n        <li><b>Data saved in your browser</b> – Up to the last 10 scores you opened (the notes the app read, as MusicXML), with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords you changed, the notes you moved, and the mix), are saved in your browser's storage so you can open them again. “Clear history” removes them. The app and its reading engine are saved there too, so they work offline. You can delete them by clearing this site's data in your browser settings.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page or file) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Usage analytics (only if you agree)</b> – If you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz) records how the app is used: the pages viewed and for how long, the buttons tapped, how long music is played, the kind, number, and result of the files read (such as “PDF, 2 files, read in 40 seconds, 3 parts”), how the melody and the chords were found, and which harmony parts are chosen (such as “3rd above”). Titles, file names, and the content of your music are never sent. Your choice and an ID to count returning visits are kept in cookies. You can change your choice at any time from “Cookie settings” at the bottom of the page.</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> or <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
           "about.license": "© 2026 ktkwmr · Licensed under the <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a> (the same as homr, the music recognition it uses) · <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
@@ -946,11 +943,7 @@
           "loading": "Loading…"
         },
         ja: {
-          "sample": "楽譜が手元にないときは、見本で試せます：",
-          "sample.twinkle": "メロディだけ（きらきら星）",
-          "sample.grace": "歌＋ピアノ（アメイジング・グレイス）",
-          "sample.choir": "混声四部（オールド・ハンドレッド）",
-          "preset.harm": "ハモリを強調",
+          "preset.hacc": "ハモリと伴奏",
           "preset.honly": "ハモリだけ",
           "mel.use": "<b>{name}</b> の段をメロディとして使います。",
           "mel.use1": "メロディ：<b>{name}</b>",
@@ -1069,6 +1062,9 @@
           "st.mp3.done": "MP3 を保存しました。",
           "st.nosound": "音が出ませんでした。もう一度 ▶ を押してください。",
           "st.audioWait": "音の準備をしています…",
+          "st.playWait": "楽譜を準備しています…終わったら再生します。",
+          "st.noNotes": "再生する音符がありません。",
+          "st.noScore": "先に楽譜を開いてください。",
           "st.audioStuck": "音を出せない状態です。Safari を完全に閉じて（上にスワイプして終了）、開き直してください。ページの再読み込みでは直らないことがあります。",
           "err.mp3": "MP3 を作成できませんでした。（{msg}）",
           "bpm": "テンポ（BPM）",
@@ -1172,7 +1168,7 @@
           "foot.meta": "<span>Sheet Music Harmonizer · © 2026 ktkwmr</span>\n<a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n<a href=\"#\" class=\"cookie-settings\">Cookie の設定</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer\" target=\"_blank\" rel=\"noopener\">GitHub のソースコード</a>\n<a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">ご意見・ご質問</a>\n<a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
           "foot.guidesTitle": "ガイド",
           "foot.guides": "<li><a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/harmony-practice/\" target=\"_blank\" rel=\"noopener\">ハモリの練習のしかた</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/chords/\" target=\"_blank\" rel=\"noopener\">コードの推定と直し方</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/how-it-works/\" target=\"_blank\" rel=\"noopener\">ハモリを作るしくみ</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a></li>",
-          "help.body": "<li><b>楽譜を読み込む</b> – 「楽譜を撮影・選択」で、写真・画像（HEIC も可）・PDF（全ページ）・MusicXML を選びます。ページは順番に追加し（ドラッグで並べ替え）、「楽譜を読み取る」を押します。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。楽譜がなければ見本で試せます。</li>\n        <li><b>メロディ</b> – アプリが選びます。1段だけならその段、歌とピアノなら歌詞のある段、ピアノだけなら右手のいちばん上の音、合唱譜ならいちばん上のパートです。どの段を使うかを表示するので、違うときは「変更」で選び直します。</li>\n        <li><b>ハモリ</b> – 3度上・3度下・6度下から 1 つ選びます。オレンジで、3度上はメロディの上、ほかは下に、メロディと同じリズム・歌詞で書きます。メロディにいちばん近いコードの音を使い、経過音は音階に沿わせ、同じ音・2度・大きな跳躍を避けます。オレンジの音符をタップすると半音ずつ動かせます。</li>\n        <li><b>コード</b> – 楽譜にコードが書かれていればそれを、なければ伴奏から、伴奏もなければメロディから推定します（このときは点線で表示します。確かめてください）。コードをタップすると候補から選ぶか入力でき、ハモリも書き直します。</li>\n        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。「全体」「ハモリを強調」「ハモリだけ」「ハモリなし」（メロディに合わせてハモリを歌う）を切り替えます。「ミキサー」でパートごとの音量・音色・消音・ソロと、ハモリの音域を設定できます。テンポ・ループ・メトロノーム・カウントイン・階名・移調（音符とコード名を一緒に）もあります。</li>\n        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。直した音符からハモリを書き直します。</li>\n        <li><b>保存・共有</b> – ハモリとコードを書き込んだ楽譜を MusicXML、MIDI、聞こえているとおりの MP3、PDF（印刷）、PNG 画像で保存できます。最近開いた10曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</li>",
+          "help.body": "<li><b>楽譜を読み込む</b> – 「楽譜を撮影・選択」で、写真・画像（HEIC も可）・PDF（全ページ）・MusicXML を選びます。ページは順番に追加し（ドラッグで並べ替え）、「楽譜を読み取る」を押します。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。</li>\n        <li><b>メロディ</b> – アプリが選びます。1段だけならその段、歌とピアノなら歌詞のある段、ピアノだけなら右手のいちばん上の音、合唱譜ならいちばん上のパートです。どの段を使うかを表示するので、違うときは「変更」で選び直します。</li>\n        <li><b>ハモリ</b> – 3度上・3度下・6度下から 1 つ選びます。オレンジで、3度上はメロディの上、ほかは下に、メロディと同じリズム・歌詞で書きます。メロディにいちばん近いコードの音を使い、経過音は音階に沿わせ、同じ音・2度・大きな跳躍を避けます。オレンジの音符をタップすると半音ずつ動かせます。</li>\n        <li><b>コード</b> – 楽譜にコードが書かれていればそれを、なければ伴奏から、伴奏もなければメロディから推定します（このときは点線で表示します。確かめてください）。コードをタップすると候補から選ぶか入力でき、ハモリも書き直します。</li>\n        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。「全体」「ハモリと伴奏」（メロディなし）「ハモリだけ」「ハモリなし」（メロディに合わせてハモリを歌う）を切り替えます。「ミキサー」でパートごとの音量・音色・消音・ソロと、ハモリの音域を設定できます。テンポ・ループ・メトロノーム・カウントイン・階名・移調（音符とコード名を一緒に）もあります。</li>\n        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。直した音符からハモリを書き直します。</li>\n        <li><b>保存・共有</b> – ハモリとコードを書き込んだ楽譜を MusicXML、MIDI、聞こえているとおりの MP3、PDF（印刷）、PNG 画像で保存できます。最近開いた10曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</li>",
           "help.more": "詳しくは：<a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a>・<a href=\"/sheetmusicharmonizer/ja/harmony-practice/\" target=\"_blank\" rel=\"noopener\">ハモリの練習</a>・<a href=\"/sheetmusicharmonizer/ja/chords/\" target=\"_blank\" rel=\"noopener\">コードの直し方</a>・<a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a>",
           "privacy.body": "<li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>\n        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>\n        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>\n        <li><b>お問い合わせ</b> – ご質問・ご意見は <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> か <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub の Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a>（使用している楽譜認識 homr と同じライセンス）· <a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
@@ -1241,7 +1237,7 @@
       // is heard · names: note names on the melody and the harmony · picked: the melody was confirmed
       const EMPTY = { id: "", title: "", xml: "", name: "", bpm: DEFAULT_BPM, scoreBpm: DEFAULT_BPM, tempoSource: "none", tempoTerm: "", notes: 0, transpose: 0, created: 0,
         parts: [], melody: -1, voices: ["up3"], hmix: {}, chordEdits: {}, fixed: {}, ranges: {}, preset: "all", acc: true, names: "off", picked: false };
-      const ROLES = ["voice", "accompaniment", "instrument"], INSTS = ["piano", "organ", "flute", "voice"], PRESETS = ["all", "harm", "honly", "minus"], NAME_MODES = ["off", "fixed", "movable"];
+      const ROLES = ["voice", "accompaniment", "instrument"], INSTS = ["piano", "organ", "flute", "voice"], PRESETS = ["all", "hacc", "honly", "minus"], NAME_MODES = ["off", "fixed", "movable"];
       const VOICE_IDS = ["up3", "down3", "down6"];
       // The harmony is played on the flute by default: a held sound that is easy to tell from the melody's voice
       const mixState = (inst) => ({ inst: inst, vol: 1, mute: false, solo: false });
@@ -1405,6 +1401,13 @@
         $("cancelBtn").hidden = !opts.cancel;
       }
       function hideStatus() { $("status").hidden = true; }
+      // Messages about Play, in the play row (see .play-msg). key: the I18N key, to clear only that message
+      let playMsgKey = "";
+      function showPlayMsg(key, extra, err) {
+        const m = $("playMsg"); playMsgKey = key;
+        m.textContent = t(key) + (extra ? " (" + extra + ")" : ""); m.classList.toggle("err", !!err); m.hidden = false;
+      }
+      function hidePlayMsg(key) { if (!key || key === playMsgKey) { $("playMsg").hidden = true; playMsgKey = ""; } }
       function showError(msg, html) { const e = $("error"); if (html) e.innerHTML = msg; else e.textContent = msg; e.hidden = !msg; }
       // Usage events (usage-events.js; nothing is sent without Zaraz and the visitor's consent). Never pass score content.
       const track = (name, params) => { if (window.smpTrack) window.smpTrack(name, params); };
@@ -1854,18 +1857,6 @@
           chordEdits: {}, fixed: {}, ranges: {},
         });
       }
-      // A sample score (MusicXML in samples/, public domain)
-      async function openSample(id) {
-        if (busy) return;
-        try {
-          const res = await fetch(new URL("samples/" + id + ".musicxml", document.baseURI).href);
-          if (!res.ok) throw new Error(res.status);
-          const f = new File([await res.text()], id + ".musicxml", { type: "application/xml" });
-          track("smh_sample", { id: id });
-          await openMusicXml(f, "xml");
-        } catch (e) { console.error(e); showError(t("err.xml")); }
-      }
-      document.querySelectorAll("[data-sample]").forEach((b) => { b.onclick = () => { try { ensureCtx(); } catch (e) {} openSample(b.dataset.sample); }; });
       async function openMusicXml(file, kind) {
         busy = true; stop(); resetEditor(); clearLoop();
         $("score").classList.add("busy"); $("pageWarn").hidden = true; $("pickPanel").hidden = true; showError("");
@@ -2639,7 +2630,8 @@
         if (kind === "accompaniment" && !state.acc) return 0;
         // The accompaniment a little under the voices, so they stay easy to hear
         let g = kind === "accompaniment" ? 0.7 : 1;
-        if (hasHarm && state.preset === "harm") g = kind === "harmony" ? 1 : kind === "melody" ? 0.4 : kind === "accompaniment" ? 0.3 : 0.25;
+        // Harmony + accompaniment: everything but the melody (sing the harmony with the chords, nothing pulls you onto the melody)
+        if (hasHarm && state.preset === "hacc") g = kind === "melody" ? 0 : g;
         else if (hasHarm && state.preset === "honly") g = kind === "harmony" ? 1 : 0;
         else if (hasHarm && state.preset === "minus") g = kind === "harmony" ? 0 : g;
         return g * vol;
@@ -3109,10 +3101,10 @@
         if (ctx.currentTime !== clockT) { clockT = ctx.currentTime; clockMoved = now; }
         else if (!clockStarted && now - clockStart < 8000) {
           // Not started yet: ask again, and say that the sound is on its way
-          if (now - clockStart > 1000 && !$("statusText").textContent.startsWith(t("st.audioWait"))) { showStatus(t("st.audioWait"), { bar: false }); try { ctx.resume().catch(() => {}); } catch (e) {} }
+          if (now - clockStart > 1000 && playMsgKey !== "st.audioWait") { showPlayMsg("st.audioWait"); try { ctx.resume().catch(() => {}); } catch (e) {} }
         }
         else if (now - clockMoved > 2000) { audioFailed(clockStarted ? "stalled" : "no-clock"); return; }
-        if (!clockStarted && ctx.currentTime > 0 && clockMoved > clockStart) { clockStarted = true; audioFails = 0; if ($("statusText").textContent === t("st.audioWait")) hideStatus(); }
+        if (!clockStarted && ctx.currentTime > 0 && clockMoved > clockStart) { clockStarted = true; audioFails = 0; hidePlayMsg("st.audioWait"); }
         const ev = playSrc.events, horizon = ctx.currentTime + 0.15;
         let guard = 0;
         while (schedT < horizon && guard++ < 1000) {
@@ -3146,10 +3138,11 @@
       function start() {
         if (playing) return;
         playSrc = source();
-        if (!playSrc.events.length || busy) return;
+        if (!playSrc.events.length) { showPlayMsg("st.noNotes", "", true); return; }
+        if (busy) { pendingPlay = true; showPlayMsg("st.playWait"); return; }
         try { ensureCtx(); if (!ctx) throw new Error("no context"); }
         catch (e) { console.error(e); audioFailed("create: " + String((e && e.message) || e).slice(0, 60)); return; }
-        if ($("statusText").textContent.startsWith(t("st.nosound")) || $("statusText").textContent.startsWith(t("st.audioStuck"))) hideStatus();
+        hidePlayMsg();
         if (mode === "edit" && editor && editor.positionQ() != null) posQ = editor.positionQ();
         if (posQ >= playSrc.endQ - 1e-6) posQ = 0;
         const lr = loopRange();
@@ -3199,7 +3192,7 @@
         audioFails++; ctxStale = true;
         const diag = audioDiag(reason);
         stop();
-        showStatus(t(audioFails >= 2 ? "st.audioStuck" : "st.nosound") + " (" + diag + ")", { bar: false });
+        showPlayMsg(audioFails >= 2 ? "st.audioStuck" : "st.nosound", diag, true);
         track("smh_nosound", { reason: reason.split(":")[0], times: audioFails });
       }
       // Stop (■): stops and goes back to the beginning (of the loop, when there is one)
@@ -3219,9 +3212,10 @@
       const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6l9.8-5.8z" fill="currentColor"></path></svg>';
       const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"></rect><rect x="9.4" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"></rect></svg>';
       function renderPlayer() {
-        if (pendingPlay && !busy) { pendingPlay = false; if (!playing) { try { start(); } catch (e) { console.error(e); playing = false; audioFailed("start: " + String((e && e.message) || e).slice(0, 60)); } return; } }
+        if (pendingPlay && !busy) { pendingPlay = false; hidePlayMsg("st.playWait"); if (!playing) { try { start(); } catch (e) { console.error(e); playing = false; audioFailed("start: " + String((e && e.message) || e).slice(0, 60)); } return; } }
         const ready = mode === "edit" ? !!(model && model.notes.length) : timeline.events.length > 0;
-        $("playBtn").disabled = !ready || busy; $("stopBtn").disabled = !ready || busy;
+        if (ready) { hidePlayMsg("st.noScore"); hidePlayMsg("st.noNotes"); }
+        $("playBtn").setAttribute("aria-disabled", String(!ready || busy)); $("stopBtn").disabled = !ready || busy;
         $("clearBtn").disabled = !state.xml || busy;
         ["actShare", "actMp3", "actMidi", "actXml", "actPdf", "actPng"].forEach((id) => { $(id).disabled = !state.xml || busy || exporting; });
         $("loopBtn").disabled = !ready || busy || mode === "edit";
@@ -3256,7 +3250,11 @@
       function requestPlay() {
         if (playing) { stop(); return; }
         try { ensureCtx(); } catch (e) {}
-        if (busy) { pendingPlay = true; return; }
+        // While the score is read or drawn again, Play waits (and says so); with nothing to play it says why.
+        // (Play used to be disabled then, and a tap did nothing and said nothing: reported from an iPhone)
+        if (busy) { pendingPlay = true; showPlayMsg("st.playWait"); return; }
+        const ready = mode === "edit" ? !!(model && model.notes.length) : timeline.events.length > 0;
+        if (!ready) { showPlayMsg(state.xml ? "st.noNotes" : "st.noScore", "", !!state.xml); return; }
         // Any error here is said on screen (Play used to do nothing at all)
         try { start(); } catch (e) { console.error(e); playing = false; audioFailed("start: " + String((e && e.message) || e).slice(0, 60)); }
       }

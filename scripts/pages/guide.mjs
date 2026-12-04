@@ -25,7 +25,6 @@ export default {
 <h2 id="open">1. Open a score</h2>
 <p>Tap <b>Take a photo or choose a file</b>. You can choose photos and images (JPEG, PNG, HEIC from an iPhone …), PDFs (every page is added), or a MusicXML file (.musicxml, .xml, .mxl). For a score of several pages, add the pages in order — one page per photo — and drag them to reorder if needed; up to ${MAX_FILES} files are read as one piece. Then press <b>Read the score</b>.</p>
 <p>The first time, the app downloads its reading engine (about 130 MB). After that it starts right away, even offline. Reading takes from about ten seconds to a minute per page. A MusicXML file opens at once, because it already contains the notes.</p>
-<p>No score at hand? Try one of the samples under the button: a melody alone (<i>Twinkle, Twinkle</i>), a song with piano (<i>Amazing Grace</i>), or a four-part hymn (<i>Old Hundredth</i>). They are all in the public domain.</p>
 <p>For a good photo: straight on, in good light, the whole page in the frame, and no shadows across the staves. Printed music works best; handwriting is not supported.</p>
 
 <h2 id="melody">2. Check the melody</h2>
@@ -57,7 +56,7 @@ export default {
 <p>▶ plays and ❚❚ pauses; ■ stops and goes back to the start. Click a note to start from there. What you hear:</p>
 <ul>
   <li><b>All</b> — the melody, the harmony, and the accompaniment.</li>
-  <li><b>Harmony louder</b> — to learn the harmony line.</li>
+  <li><b>Harmony + accompaniment</b> — the harmony with the accompaniment, without the melody.</li>
   <li><b>Harmony only</b> — the harmony on its own.</li>
   <li><b>Without harmony</b> — sing the harmony yourself against the melody.</li>
 </ul>
@@ -89,7 +88,6 @@ export default {
 <h2 id="open">1. 楽譜を開く</h2>
 <p>「<b>楽譜を撮影・選択</b>」を押します。写真や画像（JPEG・PNG・iPhone の HEIC など）、PDF（全ページを追加）、MusicXML（.musicxml・.xml・.mxl）を選べます。何ページもある楽譜は、1 枚の写真に 1 ページずつ順番に追加し、必要ならドラッグで並べ替えます。${MAX_FILES} ファイルまで 1 曲として読み取ります。最後に「<b>楽譜を読み取る</b>」を押します。</p>
 <p>初回だけ読み取りエンジン（約 130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。読み取りには 1 ページ 10 秒〜1 分ほどかかります。MusicXML は音符がそのまま入っているので、すぐに開きます。</p>
-<p>楽譜が手元にないときは、ボタンの下の見本で試せます。メロディだけ（きらきら星）、歌とピアノ（アメイジング・グレイス）、混声四部の讃美歌（オールド・ハンドレッド）で、どれもパブリックドメインの曲です。</p>
 <p>うまく読み取るコツ：楽譜の正面から、明るい場所で、ページ全体が入るように、五線に影がかからないように撮ります。印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</p>
 
 <h2 id="melody">2. メロディを確かめる</h2>
@@ -121,7 +119,7 @@ export default {
 <p>▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。音符をクリックすると、そこから再生します。聞こえ方は次の 4 つです。</p>
 <ul>
   <li><b>全体</b>：メロディ・ハモリ・伴奏</li>
-  <li><b>ハモリを強調</b>：ハモリの音を覚えるとき</li>
+  <li><b>ハモリと伴奏</b>：メロディを鳴らさずに、ハモリと伴奏で歌うとき</li>
   <li><b>ハモリだけ</b>：ハモリだけを聴く</li>
   <li><b>ハモリなし</b>：メロディに合わせて自分でハモリを歌う</li>
 </ul>

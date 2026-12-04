@@ -51,7 +51,7 @@
 | 3-1 | manifest.json | ✅ | |
 | 3-2 | アイコン一式 | ✅ | |
 | 3-3 | PWA/iOS 用 meta | ✅ | |
-| 3-4 | sw.js（ネットワーク優先） | ✅ | `harmonize.mjs` と見本の楽譜も CORE に入れた。例外: 読み取りエンジン（`engine/`）はキャッシュ優先。`omr-worker.mjs` が専用のキャッシュ `sheetmusicharmonizer-engine-<version>` に保存し、sw.js はそこから返すだけ（130MB を二重に持たない） |
+| 3-4 | sw.js（ネットワーク優先） | ✅ | `harmonize.mjs` も CORE に入れた（見本の楽譜は 2026-12-04 にボタンをなくしたので外した）。例外: 読み取りエンジン（`engine/`）はキャッシュ優先。`omr-worker.mjs` が専用のキャッシュ `sheetmusicharmonizer-engine-<version>` に保存し、sw.js はそこから返すだけ（130MB を二重に持たない） |
 | 3-5 | SW 登録 | ✅ | |
 | 3-6 | `file://` 不可の説明 | ✅ | README |
 | 3-7 | インストールの案内 | ❌ | 任意 |
@@ -97,7 +97,7 @@
 | 7-3 | 運営者情報 | ✅ | 免責（読み取り結果の正確さ・楽譜の利用）、AGPL と homr |
 | 7-4 | 問い合わせ窓口 | ✅ | メール（ktkwmrdev@gmail.com）と GitHub Issues。about・privacy・アプリ内の説明に記載 |
 | 7-5 | 文言のそろえ | ✅ | |
-| 7-6 | 例のコンテンツ | ✅ | 見本の楽譜 3 曲（パブリックドメイン。`scripts/make-samples.mjs`）。仕様の「サンプル楽譜ボタン」 |
+| 7-6 | 例のコンテンツ | — | 見本の楽譜 3 曲（パブリックドメイン。`scripts/make-samples.mjs`）のボタンは、2026-12-04 にユーザーの指示でなくした（仕様の「サンプル楽譜ボタン」も見送り）。ファイルはテストと動作確認に使う |
 | 7-7 | 外部リンクの確認 | 👤 待ち | |
 
 ## 8. ライセンス
