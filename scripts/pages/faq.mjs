@@ -21,7 +21,7 @@ const en = [
   { id: "transpose", q: "Can I change the key?", a: `<p>Yes. <b>Transpose</b> moves everything — the melody, the harmony, and the chord names — by semitones, and the saved files are in the new key.</p>` },
   { id: "wrong", q: "Some notes of the melody were read wrong.", a: `<p>Switch to <b>Edit</b> and drag the notes to the right pitch and length, add missing ones, or delete extra ones. The harmony is written again from the corrected notes.</p>` },
   { id: "save", q: "How can I save or print it?", a: `<p>Under the score: <b>Save as MusicXML</b> (with the harmony parts and the chord symbols; it opens in MuseScore and other notation apps), <b>Save MIDI</b>, <b>Save MP3</b> (what you hear), <b>Print / save as PDF</b>, and <b>Save as images (PNG)</b>.</p>` },
-  { id: "voice", q: "Can it make a harmony from my singing?", a: `<p>Not this app — it works from sheet music. To make a harmony from a recording of your voice, try <a href="/vocalharmonymaker/">Vocal Harmony Maker</a>. To simply play a score as written, try <a href="/sheetmusicplayer/">Sheet Music Player</a>.</p>` },
+  { id: "voice", q: "Can it add a harmony to a song recording?", a: `<p>Not this app — it works from sheet music. To add a harmony to the vocals of a recording, try <a href="/vocalharmonymaker/">Vocal Harmony Maker</a>. To simply play a score as written, try <a href="/sheetmusicplayer/">Sheet Music Player</a>.</p>` },
 ];
 
 const ja = [
@@ -40,7 +40,7 @@ const ja = [
   { id: "transpose", q: "キーを変えられますか？", a: `<p>できます。「<b>移調</b>」で、メロディ・ハモリ・コード名をまとめて半音ずつ動かせます。保存するファイルも移調した調になります。</p>` },
   { id: "wrong", q: "メロディの音符が間違って読み取られました。", a: `<p>「<b>編集</b>」にして、音符をドラッグして正しい高さ・長さにするか、足りない音を足し、余計な音を消してください。直した音符からハモリを書き直します。</p>` },
   { id: "save", q: "保存・印刷はできますか？", a: `<p>楽譜の下から、「<b>MusicXML（楽譜）で保存</b>」（ハモリのパートとコード入り。MuseScore などの楽譜ソフトで開けます）、「<b>MIDI で保存</b>」、「<b>MP3（音声）で保存</b>」（聞こえているとおり）、「<b>印刷・PDFで保存</b>」、「<b>画像（PNG）で保存</b>」ができます。</p>` },
-  { id: "voice", q: "自分の歌声からハモリを作れますか？", a: `<p>このアプリは楽譜からハモリを作ります。歌声の録音からハモリを作るなら <a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a> を、楽譜をそのまま再生するなら <a href="/sheetmusicplayer/ja/">Sheet Music Player</a> をお使いください。</p>` },
+  { id: "voice", q: "音源（録音）にハモリを付けられますか？", a: `<p>このアプリは楽譜からハモリを作ります。音源のボーカルにハモリを付けるなら <a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a> を、楽譜をそのまま再生するなら <a href="/sheetmusicplayer/ja/">Sheet Music Player</a> をお使いください。</p>` },
 ];
 
 export default {

@@ -591,7 +591,7 @@
     <div class="foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span id="saveState" data-i18n="foot">楽譜はこの端末の中で読み取り、アップロードはしません。最近開いた楽譜はこのブラウザに保存されます。</span></div>
     <!-- 関連アプリへのリンク（2 つ。同じタブ・同じ言語のページへ。定義の正本は ktkwmr/webapp-baseline の related-apps.json） -->
     <nav class="related" aria-label="関連アプリ" data-i18n-attr="aria-label:rel.label">
-      <a href="/vocalharmonymaker/ja/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">自分の声でハモリを作るなら</b><small>Vocal Harmony Maker</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+      <a href="/vocalharmonymaker/ja/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">音源のボーカルにハモリを付けるなら</b><small>Vocal Harmony Maker</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
       <a href="/sheetmusicplayer/ja/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">楽譜をそのまま再生するなら</b><small>Sheet Music Player</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
     </nav>
   </main>
@@ -837,6 +837,7 @@
           "st.mp3.done": "Saved the MP3.",
           "st.nosound": "The sound did not start. Press ▶ again.",
           "st.audioWait": "Starting the sound…",
+          "st.audioStuck": "The sound cannot start. Close Safari completely (swipe it away) and open it again; reloading the page may not be enough.",
           "err.mp3": "The MP3 could not be made. ({msg})",
           "bpm": "Tempo (BPM)",
           "clear": "Clear",
@@ -931,7 +932,7 @@
           "menu.about": "About",
           "menu.apps": "More apps",
           "rel.label": "Related apps",
-          "rel.1.text": "Make a harmony with your own voice",
+          "rel.1.text": "Add a harmony to the vocals of a recording",
           "rel.1.href": "/vocalharmonymaker/",
           "rel.2.text": "Play a score just as it is written",
           "rel.2.href": "/sheetmusicplayer/",
@@ -1070,6 +1071,7 @@
           "st.mp3.done": "MP3 を保存しました。",
           "st.nosound": "音が出ませんでした。もう一度 ▶ を押してください。",
           "st.audioWait": "音の準備をしています…",
+          "st.audioStuck": "音を出せない状態です。Safari を完全に閉じて（上にスワイプして終了）、開き直してください。ページの再読み込みでは直らないことがあります。",
           "err.mp3": "MP3 を作成できませんでした。（{msg}）",
           "bpm": "テンポ（BPM）",
           "clear": "クリア",
@@ -1164,7 +1166,7 @@
           "menu.about": "このアプリについて",
           "menu.apps": "ほかのアプリ",
           "rel.label": "関連アプリ",
-          "rel.1.text": "自分の声でハモリを作るなら",
+          "rel.1.text": "音源のボーカルにハモリを付けるなら",
           "rel.1.href": "/vocalharmonymaker/ja/",
           "rel.2.text": "楽譜をそのまま再生するなら",
           "rel.2.href": "/sheetmusicplayer/ja/",
@@ -2496,7 +2498,8 @@
 
       // ---------- Sound (Web Audio API, a simple piano-like synthesizer) ----------
       // bus: one gain node per playback, so Stop can silence the notes already scheduled
-      let ctx = null, master = null, bus = null, ctxStale = false;
+      // audioFails: times in a row the sound did not start (audioFailed)
+      let ctx = null, master = null, bus = null, ctxStale = false, audioFails = 0;
       // The cursor follows the audio clock (ctx.currentTime), so a stopped context freezes both the
       // sound and the cursor. Safari on iPhone / iPad puts the context in "interrupted" when another
       // app takes the audio (e.g. the camera opened to photograph the next score), and it may not
@@ -2505,6 +2508,11 @@
         // The audio session first: switching it on iOS after the context has started can interrupt the context,
         // and Play then did nothing until it was pressed again
         unmuteIOS();
+        // After the sound failed to start (an iPhone whose audio stayed interrupted after reading another score:
+        // every new context was interrupted at once), set the audio session up again before the new context
+        if (audioFails && navigator.audioSession) {
+          try { navigator.audioSession.type = "auto"; navigator.audioSession.type = "playback"; } catch (e) {}
+        }
         if (ctx && (ctxStale || ctx.state === "interrupted" || ctx.state === "closed")) {
           const old = ctx; ctx = null; master = null; bus = null; ctxStale = false;
           try { old.close().catch(() => {}); } catch (e) {}
@@ -2517,7 +2525,8 @@
           // iOS starts a context for sure only when something plays in the tap: one silent sample
           try { const b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050); b.connect(ctx.destination); b.start(0); } catch (e) {}
           // Interrupted while playing (a call, another app): stop, so Play starts again with a working clock
-          c.onstatechange = function () { if (c === ctx && playing && c.state === "interrupted") stop(); };
+          // (said on screen: before, Play then went back to ▶ at once and seemed to do nothing)
+          c.onstatechange = function () { if (c === ctx && playing && c.state === "interrupted") audioFailed("interrupted"); };
         }
         if (ctx.state !== "running") { try { ctx.resume().catch(() => {}); } catch (e) {} }
       }
@@ -3104,8 +3113,8 @@
           // Not started yet: ask again, and say that the sound is on its way
           if (now - clockStart > 1000 && !$("statusText").textContent.startsWith(t("st.audioWait"))) { showStatus(t("st.audioWait"), { bar: false }); try { ctx.resume().catch(() => {}); } catch (e) {} }
         }
-        else if (now - clockMoved > 2000) { ctxStale = true; stop(); showStatus(t("st.nosound"), { bar: false }); return; }
-        if (!clockStarted && ctx.currentTime > 0 && clockMoved > clockStart) { clockStarted = true; if ($("statusText").textContent === t("st.audioWait")) hideStatus(); }
+        else if (now - clockMoved > 2000) { audioFailed(clockStarted ? "stalled" : "no-clock"); return; }
+        if (!clockStarted && ctx.currentTime > 0 && clockMoved > clockStart) { clockStarted = true; audioFails = 0; if ($("statusText").textContent === t("st.audioWait")) hideStatus(); }
         const ev = playSrc.events, horizon = ctx.currentTime + 0.15;
         let guard = 0;
         while (schedT < horizon && guard++ < 1000) {
@@ -3140,8 +3149,9 @@
         if (playing) return;
         playSrc = source();
         if (!playSrc.events.length || busy) return;
-        ensureCtx();
-        if ($("statusText").textContent === t("st.nosound")) hideStatus();
+        try { ensureCtx(); if (!ctx) throw new Error("no context"); }
+        catch (e) { console.error(e); audioFailed("create: " + String((e && e.message) || e).slice(0, 60)); return; }
+        if ($("statusText").textContent.startsWith(t("st.nosound")) || $("statusText").textContent.startsWith(t("st.audioStuck"))) hideStatus();
         if (mode === "edit" && editor && editor.positionQ() != null) posQ = editor.positionQ();
         if (posQ >= playSrc.endQ - 1e-6) posQ = 0;
         const lr = loopRange();
@@ -3179,6 +3189,21 @@
         else { const s = timeline.steps[stepAt(posQ)]; if (s) { posQ = s.q; drawHead(posQ); } }
         renderPlayer();
       }
+      // The sound did not start or stopped by itself: stop, use a new context on the next Play, and say so on screen
+      // (with what the audio was doing, for reports from iPhones we cannot test). After twice in a row the browser's
+      // audio is likely stuck until Safari is closed and opened again.
+      function audioDiag(reason) {
+        let d = reason + " · ctx " + (ctx ? ctx.state : "none");
+        try { if (navigator.audioSession) d += " · session " + navigator.audioSession.state + "/" + navigator.audioSession.type; } catch (e) {}
+        return d;
+      }
+      function audioFailed(reason) {
+        audioFails++; ctxStale = true;
+        const diag = audioDiag(reason);
+        stop();
+        showStatus(t(audioFails >= 2 ? "st.audioStuck" : "st.nosound") + " (" + diag + ")", { bar: false });
+        track("smh_nosound", { reason: reason.split(":")[0], times: audioFails });
+      }
       // Stop (■): stops and goes back to the beginning (of the loop, when there is one)
       function stopToStart() {
         stop();
@@ -3196,7 +3221,7 @@
       const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6l9.8-5.8z" fill="currentColor"></path></svg>';
       const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"></rect><rect x="9.4" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"></rect></svg>';
       function renderPlayer() {
-        if (pendingPlay && !busy) { pendingPlay = false; if (!playing) { start(); return; } }
+        if (pendingPlay && !busy) { pendingPlay = false; if (!playing) { try { start(); } catch (e) { console.error(e); playing = false; audioFailed("start: " + String((e && e.message) || e).slice(0, 60)); } return; } }
         const ready = mode === "edit" ? !!(model && model.notes.length) : timeline.events.length > 0;
         $("playBtn").disabled = !ready || busy; $("stopBtn").disabled = !ready || busy;
         $("clearBtn").disabled = !state.xml || busy;
@@ -3234,7 +3259,8 @@
         if (playing) { stop(); return; }
         try { ensureCtx(); } catch (e) {}
         if (busy) { pendingPlay = true; return; }
-        start();
+        // Any error here is said on screen (Play used to do nothing at all)
+        try { start(); } catch (e) { console.error(e); playing = false; audioFailed("start: " + String((e && e.message) || e).slice(0, 60)); }
       }
       $("playBtn").onclick = requestPlay;
       $("stopBtn").onclick = stopToStart;

@@ -29,6 +29,7 @@
 | `smh_melody` | `role`（選んだ段の役割。voice / accompaniment / instrument）, `parts`, `auto`（アプリが選んだ段のまま 1） | メロディの段を確かめた・選び直したとき（名前は送らない） |
 | `smh_voices` | `voices`（up3 / down3 / down6 のどれか。2026-12-04 まではいくつも選べ、`+` でつないでいた） | ハモリの種類を変えたとき |
 | `smh_chord` | `how`（pick / typed）, `source`（symbols / accompaniment / parts / melody） | コードを変えたとき（どのコードかは送らない） |
+| `smh_nosound` | `reason`（interrupted / no-clock / stalled / create / start）, `times`（続けて何回目か） | ▶ で音が出なかった・止まったとき（`audioFailed`） |
 | `smh_export` | `type`（musicxml / midi / mp3 / pdf / png / share）, `result`（ok / cancel / error、共有は file / link / copied） | 保存・共有したとき |
 
 イベント名を足すときは `smh_` で始める（GA4 で絞り込みやすくするため）。

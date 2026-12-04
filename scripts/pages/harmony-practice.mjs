@@ -50,7 +50,7 @@ export default {
   <li><b>Don't like a note?</b> Tap it on the score and move it a semitone. Or change the chord above it — the line is rewritten.</li>
   <li><b>Send it to your partner</b>: <b>Save MP3</b> saves what you hear, for example the harmony only, at your tempo.</li>
   <li><b>Record yourself</b> in <b>Without harmony</b> and listen back; it shows where you slide onto the melody.</li>
-  <li><b>Harmonize your own voice</b>: to make a harmony from a recording of your singing instead of a score, try <a href="/vocalharmonymaker/">Vocal Harmony Maker</a>.</li>
+  <li><b>Harmonize a recording</b>: to add a harmony to the vocals of a recording instead of a score, try <a href="/vocalharmonymaker/">Vocal Harmony Maker</a>.</li>
 </ul>
 `,
   },
@@ -100,7 +100,7 @@ export default {
   <li><b>気に入らない音があれば</b>、楽譜の上でタップして半音ずつ動かせます。その上のコードを変えると、ハモリ全体を書き直します。</li>
   <li><b>相手に送る</b>：「MP3（音声）で保存」は聞こえているとおり（ハモリだけ・選んだテンポなど）に保存します。</li>
   <li><b>自分の声を録音する</b>：「ハモリなし」で歌った声を聴き返すと、メロディにつられたところがわかります。</li>
-  <li><b>自分の歌声にハモリを付けるなら</b>、楽譜ではなく録音からハモリを作る <a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a> もあります。</li>
+  <li><b>音源のボーカルにハモリを付けるなら</b>、楽譜ではなく音源からハモリを作る <a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a> もあります。</li>
 </ul>
 `,
   },
