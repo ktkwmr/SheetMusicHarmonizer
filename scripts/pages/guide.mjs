@@ -56,7 +56,7 @@ export default {
 <p>▶ plays and ❚❚ pauses; ■ stops and goes back to the start. Click a note to start from there. What you hear:</p>
 <ul>
   <li><b>All</b> — the melody, the harmony, and the accompaniment.</li>
-  <li><b>Harmony + accompaniment</b> — the harmony with the accompaniment, without the melody.</li>
+  <li><b>Harmony + accompaniment</b> — the harmony with the accompaniment, without the melody or the other singing parts.</li>
   <li><b>Harmony only</b> — the harmony on its own.</li>
   <li><b>Without harmony</b> — sing the harmony yourself against the melody.</li>
 </ul>
@@ -119,7 +119,7 @@ export default {
 <p>▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。音符をクリックすると、そこから再生します。聞こえ方は次の 4 つです。</p>
 <ul>
   <li><b>全体</b>：メロディ・ハモリ・伴奏</li>
-  <li><b>ハモリと伴奏</b>：メロディを鳴らさずに、ハモリと伴奏で歌うとき</li>
+  <li><b>ハモリと伴奏</b>：メロディとほかの歌のパートを消して、ハモリと伴奏だけで歌うとき</li>
   <li><b>ハモリだけ</b>：ハモリだけを聴く</li>
   <li><b>ハモリなし</b>：メロディに合わせて自分でハモリを歌う</li>
 </ul>

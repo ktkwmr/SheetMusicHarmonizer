@@ -34,7 +34,7 @@ export default {
 <p>Choose <b>Harmony only</b> and slow down with <b>−5</b>. Listen two or three times while following the orange notes, then sing along on “loo” until the line feels like a tune of its own, then with the words (the harmony has the melody's lyrics). <b>Note names</b> shows Do Re Mi under the harmony if that helps you read it.</p>
 
 <h2 id="acc">Step 2: sing it with the accompaniment</h2>
-<p>Switch to <b>Harmony + accompaniment</b>: the harmony plays with the piano (or the other parts) but without the melody. You hear how your line fits the chords, with nothing pulling you onto the melody yet. Notice where the harmony stays on one note while the chords change under it. (If the score has only the melody, this is the same as Harmony only: go on to step 3.)</p>
+<p>Switch to <b>Harmony + accompaniment</b>: the harmony plays with the piano (or the other instruments), without the melody or the other singing parts. You hear how your line fits the chords, with nothing pulling you onto the melody yet. Notice where the harmony stays on one note while the chords change under it. (If the score has no accompaniment — a melody alone, or a choir without piano — this is the same as Harmony only: go on to step 3.)</p>
 
 <h2 id="hold">Step 3: hold it against the melody</h2>
 <p>Now choose <b>Without harmony</b>: the melody (and the accompaniment) plays, and you sing the harmony. Where you drift onto the melody, go back to <b>Harmony + accompaniment</b> for that passage. When you can sing the whole song in <b>Without harmony</b>, you have it. A good last test is to turn the accompaniment off, so only the melody is left.</p>
@@ -84,7 +84,7 @@ export default {
 <p>「<b>ハモリだけ</b>」にして、<b>−5</b> でテンポを落とします。オレンジの音符を目で追いながら 2〜3 回聴き、ハモリが 1 つのメロディに聞こえてくるまで「ルー」で一緒に歌い、慣れたら歌詞で歌います（ハモリにはメロディと同じ歌詞が付いています）。楽譜を読むのが苦手なら「<b>階名</b>」でドレミを表示できます。</p>
 
 <h2 id="acc">ステップ 2：伴奏と一緒に歌う</h2>
-<p>「<b>ハモリと伴奏</b>」にすると、メロディを鳴らさずに、ハモリとピアノ（またはほかのパート）が鳴ります。メロディに引っぱられない状態で、ハモリがコードにどう重なるかがわかります。コードが変わってもハモリが同じ音にとどまるところに注目してください。（楽譜がメロディだけのときは「ハモリだけ」と同じなので、ステップ 3 に進みます。）</p>
+<p>「<b>ハモリと伴奏</b>」にすると、メロディとほかの歌のパートを鳴らさずに、ハモリとピアノ（またはほかの楽器）が鳴ります。メロディに引っぱられない状態で、ハモリがコードにどう重なるかがわかります。コードが変わってもハモリが同じ音にとどまるところに注目してください。（伴奏のない楽譜（メロディだけ、ピアノのない合唱譜）では「ハモリだけ」と同じなので、ステップ 3 に進みます。）</p>
 
 <h2 id="hold">ステップ 3：メロディに合わせて保つ</h2>
 <p>「<b>ハモリなし</b>」にすると、メロディ（と伴奏）が鳴るので、そこにハモリを歌って重ねます。メロディにつられたところは「ハモリと伴奏」に戻して確かめます。「ハモリなし」で最後まで歌えれば完成です。仕上げに伴奏をオフにして、メロディだけで歌えるかを確かめるのもおすすめです。</p>

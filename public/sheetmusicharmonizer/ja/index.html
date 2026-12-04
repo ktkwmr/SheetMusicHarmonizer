@@ -2632,8 +2632,9 @@
         if (kind === "accompaniment" && !state.acc) return 0;
         // The accompaniment a little under the voices, so they stay easy to hear
         let g = kind === "accompaniment" ? 0.7 : 1;
-        // Harmony + accompaniment: everything but the melody (sing the harmony with the chords, nothing pulls you onto the melody)
-        if (hasHarm && state.preset === "hacc") g = kind === "melody" ? 0 : g;
+        // Harmony + accompaniment: the harmony with the piano / instruments, without the melody or the other singing parts
+        // (sing the harmony with the chords, nothing pulls you onto another voice)
+        if (hasHarm && state.preset === "hacc") g = kind === "melody" || (kind === "other" && ps.role === "voice") ? 0 : g;
         else if (hasHarm && state.preset === "honly") g = kind === "harmony" ? 1 : 0;
         else if (hasHarm && state.preset === "minus") g = kind === "harmony" ? 0 : g;
         return g * vol;
