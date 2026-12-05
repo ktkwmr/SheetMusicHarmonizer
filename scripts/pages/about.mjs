@@ -19,7 +19,7 @@ export default {
       <tr><th scope="row">Site name</th><td>Sheet Music Harmonizer</td></tr>
       <tr><th scope="row">URL</th><td><a href="/sheetmusicharmonizer/">https://ktkwmr.com/sheetmusicharmonizer/</a></td></tr>
       <tr><th scope="row">Operator</th><td>ktkwmr (individual developer)</td></tr>
-      <tr><th scope="row">What we offer</th><td>A free web app that adds harmony to sheet music: it reads a score from a photo, image, PDF, or MusicXML file, finds the melody, works out the chords, and writes a harmony part (a 3rd above or below, or a 6th below)</td></tr>
+      <tr><th scope="row">What we offer</th><td>A free web app that adds harmony to sheet music: it reads a score from a photo, image, PDF, or MusicXML file, finds the melody, works out the chords, and writes a harmony part (a 3rd above or below, or a 5th or 6th below)</td></tr>
       <tr><th scope="row">Contact</th><td><a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> / <a href="${ISSUES}" rel="noopener">GitHub Issues</a></td></tr>
     </tbody>
   </table>
@@ -61,7 +61,7 @@ export default {
       <tr><th scope="row">サイト名</th><td>Sheet Music Harmonizer</td></tr>
       <tr><th scope="row">URL</th><td><a href="/sheetmusicharmonizer/ja/">https://ktkwmr.com/sheetmusicharmonizer/ja/</a></td></tr>
       <tr><th scope="row">運営者</th><td>ktkwmr（個人開発者）</td></tr>
-      <tr><th scope="row">内容</th><td>楽譜の写真・画像・PDF・MusicXML を読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加える無料の Web アプリ</td></tr>
+      <tr><th scope="row">内容</th><td>楽譜の写真・画像・PDF・MusicXML を読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・5度下・6度下）を書き加える無料の Web アプリ</td></tr>
       <tr><th scope="row">お問い合わせ</th><td><a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> / <a href="${ISSUES}" rel="noopener">GitHub の Issues</a></td></tr>
     </tbody>
   </table>

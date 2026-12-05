@@ -27,6 +27,7 @@ export default {
 <ul>
   <li><b>3rd below</b> is the easiest for most people. It moves with the melody, just under it, and is the classic “second voice” of folk songs and hymns.</li>
   <li><b>3rd above</b> sits over the melody. It sounds bright, but it is harder, because the melody is right under your note and pulls you down to it.</li>
+  <li><b>5th below</b> sounds open and strong, like a rock or folk chorus. Where a 5th would leave the chord, it takes the nearest chord note a 4th or a 3rd below.</li>
   <li><b>6th below</b> is a 3rd above, an octave lower. It suits a low voice singing with a high one.</li>
 </ul>
 
@@ -77,6 +78,7 @@ export default {
 <ul>
   <li><b>3度下</b>（下ハモ）：多くの人にとっていちばん歌いやすいハモリです。メロディのすぐ下を一緒に動きます。</li>
   <li><b>3度上</b>（上ハモ）：メロディの上で明るく響きますが、すぐ下のメロディに引っぱられやすく、少し難しくなります。</li>
+  <li><b>5度下</b>：広がりのある力強い響きで、ロックやフォークのコーラスのようになります。5度下がコードに合わない所では、4度下か 3度下のコードの音にします。</li>
   <li><b>6度下</b>：3度上を 1 オクターブ下げた音です。高い声と低い声で歌うときに向いています。</li>
 </ul>
 

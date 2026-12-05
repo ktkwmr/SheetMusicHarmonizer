@@ -8,7 +8,7 @@ export default {
     title: "How to Add Harmony to Sheet Music from a Photo (Free Guide)",
     heading: "How to use Sheet Music Harmonizer",
     nav: "How to use Sheet Music Harmonizer",
-    description: "Step by step: photograph a score (or open a PDF or MusicXML file), check the melody the app found, choose a harmony a 3rd above, a 3rd below, or a 6th below, fix the chords, and play, transpose, or save the result as MusicXML, MIDI, MP3, or PDF. Free, no sign-up, offline.",
+    description: "Step by step: photograph a score (or open a PDF or MusicXML file), check the melody the app found, choose a harmony a 3rd above, a 3rd below, a 5th below, or a 6th below, fix the chords, and play, transpose, or save the result as MusicXML, MIDI, MP3, or PDF. Free, no sign-up, offline.",
     body: () => `
 <p class="lead">Sheet Music Harmonizer adds a harmony part to sheet music. You give it a score — a photo, an image, a PDF, or a MusicXML file — and it finds the melody, works out the chords, and writes a harmony line next to the melody. Everything happens in your browser; the score is never uploaded.</p>
 
@@ -38,7 +38,7 @@ export default {
 <p>Tap <b>Change</b> to choose another staff. If the app cannot use any staff as a melody — almost no notes were read, or the staff is mostly chords — it says “The melody could not be found in this score”. A brighter photo taken straight on, with one page per photo, usually fixes it.</p>
 
 <h2 id="harmony">3. Choose the harmony</h2>
-<p>Under <b>Harmony</b>, choose one: <b>3rd above</b>, <b>3rd below</b>, or <b>6th below</b>. The harmony is its own staff, in orange: the 3rd above right over the melody (in blue), the others right under it. The chord names are on the top staff. The harmony has the melody's rhythm and lyrics, so it can be sung on the same words. How the notes are chosen is explained in ${link("en", "how-it-works", "How the harmony is written")}.</p>
+<p>Under <b>Harmony</b>, choose one: <b>3rd above</b>, <b>3rd below</b>, <b>5th below</b>, or <b>6th below</b>. The harmony is its own staff, in orange: the 3rd above right over the melody (in blue), the others right under it. The chord names are on the top staff. The harmony has the melody's rhythm and lyrics, so it can be sung on the same words. How the notes are chosen is explained in ${link("en", "how-it-works", "How the harmony is written")}.</p>
 
 <h2 id="chords">4. Check the chords</h2>
 <p>The chord symbols are written above the score and listed by measure under <b>Chords</b>. They come from, in this order:</p>
@@ -71,7 +71,7 @@ export default {
     title: "楽譜の写真からハモリを作る方法（使い方ガイド）",
     heading: "Sheet Music Harmonizer の使い方：楽譜にハモリを付ける",
     nav: "使い方ガイド",
-    description: "楽譜を撮る（PDF・MusicXMLも可）だけでハモリを作る手順。アプリが見つけたメロディの確認、3度上・3度下・6度下のハモリの選び方、コードの直し方、再生・移調、MusicXML・MIDI・MP3・PDFでの保存まで。無料・登録不要・オフライン対応。",
+    description: "楽譜を撮る（PDF・MusicXMLも可）だけでハモリを作る手順。アプリが見つけたメロディの確認、3度上・3度下・5度下・6度下のハモリの選び方、コードの直し方、再生・移調、MusicXML・MIDI・MP3・PDFでの保存まで。無料・登録不要・オフライン対応。",
     body: () => `
 <p class="lead">Sheet Music Harmonizer は、楽譜にハモリのパートを付ける Web アプリです。楽譜（写真・画像・PDF・MusicXML）を開くと、メロディを見つけてコードを推定し、メロディにハモリを書き加えます。すべてブラウザの中で行い、楽譜をアップロードすることはありません。</p>
 
@@ -101,7 +101,7 @@ export default {
 <p>違うときは「<b>変更</b>」で選び直します。メロディに使える段がない（音符がほとんど読み取れなかった、ほとんど和音だった）ときは「この楽譜はメロディが判別できません」と表示します。明るい場所で、正面から、1 枚に 1 ページずつ撮り直すと読み取れることが多いです。</p>
 
 <h2 id="harmony">3. ハモリを選ぶ</h2>
-<p>「<b>ハモリ</b>」で <b>3度上</b>・<b>3度下</b>・<b>6度下</b>から 1 つ選びます。ハモリはオレンジの段として、3度上はメロディ（青）のすぐ上に、ほかはすぐ下に加わります。コード名はいちばん上の段に書きます。ハモリはメロディと同じリズム・同じ歌詞なので、同じ言葉で歌えます。音の選び方は「${link("ja", "how-it-works", "ハモリを作るしくみ")}」で説明しています。</p>
+<p>「<b>ハモリ</b>」で <b>3度上</b>・<b>3度下</b>・<b>5度下</b>・<b>6度下</b>から 1 つ選びます。ハモリはオレンジの段として、3度上はメロディ（青）のすぐ上に、ほかはすぐ下に加わります。コード名はいちばん上の段に書きます。ハモリはメロディと同じリズム・同じ歌詞なので、同じ言葉で歌えます。音の選び方は「${link("ja", "how-it-works", "ハモリを作るしくみ")}」で説明しています。</p>
 
 <h2 id="chords">4. コードを確かめる</h2>
 <p>コードは楽譜の上に書き、「<b>コード</b>」に小節ごとに並べます。次の順で決めます。</p>

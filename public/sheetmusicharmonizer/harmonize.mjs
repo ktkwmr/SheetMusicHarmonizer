@@ -580,10 +580,12 @@ export function applyChordEdits(chords, edits) {
 
 // ---------- Harmony ----------
 // The harmony voices: dir (above +1 / below -1), the intervals wanted (semitones), and what other
-// intervals cost. down6: a 6th below, or a 5th below where the chord has it
+// intervals cost. down5: a 5th below where the chord has one (melody on the 5th → the root), else the
+// nearest chord tone a 4th or a 3rd below (a fixed 5th below would leave the chord). down6: a 6th below (the 3rd above an octave lower)
 export const VOICES = {
   up3: { dir: 1, steps: 2, want: [3, 4], cost: { 5: 1.4, 7: 2.2, 8: 2.2, 9: 2.4 } },
   down3: { dir: -1, steps: 2, want: [3, 4], cost: { 5: 1.4, 7: 2.2, 8: 2.2, 9: 2.4 } },
+  down5: { dir: -1, steps: 4, want: [7], cost: { 5: 0.8, 6: 1.6, 3: 1.2, 4: 1.2, 8: 1.4, 9: 1.8, 10: 2.0 } },
   down6: { dir: -1, steps: 5, want: [8, 9, 7], cost: { 5: 1.6, 3: 2.4, 4: 2.4, 10: 2.0 } },
 };
 

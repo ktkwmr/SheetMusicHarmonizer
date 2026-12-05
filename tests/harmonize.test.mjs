@@ -203,7 +203,7 @@ test("editing a chord changes the harmony", () => {
 test("harmony above and below: the right side, no unisons or 2nds, the same rhythm", () => {
   for (const f of ["twinkle.musicxml", "amazing-grace.musicxml", "old-hundredth.musicxml"]) {
     const { xml, roles } = prepared(f);
-    const r = H.run(xml, roles, { voices: ["up3", "down3", "down6"] });
+    const r = H.run(xml, roles, { voices: ["up3", "down3", "down5", "down6"] });
     for (const v of r.voices) {
       assert.equal(v.notes.length, r.melody.length, f + " " + v.id);
       v.notes.forEach((h, i) => {
@@ -212,8 +212,9 @@ test("harmony above and below: the right side, no unisons or 2nds, the same rhyt
         const iv = (h.midi - m.midi) * (v.id === "up3" ? 1 : -1);
         assert.ok(iv >= 3 && iv <= 12, `${f} ${v.id} note ${i}: ${iv} semitones`);
       });
-      // Mostly thirds (3–4 semitones) for the third voices, sixths / fifths for down6
-      const want = v.id === "down6" ? [7, 8, 9] : [3, 4];
+      // Mostly thirds (3–4 semitones) for the third voices, sixths / fifths for down6, a 5th, a 4th (the
+      // chord's 5th under the root) or a major 3rd (the root under the 3rd) for down5
+      const want = v.id === "down6" ? [7, 8, 9] : v.id === "down5" ? [4, 5, 7] : [3, 4];
       const share = v.notes.filter((h, i) => want.includes(Math.abs(h.midi - r.melody[i].midi))).length / v.notes.length;
       assert.ok(share >= 0.6, `${f} ${v.id}: ${share}`);
     }
@@ -312,4 +313,16 @@ test("choosing another part as the melody harmonizes that part", () => {
   assert.deepEqual(Array.from(doc.querySelectorAll("score-part part-name")).map((x) => x.textContent), ["Soprano", "up3", "Alto", "Tenor", "Bass"]);
   // The alto's line is harmonized (the soprano now counts as accompaniment for the chords)
   assert.equal(r.melody[0].midi, 62);
+});
+
+test("5th below: 5ths where the chord has one, and a line of its own (not the 6th below)", () => {
+  for (const f of ["twinkle.musicxml", "amazing-grace.musicxml", "old-hundredth.musicxml"]) {
+    const { xml, roles } = prepared(f);
+    const r = H.run(xml, roles, { voices: ["down5", "down6"] });
+    const [v5, v6] = r.voices;
+    const fifths = v5.notes.filter((h, i) => r.melody[i].midi - h.midi === 7).length / v5.notes.length;
+    assert.ok(fifths >= 0.25, `${f}: ${fifths}`);
+    const same = v5.notes.filter((h, i) => h.midi === v6.notes[i].midi).length / v5.notes.length;
+    assert.ok(same <= 0.5, `${f}: ${same}`);
+  }
 });
