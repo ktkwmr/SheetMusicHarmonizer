@@ -23,7 +23,7 @@
 
 | # | 担当 | 作業 |
 |---|---|---|
-| 2-1 | 👤 | Search Console に `https://ktkwmr.com/sheetmusicharmonizer/sitemap.xml` を送信（ベースライン §14） |
+| 2-1 | 👤 | Search Console に `https://ktkwmr.com/sheetmusicharmonizer/sitemap.xml` を送信し、URL 検査で `/sheetmusicharmonizer/`・`/ja/` のインデックス登録をリクエスト（ベースライン §14-2。Bing は 2026-12-05 に送信済み） |
 | 2-2 | 👤 | 本番で Web Analytics の beacon が届いているか確認（§11-4）、外部リンクの確認（§7-7） |
 
 ## 3. 判断待ち

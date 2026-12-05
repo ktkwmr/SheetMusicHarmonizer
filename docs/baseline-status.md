@@ -143,7 +143,7 @@
 | （追加） | Zaraz + GA4（同意したときだけ） | ✅ | Part Practice Player から引き継いで実装済み（`docs/analytics.md`、前置き `smh_`）。ベースライン §17 では初回は入れない決まりだが、ドメイン全体で同意バナーを使っているので残した。Configuration Rule は削除済み、GA4 のカスタム定義は登録済み（2026-12-05、ユーザーが確認）。本番で届くかは未確認（todo 1-7） |
 | 12-1, 12-2 | Actions | ✅ | |
 | 13 | 公開直前の確認 | 👤 待ち | 本番の動作・iPhone の実機・GitHub の About（Description・Website・Topics）・SNS のカード・PWA とオフライン |
-| 14 | Search Console など | 👤 待ち | 公開後に `/sheetmusicharmonizer/sitemap.xml` を送信 |
+| 14 | Search Console など | ⚠️ | Bing Webmaster Tools に `/sheetmusicharmonizer/sitemap.xml` を送信済み（2026-12-05）。Search Console は todo 2-1 |
 | 15 | 広告 | — | 最初の公開では入れない（Part Practice Player からコピーした AdSense のスクリプト・CSP・説明は外した） |
 
 ## このアプリで見つかった、ベースラインに足す候補
