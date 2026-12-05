@@ -1,6 +1,6 @@
 # 残りの作業（TODO）
 
-最終更新: 2026-12-04（「いつ」の列を追加。ベースライン §12-15、ktkwmr/webapp-baseline#38）。終わったものは消すか、各資料（`baseline-status.md`・`article-review.md`・CLAUDE.md）に結果を書いてから消す。
+最終更新: 2026-12-05（1-5 済み）。終わったものは消すか、各資料（`baseline-status.md`・`article-review.md`・CLAUDE.md）に結果を書いてから消す。
 担当: 👤 人間 / 🤖 Claude / 🤝 人間が決めて Claude が作業
 
 ## 1. 公開まで（順番どおり）
@@ -12,12 +12,12 @@
 | 1-1 | — | ✅ | PR を作る | ktkwmr/SheetMusicHarmonizer#1・ktkwmr/ktkwmr.com#26（2026-12-04）。#26 は Cloudflare のプレビュービルドが成功 |
 | 1-1b | — | ✅ | `main` の `wrangler.jsonc` の `name`・`routes` を `sheetmusicharmonizer` に直す（ベースライン §2-19 の③） | 2026-12-04、`main` の `24c8c4a`。直す前の `main` は Cloudflare でビルドされていない（Part Practice Player のルートには触れていない） |
 | 1-2 | — | ✅ | Cloudflare に接続 | 2026-12-04。`main` の本番ビルドと #1 のプレビュービルド（`previews/claude-keen-edison-yd3zoo`）がどちらも成功。本番は `main` がまだコピーのままなので、マージまで `/sheetmusicharmonizer/` は 404 |
-| 1-3 | ② いま（#1 のプレビュービルドは成功済み。リンクは #1 の本文の「動作確認のリンク」） | 👤 | プレビューで記事 5 本の内容を確認 | `docs/article-review.md` の 2026-12-03 の表（A〜E）。日本語の検索用タイトル（`scripts/build-ja.mjs`）も |
+| 1-3 | — | ✅ | プレビューで記事 5 本の内容を確認 | 2026-12-04、ユーザーの指示で #1 と一緒にマージ |
 | 1-4 | — | ✅ | プレビューで実機確認 | 2026-12-04、ユーザーが一通り確認（iPhone の ▶ が鳴らない不具合は、時計の止まった AudioContext を作り直す修正のあと解消） |
-| 1-5 | 1-6 の前後どちらでも | 👤 | Zaraz の Configuration Rule に `/sheetmusicharmonizer` を追加、GA4 のカスタム定義を追加 | `docs/analytics.md`（`smh_melody`・`smh_voices`・`smh_chord` が新しい）。同意バナーはプレビューにはないので、確かめるのは 1-6 の本番で |
-| 1-6 | 1-3・1-4 で問題がなくなったら | 👤 | #1 を squash マージ | |
+| 1-5 | — | ✅ | Zaraz の Configuration Rule・GA4 のカスタム定義 | 2026-12-05、ユーザーが確認。Rule は削除済み（全アプリにタグがあるので不要）、カスタム定義は `smh_` のものと 4 アプリ共通の `reason`・`times` まで登録済み |
+| 1-6 | — | ✅ | #1 を squash マージ | 2026-12-04（`217ab27`）。本番ビルドは成功 |
 | 1-7 | ③ 本番デプロイが Active になったら（ベースライン §2-13） | 👤 | 本番で確かめる: 日英・スマホ・PC、PWA として追加して起動・オフライン、同意バナーと GA4、Web Analytics の beacon（§11-4） | プレビューは workers.dev の別のドメインなので、PWA とキャッシュは本番で試し直す |
-| 1-8 | ③ 1-7 が済んだら | 👤 | ktkwmr/ktkwmr.com#26 をマージし、トップページのカードからアプリが開くか確かめる。GitHub の About（Description・Website・Topics）、SNS のカード（ベースライン §13） | #26 を先にマージするとカードのリンクが 404 になる |
+| 1-8 | ③ 1-7 が済んだら | 👤 | トップページのカードからアプリが開くか確かめる。GitHub の About（Description・Website・Topics）、SNS のカード（ベースライン §13） | ktkwmr/ktkwmr.com#26 は 2026-12-04 にマージ済み（`a2c1678`、本番ビルドは成功） |
 
 ## 2. 公開後
 
@@ -51,5 +51,5 @@
 
 
 - Firefox 153・Mac／iPad の Safari 27 での動作。
-- 本番の URL・Cloudflare での動作、Zaraz・GA4 への送信。
+- 本番の URL・Cloudflare での動作、Zaraz・GA4 への送信（設定は済み。届くかは 1-7 で確かめる）。
 - 記事の内容（人間の確認待ち）。

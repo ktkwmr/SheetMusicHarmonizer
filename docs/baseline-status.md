@@ -140,7 +140,7 @@
 | 10-7 | 人間の内容確認 | 👤 待ち | `docs/article-review.md` |
 | 11-1〜11-3 | Web Analytics | ✅ | 同じ token |
 | 11-4 | 本番での beacon 確認 | 👤 待ち | |
-| （追加） | Zaraz + GA4（同意したときだけ） | ⚠️ | Part Practice Player から引き継いで実装済み（`docs/analytics.md`、前置き `smh_`）。ベースライン §17 では初回は入れない決まりだが、ドメイン全体で同意バナーを使っているので残した。Zaraz の Configuration Rule で `/sheetmusicharmonizer` を許可するのと、GA4 のカスタム定義（`melody`・`chords`・`harmony`・`voices`・`how`・`source`・`id`）の登録は人の作業 |
+| （追加） | Zaraz + GA4（同意したときだけ） | ✅ | Part Practice Player から引き継いで実装済み（`docs/analytics.md`、前置き `smh_`）。ベースライン §17 では初回は入れない決まりだが、ドメイン全体で同意バナーを使っているので残した。Configuration Rule は削除済み、GA4 のカスタム定義は登録済み（2026-12-05、ユーザーが確認）。本番で届くかは未確認（todo 1-7） |
 | 12-1, 12-2 | Actions | ✅ | |
 | 13 | 公開直前の確認 | 👤 待ち | 本番の動作・iPhone の実機・GitHub の About（Description・Website・Topics）・SNS のカード・PWA とオフライン |
 | 14 | Search Console など | 👤 待ち | 公開後に `/sheetmusicharmonizer/sitemap.xml` を送信 |
