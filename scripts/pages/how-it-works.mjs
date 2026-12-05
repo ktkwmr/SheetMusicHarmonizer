@@ -8,7 +8,7 @@ export default {
     title: "How to Harmonize a Melody: The Rules Behind an Automatic Harmony",
     heading: "How the harmony is written",
     nav: "How the harmony is written",
-    description: "How Sheet Music Harmonizer turns a melody into a harmony a 3rd above, a 3rd below, or a 6th below: chord tones nearest in the voice's direction, scale steps on passing notes, no unisons or 2nds, small leaps, the singer's range, and the melody's rhythm and lyrics.",
+    description: "How Sheet Music Harmonizer turns a melody into a harmony a 3rd above, a 3rd below, a 5th below, or a 6th below: chord tones nearest in the voice's direction, scale steps on passing notes, no unisons or 2nds, small leaps, the singer's range, and the melody's rhythm and lyrics.",
     body: () => `
 <p class="lead">A harmony a 3rd above or below a melody is the oldest trick in singing: folk duets, hymns, pop choruses. Doing it well is more than adding three scale steps, though. This page explains the rules Sheet Music Harmonizer follows, so you know why a note is where it is — and when to move it.</p>
 
@@ -35,7 +35,7 @@ export default {
 <p>When the melody note belongs to the chord, the harmony takes the nearest other note of the chord in its direction: for a 3rd below, the chord tone just under the melody — usually a 3rd, sometimes a 4th. Over a C chord, a melody E gets a C below; a melody G gets an E below. This is why the harmony sounds “right”: both voices are inside the same chord.</p>
 
 <h2 id="scale">Rule 2: passing notes follow the scale</h2>
-<p>When the melody note is not in the chord (a passing or neighbor note), the harmony moves along the scale instead: exactly a 3rd (or a 6th) below or above in the key. So a running melody gets a running harmony, in parallel 3rds — the sound of a folk duet — rather than a harmony that jumps to a chord tone and back.</p>
+<p>When the melody note is not in the chord (a passing or neighbor note), the harmony moves along the scale instead: exactly a 3rd (or a 5th or 6th) below or above in the key. So a running melody gets a running harmony, in parallel 3rds — the sound of a folk duet — rather than a harmony that jumps to a chord tone and back.</p>
 
 <h2 id="avoid">Rule 3: no unisons, no 2nds</h2>
 <p>The harmony is always at least a minor 3rd away from the melody. A unison makes the two voices merge into one, and a 2nd rubs. 4ths and 5ths are allowed but cost more, so they appear only where a 3rd would leave the chord.</p>
@@ -47,7 +47,7 @@ export default {
 <p>By default a harmony part may go an octave beyond the melody's lowest and highest notes. Notes outside the range are written an octave the other way. Set a tighter range for your voice under <b>Mixer</b> → <b>Range</b>.</p>
 
 <h2 id="rhythm">Rhythm, rests, ties, and lyrics</h2>
-<p>The harmony has exactly the melody's rhythm: the same notes, rests, and ties, and the melody's lyrics are copied under it, so the two voices sing the same words together. The 6th below is the 3rd above moved down an octave, which suits a low voice with a high one.</p>
+<p>The harmony has exactly the melody's rhythm: the same notes, rests, and ties, and the melody's lyrics are copied under it, so the two voices sing the same words together. The 6th below is the 3rd above moved down an octave, which suits a low voice with a high one. The 5th below is a 5th under the melody where the chord has one (the melody on the chord's 5th, the harmony on its root); elsewhere a fixed 5th would leave the chord, so it takes the nearest chord note a 4th or a 3rd below.</p>
 
 <h2 id="limits">What it does not do</h2>
 <ul>
@@ -62,7 +62,7 @@ export default {
     title: "メロディにハモリを付けるしくみ：自動ハモリのルール",
     heading: "ハモリを作るしくみ",
     nav: "ハモリを作るしくみ",
-    description: "Sheet Music Harmonizer がメロディから 3度上・3度下・6度下のハモリを作るルール。声の向きにいちばん近いコードの音、経過音は音階に沿わせる、同じ音・2度を避ける、跳躍を小さく、歌う人の音域、メロディと同じリズムと歌詞。",
+    description: "Sheet Music Harmonizer がメロディから 3度上・3度下・5度下・6度下のハモリを作るルール。声の向きにいちばん近いコードの音、経過音は音階に沿わせる、同じ音・2度を避ける、跳躍を小さく、歌う人の音域、メロディと同じリズムと歌詞。",
     body: () => `
 <p class="lead">メロディの 3度上や 3度下にハモリを付けるのは、デュエットや讃美歌、ポップスのコーラスでおなじみのやり方です。ただ、上手なハモリは「音階を 3 つずらす」だけではありません。このページでは、Sheet Music Harmonizer が従っているルールを説明します。なぜその音なのか、どんなときに動かすとよいかがわかります。</p>
 
@@ -89,7 +89,7 @@ export default {
 <p>メロディの音がコードの音のときは、ハモリの向きでいちばん近い、コードのほかの音を使います。3度下なら、メロディのすぐ下のコードの音（たいていは 3度、ときどき 4度）です。C のコードの上で、メロディが E ならハモリは下の C、メロディが G ならハモリは下の E です。2 つの声が同じコードの中にあるので、ハモリが「合って」聞こえます。</p>
 
 <h2 id="scale">ルール 2：経過音は音階に沿わせる</h2>
-<p>メロディの音がコードにない音（経過音・刺繍音）のときは、その調の音階でちょうど 3度（または 6度）ずらした音にします。細かく動くメロディには、コードの音に跳んで戻るのではなく、3度で平行に動くハモリが付きます。デュエットらしい響きになります。</p>
+<p>メロディの音がコードにない音（経過音・刺繍音）のときは、その調の音階でちょうど 3度（または 5度・6度）ずらした音にします。細かく動くメロディには、コードの音に跳んで戻るのではなく、3度で平行に動くハモリが付きます。デュエットらしい響きになります。</p>
 
 <h2 id="avoid">ルール 3：同じ音・2度にしない</h2>
 <p>ハモリはいつもメロディから短3度以上離します。同じ音では 2 つの声が 1 つに聞こえ、2度はぶつかって聞こえるからです。4度・5度も使えますが、3度でコードから外れるところでだけ使うようにしています。</p>
@@ -101,7 +101,7 @@ export default {
 <p>ハモリの音域は、はじめはメロディのいちばん低い音・高い音から 1 オクターブ外までです。音域を外れる音は 1 オクターブ反対側に書きます。自分の声に合わせるときは「<b>ミキサー</b>」→「<b>音域</b>」で狭められます。</p>
 
 <h2 id="rhythm">リズム・休符・タイ・歌詞</h2>
-<p>ハモリはメロディとまったく同じリズムです。音符・休符・タイが同じで、メロディの歌詞も写すので、2 つの声で同じ言葉を一緒に歌えます。6度下は、3度上を 1 オクターブ下げた音で、高い声と低い声で歌うときに向いています。</p>
+<p>ハモリはメロディとまったく同じリズムです。音符・休符・タイが同じで、メロディの歌詞も写すので、2 つの声で同じ言葉を一緒に歌えます。6度下は、3度上を 1 オクターブ下げた音で、高い声と低い声で歌うときに向いています。5度下は、コードに 5度下の音がある所（メロディがコードの 5度の音で、ハモリが根音）では 5度下にします。ほかの所でちょうど 5度下にするとコードから外れるので、4度下か 3度下のコードの音にします。</p>
 
 <h2 id="limits">できないこと</h2>
 <ul>
