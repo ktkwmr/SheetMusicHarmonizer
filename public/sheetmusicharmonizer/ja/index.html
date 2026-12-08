@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <title>Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）</title>
-  <meta name="description" content="楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要・オフライン対応、楽譜はアップロードされません。" />
+  <meta name="description" content="楽譜の写真からハモリを自動で作る無料Webアプリ。楽譜を撮る（画像・PDF・MusicXMLも可）とメロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを書き加えます。コードの修正、移調、再生、MusicXML・MIDI・MP3・PDFで保存。登録不要で、楽譜はアップロードされません。" />
   <link rel="canonical" href="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/sheetmusicharmonizer/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sheet Music Harmonizer" />
   <meta property="og:title" content="Sheet Music Harmonizer｜楽譜の写真からハモリを自動作成（無料）" />
-  <meta property="og:description" content="楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要・オフライン対応。" />
+  <meta property="og:description" content="楽譜を撮るだけで、メロディにハモリを付けた楽譜に。コードの推定・修正、ハモリだけの再生、移調、保存も。無料・登録不要。" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://ktkwmr.com/sheetmusicharmonizer/ja/" />
@@ -38,7 +38,7 @@
     "url": "https://ktkwmr.com/sheetmusicharmonizer/ja/",
     "description": "楽譜の写真・画像・PDF・MusicXMLを読み取り、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えるWebアプリ。再生・編集・移調・保存ができます。",
     "applicationCategory": "MultimediaApplication",
-    "keywords": "ハモリ, ハモリ 作成, 楽譜 ハモリ, コード 推定, ハーモニー, 無料, 登録不要, オフライン",
+    "keywords": "ハモリ, ハモリ 作成, 楽譜 ハモリ, コード 推定, ハーモニー, 無料, 登録不要",
     "inLanguage": "ja",
     "operatingSystem": "Any",
     "browserRequirements": "Requires WebAssembly JavaScript Promise Integration (Chrome or Edge 137 or later, Safari 27 or later; Firefox 153 or later untested). Tested on Chrome and Edge on a computer, Safari on iPhone, and Chrome on Android",
@@ -447,7 +447,7 @@
   </header>
 
   <main class="canvas">
-    <p class="intro" data-i18n="intro">楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要・オフライン対応です。</p>
+    <p class="intro" data-i18n="intro">楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要です。</p>
     <div class="layout">
       <aside class="panel" aria-label="楽譜を開く" data-i18n-attr="aria-label:open">
         <div class="panel-head"><span data-i18n="open">楽譜を開く</span></div>
@@ -487,7 +487,7 @@
             <ul class="hist-list" id="histList"></ul>
           </div>
 
-          <p class="note" id="firstNote" data-i18n-html="first">初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。</p>
+          <p class="note" id="firstNote" data-i18n-html="first">初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まります。</p>
           <ul class="steps" data-i18n-html="tips"><li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。1枚の写真に1ページずつ、順番に追加します。</li>
             <li>印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</li>
             <li>読み取り結果には間違いが含まれることがあります。メロディとコードを聴きながら確かめ、楽譜の上や「編集」で直してください。</li></ul>
@@ -682,7 +682,7 @@
     <h2 id="privacyTitle" data-i18n="menu.privacy">プライバシー</h2>
     <div class="help-body">
       <ul class="help-list" data-i18n-html="privacy.body"><li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>
-        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>
+        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。次にすぐ始められるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>
         <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>
         <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>
         <li><b>お問い合わせ</b> – ご質問・ご意見は <a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> か <a href="https://github.com/ktkwmr/SheetMusicHarmonizer/issues" target="_blank" rel="noopener">GitHub の Issues</a> へ。</li>
@@ -792,14 +792,14 @@
           "bpm.p5": "Tempo +5",
           "bpm.slider": "Tempo slider",
           "ed.move": "Move selected notes to…",
-          "intro": "Add harmony to any sheet music: take a photo of a score (or open an image, a PDF, or a MusicXML file) and the app finds the melody, works out the chords, and writes a harmony part — a 3rd above, a 3rd below, or a 6th below. Hear it with the melody, sing it against the melody, change the chords, transpose, and save it as MusicXML, MIDI, MP3, or PDF. The score is read inside your browser and never uploaded. Free, no sign-up, works offline.",
+          "intro": "Add harmony to any sheet music: take a photo of a score (or open an image, a PDF, or a MusicXML file) and the app finds the melody, works out the chords, and writes a harmony part — a 3rd above, a 3rd below, or a 6th below. Hear it with the melody, sing it against the melody, change the chords, transpose, and save it as MusicXML, MIDI, MP3, or PDF. The score is read inside your browser and never uploaded. Free, no sign-up.",
           "open": "Open a score",
           "score": "Score",
           "pick": "Take a photo or choose a file",
           "camera": "Take a photo",
           "drop": "or drop files here · photos and images (JPEG, PNG, HEIC, …), PDF, and MusicXML",
           "cancel": "Cancel",
-          "first": "The first time, the app downloads its reading engine (about 130 MB). After that it starts right away, even offline.",
+          "first": "The first time, the app downloads its reading engine (about 130 MB). After that it starts right away.",
           "tips": "<li>Photograph the page straight on, in good light, with the whole page in the frame. One page per photo; add the pages in order.</li>\n            <li>Printed music works best. Handwriting is not supported.</li>\n            <li>The result may contain mistakes. Check the melody and the chords while you listen, and fix them on the score or in “Edit”.</li>",
           "play": "Play",
           "pause": "Pause",
@@ -885,7 +885,7 @@
           "file.saved": "Last score · {n} notes",
           "st.decode": "Opening the file…",
           "st.download": "Downloading the reading engine (first time only)",
-          "st.download.hint": "About 130 MB. Next time the app starts right away, even offline.",
+          "st.download.hint": "About 130 MB. Next time the app starts right away.",
           "st.start": "Starting the reading engine…",
           "st.tempo": "Looking for the tempo marking…",
           "st.segment": "Finding the staves and notes…",
@@ -942,7 +942,7 @@
           "foot.guides": "<li><a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">How to use Sheet Music Harmonizer</a></li>\n<li><a href=\"/sheetmusicharmonizer/harmony-practice/\" target=\"_blank\" rel=\"noopener\">How to practice singing harmony</a></li>\n<li><a href=\"/sheetmusicharmonizer/chords/\" target=\"_blank\" rel=\"noopener\">How the chords are found, and how to fix them</a></li>\n<li><a href=\"/sheetmusicharmonizer/how-it-works/\" target=\"_blank\" rel=\"noopener\">How the harmony is written</a></li>\n<li><a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a></li>",
           "help.body": "<li><b>Open a score</b> – Tap “Take a photo or choose a file”: photos, images (HEIC too), PDFs (every page), or a MusicXML file. Add the pages in order (drag to reorder), then press “Read the score”; up to 12 files are read as one score. A MusicXML file opens right away. The first time, the reading engine is downloaded (about 130 MB).</li>\n        <li><b>The melody</b> – The app chooses it: a single staff is the melody; with a song and a piano, the staff with the lyrics; piano music alone, the top notes of the right hand; a choir score, the top part. It says which staff it uses; tap “Change” to choose another.</li>\n        <li><b>The harmony</b> – Choose a 3rd above, a 3rd below, or a 6th below. The harmony is written in orange, above the melody for the 3rd above and under it for the others, in the melody's rhythm and with its lyrics. It uses the notes of the chord nearest to the melody, follows the scale on passing notes, and avoids unisons, 2nds, and big leaps. Tap an orange note to move it a semitone.</li>\n        <li><b>The chords</b> – Taken from the chord symbols in the score; otherwise worked out from the accompaniment; otherwise guessed from the melody (then shown dashed: please check them). Tap a chord to choose another or type one; the harmony is written again.</li>\n        <li><b>Play</b> – ▶ plays and ❚❚ pauses; ■ stops and goes back to the beginning. “All”, “Harmony + accompaniment” (no melody), “Harmony only”, or “Without harmony” (sing the harmony against the melody). “Mixer” sets the volume, sound, mute, and solo of each part, and the range of each harmony part. Tempo, loop, metronome, count-in, note names, and transposition (the notes and the chord names together) are there too.</li>\n        <li><b>Edit</b> – Reading can make mistakes. In “Edit”, each note is a box: drag it to change the pitch or timing, drag its right edge for the length, click to add, right-click to delete. The harmony is written again from the corrected notes.</li>\n        <li><b>Save / share</b> – Save the score with the harmony and the chord symbols as MusicXML, a MIDI file, an MP3 of what you hear, a PDF (print), or PNG images. The last 10 scores, with their harmony settings and chord changes, are kept under “Recent scores”.</li>",
           "help.more": "More: <a href=\"/sheetmusicharmonizer/guide/\" target=\"_blank\" rel=\"noopener\">guide</a> \u00b7 <a href=\"/sheetmusicharmonizer/harmony-practice/\" target=\"_blank\" rel=\"noopener\">practicing harmony</a> \u00b7 <a href=\"/sheetmusicharmonizer/chords/\" target=\"_blank\" rel=\"noopener\">chords</a> \u00b7 <a href=\"/sheetmusicharmonizer/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a>",
-          "privacy.body": "<li><b>Your music stays on your device</b> – The photo, image, or PDF you open is read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. The photo you take with the camera is not saved. This app has no accounts.</li>\n        <li><b>Data saved in your browser</b> – Up to the last 10 scores you opened (the notes the app read, as MusicXML), with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords you changed, the notes you moved, and the mix), are saved in your browser's storage so you can open them again. “Clear history” removes them. The app and its reading engine are saved there too, so they work offline. You can delete them by clearing this site's data in your browser settings.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page or file) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Usage analytics (only if you agree)</b> – If you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz) records how the app is used: the pages viewed and for how long, the buttons tapped, how long music is played, the kind, number, and result of the files read (such as “PDF, 2 files, read in 40 seconds, 3 parts”), how the melody and the chords were found, and which harmony parts are chosen (such as “3rd above”). Titles, file names, and the content of your music are never sent. Your choice and an ID to count returning visits are kept in cookies. You can change your choice at any time from “Cookie settings” at the bottom of the page.</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> or <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
+          "privacy.body": "<li><b>Your music stays on your device</b> – The photo, image, or PDF you open is read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. The photo you take with the camera is not saved. This app has no accounts.</li>\n        <li><b>Data saved in your browser</b> – Up to the last 10 scores you opened (the notes the app read, as MusicXML), with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords you changed, the notes you moved, and the mix), are saved in your browser's storage so you can open them again. “Clear history” removes them. The app and its reading engine are saved there too, so it starts quickly next time. You can delete them by clearing this site's data in your browser settings.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page or file) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Usage analytics (only if you agree)</b> – If you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz) records how the app is used: the pages viewed and for how long, the buttons tapped, how long music is played, the kind, number, and result of the files read (such as “PDF, 2 files, read in 40 seconds, 3 parts”), how the melody and the chords were found, and which harmony parts are chosen (such as “3rd above”). Titles, file names, and the content of your music are never sent. Your choice and an ID to count returning visits are kept in cookies. You can change your choice at any time from “Cookie settings” at the bottom of the page.</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> or <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/sheetmusicharmonizer/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
           "about.license": "© 2026 ktkwmr · Licensed under the <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a> (the same as homr, the music recognition it uses) · <a href=\"/sheetmusicharmonizer/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
           "close": "Close",
           "loading": "Loading…"
@@ -1025,14 +1025,14 @@
           "bpm.p5": "テンポを5上げる",
           "bpm.slider": "テンポのスライダー",
           "ed.move": "選んだ音符を移す先…",
-          "intro": "楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要・オフライン対応です。",
+          "intro": "楽譜の写真からハモリを自動で作ります。楽譜を撮る（画像・PDF・MusicXML も可）と、メロディを見つけてコードを推定し、ハモリのパート（3度上・3度下・6度下）を書き加えます。メロディと一緒に聴いたり、メロディに合わせてハモリを歌ったり、コードを直したり、移調したりでき、MusicXML・MIDI・MP3・PDF で保存できます。楽譜はブラウザの中で読み取り、アップロードはしません。無料・登録不要です。",
           "open": "楽譜を開く",
           "score": "楽譜",
           "pick": "楽譜を撮影・選択",
           "camera": "写真を撮る",
           "drop": "またはここにファイルをドロップ・写真や画像（JPEG・PNG・HEICなど）・PDF・MusicXMLに対応",
           "cancel": "キャンセル",
-          "first": "初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。",
+          "first": "初回だけ、読み取りエンジン（約130MB）をダウンロードします。次からはすぐに始まります。",
           "tips": "<li>楽譜は正面から、明るい場所で、ページ全体が入るように撮ってください。1枚の写真に1ページずつ、順番に追加します。</li>\n            <li>印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</li>\n            <li>読み取り結果には間違いが含まれることがあります。メロディとコードを聴きながら確かめ、楽譜の上や「編集」で直してください。</li>",
           "play": "再生",
           "pause": "一時停止",
@@ -1118,7 +1118,7 @@
           "file.saved": "前回の楽譜・{n}音",
           "st.decode": "ファイルを開いています…",
           "st.download": "読み取りエンジンをダウンロード中（初回のみ）",
-          "st.download.hint": "約130MBです。次回からはすぐに始まり、オフラインでも使えます。",
+          "st.download.hint": "約130MBです。次回からはすぐに始まります。",
           "st.start": "読み取りエンジンを起動しています…",
           "st.tempo": "テンポの指定を探しています…",
           "st.segment": "五線と音符を探しています…",
@@ -1175,7 +1175,7 @@
           "foot.guides": "<li><a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/harmony-practice/\" target=\"_blank\" rel=\"noopener\">ハモリの練習のしかた</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/chords/\" target=\"_blank\" rel=\"noopener\">コードの推定と直し方</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/how-it-works/\" target=\"_blank\" rel=\"noopener\">ハモリを作るしくみ</a></li>\n<li><a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a></li>",
           "help.body": "<li><b>楽譜を読み込む</b> – 「楽譜を撮影・選択」で、写真・画像（HEIC も可）・PDF（全ページ）・MusicXML を選びます。ページは順番に追加し（ドラッグで並べ替え）、「楽譜を読み取る」を押します。12ファイルまで1つの楽譜として読み取ります。MusicXML はすぐに開きます。初回は読み取りエンジン（約130MB）をダウンロードします。</li>\n        <li><b>メロディ</b> – アプリが選びます。1段だけならその段、歌とピアノなら歌詞のある段、ピアノだけなら右手のいちばん上の音、合唱譜ならいちばん上のパートです。どの段を使うかを表示するので、違うときは「変更」で選び直します。</li>\n        <li><b>ハモリ</b> – 3度上・3度下・6度下から 1 つ選びます。オレンジで、3度上はメロディの上、ほかは下に、メロディと同じリズム・歌詞で書きます。メロディにいちばん近いコードの音を使い、経過音は音階に沿わせ、同じ音・2度・大きな跳躍を避けます。オレンジの音符をタップすると半音ずつ動かせます。</li>\n        <li><b>コード</b> – 楽譜にコードが書かれていればそれを、なければ伴奏から、伴奏もなければメロディから推定します（このときは点線で表示します。確かめてください）。コードをタップすると候補から選ぶか入力でき、ハモリも書き直します。</li>\n        <li><b>再生</b> – ▶ で再生、❚❚ で一時停止、■ で止めて最初に戻ります。「全体」「ハモリと伴奏」（メロディなし）「ハモリだけ」「ハモリなし」（メロディに合わせてハモリを歌う）を切り替えます。「ミキサー」でパートごとの音量・音色・消音・ソロと、ハモリの音域を設定できます。テンポ・ループ・メトロノーム・カウントイン・階名・移調（音符とコード名を一緒に）もあります。</li>\n        <li><b>編集</b> – 読み取りには間違いが出ることがあります。「編集」では音符が四角で表示され、ドラッグで音の高さ・タイミング、右端で長さを変え、クリックで追加、右クリックで削除できます。直した音符からハモリを書き直します。</li>\n        <li><b>保存・共有</b> – ハモリとコードを書き込んだ楽譜を MusicXML、MIDI、聞こえているとおりの MP3、PDF（印刷）、PNG 画像で保存できます。最近開いた10曲は、ハモリの設定やコードの変更と一緒に「最近の楽譜」に残ります。</li>",
           "help.more": "詳しくは：<a href=\"/sheetmusicharmonizer/ja/guide/\" target=\"_blank\" rel=\"noopener\">使い方ガイド</a>・<a href=\"/sheetmusicharmonizer/ja/harmony-practice/\" target=\"_blank\" rel=\"noopener\">ハモリの練習</a>・<a href=\"/sheetmusicharmonizer/ja/chords/\" target=\"_blank\" rel=\"noopener\">コードの直し方</a>・<a href=\"/sheetmusicharmonizer/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a>",
-          "privacy.body": "<li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>\n        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。オフラインで使えるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>\n        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>\n        <li><b>お問い合わせ</b> – ご質問・ご意見は <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> か <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub の Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
+          "privacy.body": "<li><b>楽譜は端末の外に出ません</b> – 開いた写真・画像・PDFは、ブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録はありません。</li>\n        <li><b>ブラウザに保存するデータ</b> – もう一度開けるよう、最近開いた楽譜（読み取った音符のMusicXML）を最大10曲まで、タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と一緒にブラウザ内に保存します。「履歴を消去」で消せます。次にすぐ始められるよう、アプリ本体と読み取りエンジンも保存します。ブラウザの設定でこのサイトのデータを削除すると消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – 本サイトは Cloudflare で配信しています。運用とセキュリティのため、一般的なアクセスログ（IP アドレス・日時・アクセスしたページやファイルなど）が記録されます。Cloudflare Web Analytics で、Cookie を使わずにページの閲覧数（ページの URL・参照元・ブラウザの情報・表示速度）を集計しています。</li>\n        <li><b>アクセス解析（同意した場合のみ）</b> – Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由）でアプリの使われ方を記録します。見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果（「PDF 2 個を 40 秒で読み取り・3 パート」など）、メロディとコードの見つけ方、選んだハモリの種類（「3度上」など）です。楽譜のタイトル・ファイル名・内容は送りません。選択の内容と、再訪を数えるための ID を Cookie に保存します。選択はページ下の「Cookie の設定」からいつでも変えられます。</li>\n        <li><b>お問い合わせ</b> – ご質問・ご意見は <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a> か <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/issues\" target=\"_blank\" rel=\"noopener\">GitHub の Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/sheetmusicharmonizer/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a>（使用している楽譜認識 homr と同じライセンス）· <a href=\"/sheetmusicharmonizer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
           "close": "閉じる",
           "loading": "読み込み中…"

@@ -9,7 +9,6 @@ const en = [
   { id: "what", q: "What does Sheet Music Harmonizer do?", a: `<p>It adds a harmony part to sheet music. Open a photo, an image, a PDF, or a MusicXML file; the app finds the melody, works out the chords, and writes a harmony line — a 3rd above, a 3rd below, or a 6th below — next to the melody, with the chord symbols above. You can play it, change the chords, move notes, transpose, and save it. See the ${link("en", "guide", "guide")}.</p>` },
   { id: "free", q: "Is it free? Do I need an account?", a: `<p>It is free, with no account, no sign-up, and no ads.</p>` },
   { id: "upload", q: "Is my score uploaded anywhere?", a: `<p>No. The photo, image, or PDF is read inside your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. The last 10 scores (the notes as MusicXML, with your settings) are kept in your browser so you can open them again. See the <a href="/sheetmusicharmonizer/privacy/">privacy policy</a>.</p>` },
-  { id: "offline", q: "Does it work offline?", a: `<p>Yes, after the first visit. The first time, the app downloads its reading engine (about 130 MB) and keeps it. After that it starts, reads, harmonizes, and plays without a connection. Add it to your home screen to open it like an app.</p>` },
   { id: "phone", q: "Does it work on a phone? On an iPhone?", a: `<p>Yes — it is made for phones first. It is tested on Safari on iPhone (iOS 27.2 or later), Chrome on Android, and Chrome or Edge (137 or later) on a computer. Reading a photo needs a browser feature called JavaScript Promise Integration (JSPI); browsers without it show a message (MusicXML files still work). Firefox (153 or later) and Safari on a Mac or iPad (27 or later) have it too, but have not been tested yet.</p>` },
   { id: "scores", q: "Which scores can it read?", a: `<p>Printed music in standard notation: a melody alone, a song with piano, piano music, and choir scores. Images (JPEG, PNG, HEIC on iPhone, …), PDFs, and MusicXML files can be opened, up to ${MAX_FILES} files at a time as one piece. Handwritten music, tablature, and chord charts cannot be read.</p>` },
   { id: "melody", q: "It chose the wrong staff as the melody.", a: `<p>Tap <b>Change</b> next to the melody's name and choose the right staff. The app uses one staff alone, the staff with lyrics, the top notes of the right hand of piano music, or the top part of a choir score.</p>` },
@@ -28,7 +27,6 @@ const ja = [
   { id: "what", q: "Sheet Music Harmonizer は何ができますか？", a: `<p>楽譜にハモリのパートを付けます。写真・画像・PDF・MusicXML を開くと、メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリと、コードを書き加えます。再生・コードの変更・音の移動・移調・保存ができます。${link("ja", "guide", "使い方ガイド")}をご覧ください。</p>` },
   { id: "free", q: "無料ですか？ 登録は必要ですか？", a: `<p>無料です。アカウント登録は要らず、広告もありません。</p>` },
   { id: "upload", q: "楽譜はどこかにアップロードされますか？", a: `<p>されません。写真・画像・PDF はブラウザの中で読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と設定）をブラウザに保存します。<a href="/sheetmusicharmonizer/ja/privacy/">プライバシーポリシー</a>もご覧ください。</p>` },
-  { id: "offline", q: "オフラインでも使えますか？", a: `<p>2 回目からは使えます。初回だけ読み取りエンジン（約 130MB）をダウンロードして保存し、そのあとは接続がなくても起動・読み取り・ハモリ作成・再生ができます。ホーム画面に追加すると、アプリのように開けます。</p>` },
   { id: "phone", q: "スマホで使えますか？ iPhone は？", a: `<p>使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。写真の読み取りには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します（MusicXML ファイルは使えます）。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。</p>` },
   { id: "scores", q: "どんな楽譜を読み取れますか？", a: `<p>五線で書かれた印刷の楽譜です。メロディだけの楽譜、歌とピアノの楽譜、ピアノ曲、合唱譜に対応しています。画像（JPEG・PNG・iPhone の HEIC など）・PDF・MusicXML を、${MAX_FILES} ファイルまで 1 曲として開けます。手書きの楽譜・TAB 譜・コード譜は読み取れません。</p>` },
   { id: "melody", q: "メロディに違う段が選ばれました。", a: `<p>メロディの名前の横の「<b>変更</b>」で、正しい段を選び直してください。アプリは、1 段だけならその段、歌詞のある段、ピアノ曲なら右手のいちばん上の音、合唱譜ならいちばん上のパートを選びます。</p>` },
@@ -51,7 +49,7 @@ export default {
     title: "FAQ: Adding Harmony to Sheet Music with Sheet Music Harmonizer",
     heading: "Frequently asked questions",
     nav: "FAQ",
-    description: "Answers about Sheet Music Harmonizer: free and offline use, privacy, phones, which scores it reads, choosing the melody, which harmony to sing, fixing chords and notes, chord symbols, transposing, and saving as MusicXML, MIDI, MP3, PDF, or PNG.",
+    description: "Answers about Sheet Music Harmonizer: free use, privacy, phones, which scores it reads, choosing the melody, which harmony to sing, fixing chords and notes, chord symbols, transposing, and saving as MusicXML, MIDI, MP3, PDF, or PNG.",
     faq: en,
     body: () => `
 <p class="lead">Common questions about adding harmony to sheet music with this app. For the steps, see the ${link("en", "guide", "guide")}.</p>
@@ -62,7 +60,7 @@ ${dl(en)}
     title: "よくある質問：楽譜の写真からハモリを作る（Sheet Music Harmonizer）",
     heading: "よくある質問",
     nav: "よくある質問",
-    description: "Sheet Music Harmonizer のよくある質問。無料・オフライン、プライバシー、スマホ、読み取れる楽譜、メロディの選び方、どのハモリを歌うか、コードと音の直し方、コードネーム、移調、MusicXML・MIDI・MP3・PDF・PNG での保存について。",
+    description: "Sheet Music Harmonizer のよくある質問。無料での利用、プライバシー、スマホ、読み取れる楽譜、メロディの選び方、どのハモリを歌うか、コードと音の直し方、コードネーム、移調、MusicXML・MIDI・MP3・PDF・PNG での保存について。",
     faq: ja,
     body: () => `
 <p class="lead">このアプリで楽譜にハモリを付けるときの、よくある質問をまとめました。手順は${link("ja", "guide", "使い方ガイド")}をご覧ください。</p>
