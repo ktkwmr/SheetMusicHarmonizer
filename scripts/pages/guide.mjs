@@ -8,7 +8,7 @@ export default {
     title: "How to Add Harmony to Sheet Music from a Photo (Free Guide)",
     heading: "How to use Sheet Music Harmonizer",
     nav: "How to use Sheet Music Harmonizer",
-    description: "Step by step: photograph a score (or open a PDF or MusicXML file), check the melody the app found, choose a harmony a 3rd above, a 3rd below, or a 6th below, fix the chords, and play, transpose, or save the result as MusicXML, MIDI, MP3, or PDF. Free, no sign-up, offline.",
+    description: "Step by step: photograph a score (or open a PDF or MusicXML file), check the melody the app found, choose a harmony a 3rd above, a 3rd below, or a 6th below, fix the chords, and play, transpose, or save the result as MusicXML, MIDI, MP3, or PDF. Free, no sign-up.",
     body: () => `
 <p class="lead">Sheet Music Harmonizer adds a harmony part to sheet music. You give it a score — a photo, an image, a PDF, or a MusicXML file — and it finds the melody, works out the chords, and writes a harmony line next to the melody. Everything happens in your browser; the score is never uploaded.</p>
 
@@ -24,7 +24,7 @@ export default {
 
 <h2 id="open">1. Open a score</h2>
 <p>Tap <b>Take a photo or choose a file</b>. You can choose photos and images (JPEG, PNG, HEIC from an iPhone …), PDFs (every page is added), or a MusicXML file (.musicxml, .xml, .mxl). For a score of several pages, add the pages in order — one page per photo — and drag them to reorder if needed; up to ${MAX_FILES} files are read as one piece. Then press <b>Read the score</b>.</p>
-<p>The first time, the app downloads its reading engine (about 130 MB). After that it starts right away, even offline. Reading takes from about ten seconds to a minute per page. A MusicXML file opens at once, because it already contains the notes.</p>
+<p>The first time, the app downloads its reading engine (about 130 MB). After that it starts right away. Reading takes from about ten seconds to a minute per page. A MusicXML file opens at once, because it already contains the notes.</p>
 <p>For a good photo: straight on, in good light, the whole page in the frame, and no shadows across the staves. Printed music works best; handwriting is not supported.</p>
 
 <h2 id="melody">2. Check the melody</h2>
@@ -71,7 +71,7 @@ export default {
     title: "楽譜の写真からハモリを作る方法（使い方ガイド）",
     heading: "Sheet Music Harmonizer の使い方：楽譜にハモリを付ける",
     nav: "使い方ガイド",
-    description: "楽譜を撮る（PDF・MusicXMLも可）だけでハモリを作る手順。アプリが見つけたメロディの確認、3度上・3度下・6度下のハモリの選び方、コードの直し方、再生・移調、MusicXML・MIDI・MP3・PDFでの保存まで。無料・登録不要・オフライン対応。",
+    description: "楽譜を撮る（PDF・MusicXMLも可）だけでハモリを作る手順。アプリが見つけたメロディの確認、3度上・3度下・6度下のハモリの選び方、コードの直し方、再生・移調、MusicXML・MIDI・MP3・PDFでの保存まで。無料・登録不要。",
     body: () => `
 <p class="lead">Sheet Music Harmonizer は、楽譜にハモリのパートを付ける Web アプリです。楽譜（写真・画像・PDF・MusicXML）を開くと、メロディを見つけてコードを推定し、メロディにハモリを書き加えます。すべてブラウザの中で行い、楽譜をアップロードすることはありません。</p>
 
@@ -87,7 +87,7 @@ export default {
 
 <h2 id="open">1. 楽譜を開く</h2>
 <p>「<b>楽譜を撮影・選択</b>」を押します。写真や画像（JPEG・PNG・iPhone の HEIC など）、PDF（全ページを追加）、MusicXML（.musicxml・.xml・.mxl）を選べます。何ページもある楽譜は、1 枚の写真に 1 ページずつ順番に追加し、必要ならドラッグで並べ替えます。${MAX_FILES} ファイルまで 1 曲として読み取ります。最後に「<b>楽譜を読み取る</b>」を押します。</p>
-<p>初回だけ読み取りエンジン（約 130MB）をダウンロードします。次からはすぐに始まり、オフラインでも使えます。読み取りには 1 ページ 10 秒〜1 分ほどかかります。MusicXML は音符がそのまま入っているので、すぐに開きます。</p>
+<p>初回だけ読み取りエンジン（約 130MB）をダウンロードします。次からはすぐに始まります。読み取りには 1 ページ 10 秒〜1 分ほどかかります。MusicXML は音符がそのまま入っているので、すぐに開きます。</p>
 <p>うまく読み取るコツ：楽譜の正面から、明るい場所で、ページ全体が入るように、五線に影がかからないように撮ります。印刷された楽譜に対応しています。手書きの楽譜は読み取れません。</p>
 
 <h2 id="melody">2. メロディを確かめる</h2>

@@ -21,8 +21,8 @@ Part Practice Player（読み取り・パート分け・編集・再生・書き
   ハモリ：3度上・3度下・6度下から 1 つ。オレンジの段で、3度上はメロディ（青）のすぐ上、ほかはすぐ下に（コードはいちばん上の段に）。声の向きに近いコードの音、経過音は音階に沿わせる、同音・2度にしない、跳躍を小さく（フレーズ全体の動的計画法）、パートごとの音域（既定はメロディ ±1 オクターブ、外れたら 1 オクターブ反対側）。メロディと同じリズム・休符・タイ・歌詞。ハモリの音符をタップして半音ずつ動かせる
 - **Play / practice**: All / Harmony + accompaniment / Harmony only / Without harmony, accompaniment on / off, a mixer (volume, sound, mute, solo per part, harmony range), tempo, loop, metronome, count-in, note names on the melody and the harmony, transposition of everything (notes and chord names). The cursor follows the music
   再生・練習：全体・ハモリと伴奏・ハモリだけ・ハモリなし、伴奏のあり／なし、ミキサー（パートごとの音量・音色・消音・ソロ、ハモリの音域）、テンポ、ループ、メトロノーム、カウントイン、メロディとハモリの階名、全体の移調（音符とコード名）。カーソルが楽譜を追う
-- **Edit / save**: piano-roll editor for reading mistakes (the harmony is written again); MusicXML with the harmony parts and chord symbols, MIDI, MP3 of what you hear, print / PDF, PNG images. The last 10 scores are kept with their settings and chord changes. Installable PWA, offline after the first visit. English / Japanese. No ads
-  編集・保存：読み取りの間違いはピアノロールで直す（ハモリを書き直す）。ハモリのパートとコード入りの MusicXML、MIDI、聞こえているとおりの MP3、印刷・PDF、PNG 画像。最近の 10 曲を設定・コードの変更と一緒に保存。ホーム画面に追加でき、2 回目からはオフラインでも動く。英語・日本語。広告なし
+- **Edit / save**: piano-roll editor for reading mistakes (the harmony is written again); MusicXML with the harmony parts and chord symbols, MIDI, MP3 of what you hear, print / PDF, PNG images. The last 10 scores are kept with their settings and chord changes. Installable PWA. English / Japanese. No ads
+  編集・保存：読み取りの間違いはピアノロールで直す（ハモリを書き直す）。ハモリのパートとコード入りの MusicXML、MIDI、聞こえているとおりの MP3、印刷・PDF、PNG 画像。最近の 10 曲を設定・コードの変更と一緒に保存。ホーム画面に追加できる。英語・日本語。広告なし
 
 ## Requirements / 動作環境
 
@@ -65,12 +65,12 @@ file / photo ──► page canvas (PDF.js for PDF) ──► RGBA pixels
 ## Privacy / プライバシー
 
 - The photos, images, and PDFs you open are read only in your browser, and the melody, the chords, and the harmony are worked out there too. Nothing is sent to a server. Camera photos are not saved. The app has no accounts and no ads.
-- Up to the last 10 scores (as MusicXML) with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords changed, the notes moved, the mix), plus the app and its reading engine (for offline use), are saved in your browser's storage. Clear this site's data to remove them.
+- Up to the last 10 scores (as MusicXML) with their titles, file names, tempo, transposition, and settings (the melody, the harmony parts, the chords changed, the notes moved, the mix), plus the app and its reading engine (so it starts quickly), are saved in your browser's storage. Clear this site's data to remove them.
 - The site is hosted on Cloudflare, which keeps standard access logs (IP address, time, requested page or file) for operation and security. Page views are counted with Cloudflare Web Analytics, which uses no cookies.
 - Only if you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz, sent from Cloudflare's servers with a shortened IP address) records how the app is used: pages viewed and for how long, buttons tapped, playing time, the kind, number, and result of the files read, how the melody and the chords were found, and which harmony parts are chosen. Titles, file names, and the music itself are never sent. Change your choice from “Cookie settings” at the bottom of the page.
 
 - 開いた写真・画像・PDF はブラウザの中だけで読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。カメラで撮った写真も保存しません。アカウント登録も広告もありません。
-- 最近開いた楽譜（最大 10 曲。MusicXML）・タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と、オフラインで使うためのアプリ本体・読み取りエンジンをブラウザ内に保存します。サイトデータを削除すると消えます。
+- 最近開いた楽譜（最大 10 曲。MusicXML）・タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）と、すぐに起動するためのアプリ本体・読み取りエンジンをブラウザ内に保存します。サイトデータを削除すると消えます。
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページやファイル）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタン、再生した時間、読み取ったファイルの種類・数・結果、メロディとコードの見つけ方、選んだハモリの種類）を記録します。楽譜のタイトル・ファイル名・内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 
