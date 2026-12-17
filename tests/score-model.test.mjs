@@ -313,6 +313,91 @@ test("fixVoiceOverflow fixes a measure with several missed backups", () => {
   assert.deepEqual(at(1), [[0, 2], [2, 2], [4, 2], [6, 2], [8, 2], [10, 2], [12, 2], [14, 2]]);
 });
 
+test("fixVoiceOverflow drops a made-up rest and places a pushed voice", () => {
+  // Measure 23 of a user's photo (divisions 4): treble E(dotted 8th) G(16th) G(dotted 8th) B(16th)
+  // [F# B](dotted quarter) B A(16ths); bass [A E] A [A D] A [B F#] B [B F#](quarter). homr read the bass
+  // 8th A after the first chord as a treble 8th rest + a bass 16th A and missed the backups around it.
+  const n = (step, dur, voice = 1, staff = 1, chord = false) => `<note>${chord ? "<chord/>" : ""}<pitch><step>${step}</step><octave>${staff === 1 ? 4 : 2}</octave></pitch><duration>${dur}</duration><voice>${voice}</voice><staff>${staff}</staff></note>`;
+  const b = (step, dur = 2, chord = false) => n(step, dur, 5, 2, chord);
+  const r = `<note><rest/><duration>2</duration><voice>1</voice><staff>1</staff></note>`;
+  const body = n("E", 3) + back(3) + b("E") + b("A", 2, true) + r + b("A", 1) + n("G", 1) + n("G", 3) + back(3) +
+    b("D") + b("A", 2, true) + b("A") + n("B", 1) + n("F", 6) + n("B", 6, 1, 1, true) + back(6) +
+    b("F") + b("B", 2, true) + b("B") + b("F", 4) + b("B", 4, true) + n("B", 1) + n("A", 1);
+  const xml = `<?xml version="1.0"?><score-partwise version="4.0"><part-list><score-part id="P1"><part-name>M</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves></attributes>${body}</measure></part></score-partwise>`;
+  assert.equal(SM.parseScore(xml).measures[0].flagged, true);
+  const out = SM.fixVoiceOverflow(xml);
+  assert.equal((out.match(/<rest\/>/g) || []).length, 0);
+  const m = SM.parseScore(out);
+  assert.equal(m.measures[0].flagged, false);
+  const at = (t) => m.notes.filter((x) => x.track === t).map((x) => [x.start / 6, x.dur / 6]);
+  assert.deepEqual(at(0), [[0, 3], [3, 1], [4, 3], [7, 1], [8, 6], [8, 6], [14, 1], [15, 1]]);
+  // The bass is a 16th short: its notes stay in order from the start, and the end of the measure is left empty
+  assert.deepEqual(at(1), [[0, 2], [0, 2], [2, 1], [3, 2], [3, 2], [5, 2], [7, 2], [7, 2], [9, 2], [11, 4], [11, 4]]);
+  assert.equal(SM.fixVoiceOverflow(out), out);
+});
+
+const tupRest = (dur, { tm, voice = 1, staff = 1 } = {}) => `<note><rest/><duration>${dur}</duration><voice>${voice}</voice><type>quarter</type>` +
+  (tm ? "<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>" : "") + `<staff>${staff}</staff></note>`;
+
+test("fixPlainTriplets makes a quarter read as plain in a run of triplets a triplet quarter", () => {
+  // Measure 1 of "Sanpo" (divisions 12): treble ┌3┐ quarter rest + 8th, then three 8th triplets; bass two halves.
+  // homr read the rest as a plain quarter (12, not 8), so the treble is 52 long and the 2nd bass half starts at 28.
+  const t = (step) => tupNote(step, "eighth", 4, { tm: true });
+  const half = (step) => tupNote(step, "half", 24, { voice: 5, staff: 2 });
+  const xml = tupScore(tupRest(12) + back(12) + half("C") + t("G") + t("C") + t("G") + t("C") + t("D") + back(4) + half("C") +
+    t("G") + t("D") + t("E") + t("G") + t("E"));
+  assert.equal(SM.parseScore(xml).measures[0].flagged, true);
+  const out = SM.fixPlainTriplets(xml);
+  const m = SM.parseScore(out);
+  assert.equal(m.measures[0].flagged, false);
+  assert.deepEqual(m.notes.filter((n) => n.track === 1).map((n) => [n.start, n.dur]), [[0, 48], [48, 48]]);
+  assert.deepEqual(m.notes.filter((n) => n.track === 0).map((n) => n.start), [16, 24, 32, 40, 48, 56, 64, 72, 80, 88]);
+  assert.match(out, /<rest\/><duration>8<\/duration><voice>1<\/voice><type>quarter<\/type><time-modification>/);
+  assert.equal(SM.fixPlainTriplets(out), out);
+  // A quarter that is plain (not next to a triplet 8th) is left alone, and so is a measure it would not fit
+  const plain = tupScore(tupNote("C", "quarter", 12) + tupNote("D", "quarter", 12) + t("E") + t("F") + t("G") + tupNote("A", "quarter", 12) + bass);
+  assert.equal(SM.fixPlainTriplets(plain), plain);
+});
+
+test("fixPlainTriplets takes the notes of a staff together when the reader split them into two voices", () => {
+  // Measure 11 of "Sanpo": bass ⌊3⌋ quarter-8th four times; treble two quarters and a half. homr read the 2nd
+  // and 3rd bass quarters as plain and put the 4th, also plain, into a voice of its own.
+  const q = (step, dur, voice = 5) => tupNote(step, "quarter", dur, { tm: dur === 8, voice, staff: 2 });
+  const e = (step) => tupNote(step, "eighth", 4, { tm: true, voice: 5, staff: 2 });
+  const xml = tupScore(tupNote("E", "quarter", 12) + back(12) + q("C", 8) + e("G") + tupNote("G", "quarter", 12) + back(12) +
+    q("G", 12) + e("G") + tupNote("C", "half", 24) + back(24) + q("C", 12) + e("G") + back(4) + q("G", 12, 6) + back(8) + e("G"));
+  assert.equal(SM.parseScore(xml).measures[0].flagged, true);
+  const out = SM.fixPlainTriplets(xml);
+  const m = SM.parseScore(out);
+  assert.equal(m.measures[0].flagged, false);
+  assert.deepEqual(m.notes.filter((n) => n.track === 1).map((n) => [n.start, n.dur]),
+    [[0, 16], [16, 8], [24, 16], [40, 8], [48, 16], [64, 8], [72, 16], [88, 8]]);
+  assert.deepEqual(m.notes.filter((n) => n.track === 0).map((n) => n.start), [0, 24, 48]);
+  assert.doesNotMatch(out, /<voice>6<\/voice>/);
+});
+
+test("addTupletBrackets puts back the 3 of triplets written without it", () => {
+  const t = (step, type, dur) => tupNote(step, type, dur, { tm: true });
+  const xml = tupScore(
+    // quarter-8th, three 8ths, an 8th group already bracketed, then a plain quarter
+    t("C", "quarter", 8) + t("D", "eighth", 4) + t("E", "eighth", 4) + t("F", "eighth", 4) + t("G", "eighth", 4) +
+    tupNote("A", "eighth", 4, { tm: true, bracket: "start" }) + t("B", "eighth", 4) + tupNote("C", "eighth", 4, { tm: true, bracket: "stop" }) +
+    tupNote("D", "quarter", 12) + bass,
+    // three triplet quarters, then a lone triplet 8th with a plain dotted quarter (no full group: no bracket)
+    t("C", "quarter", 8) + t("D", "quarter", 8) + t("E", "quarter", 8) + t("F", "eighth", 4) + tupNote("G", "quarter", 20) + bass,
+  );
+  const out = SM.addTupletBrackets(xml);
+  const marks = (i) => [...new DOMParser().parseFromString(out, "application/xml").querySelectorAll("measure")][i]
+    .querySelectorAll("note");
+  const kinds = (i) => [...marks(i)].filter((n) => n.querySelector("staff").textContent === "1")
+    .map((n) => [...n.querySelectorAll("tuplet")].map((x) => x.getAttribute("type")).join("") || "-");
+  assert.deepEqual(kinds(0), ["start", "stop", "start", "-", "stop", "start", "-", "stop", "-"]);
+  assert.deepEqual(kinds(1), ["start", "-", "stop", "-", "-"]);
+  assert.equal(SM.addTupletBrackets(out), out);
+  // Timing is not changed
+  assert.equal(key(SM.parseScore(out)), key(SM.parseScore(xml)));
+});
+
 test("fixVoiceOverflow leaves measures it cannot fix", () => {
   // Fits the measure
   const full = tupScore(tupNote("C", "half", 24) + tupNote("D", "half", 24) + bass);
