@@ -290,6 +290,27 @@ export function guessEndings(xml) {
 // there is none (on a choral score, a 16/16 at the start of a line with a rehearsal mark and |:). A change
 // in the middle of the score that keeps the length of the measure (4/4 -> 16/16, 3/4 -> 12/16) is dropped.
 // Only for what the reader wrote; MusicXML files are not changed.
+// The reader read a start repeat |: at the head of a line (after the clef and key) as a time signature over 16
+// (it has only the lower numbers of time signatures): 16/16 in 4/4 ("Angels We Have Heard on High", m. 9; a user's
+// choir score). When that measure starts a line and a :| follows later with no |: in between, put |: there.
+const repeatsOf = (m, dir) => kids(m, "barline").some((b) => kids(b, "repeat").some((r) => r.getAttribute("direction") === dir));
+function startRepeatFromTime(doc, part, m) {
+  if (!kids(m, "print").some((p) => p.getAttribute("new-system") === "yes" || p.getAttribute("new-page") === "yes")) return;
+  const ms = kids(part, "measure"), i = ms.indexOf(m);
+  if (i > 0 && repeatsOf(ms[i - 1], "forward")) return;
+  let closed = false;
+  for (const x of ms.slice(i)) {
+    if (x !== m && repeatsOf(x, "forward")) return;
+    if (repeatsOf(x, "backward")) { closed = true; break; }
+  }
+  if (!closed) return;
+  const b = doc.createElement("barline");
+  b.setAttribute("location", "left");
+  const r = doc.createElement("repeat");
+  r.setAttribute("direction", "forward");
+  b.appendChild(r);
+  m.insertBefore(b, m.querySelector(":scope > note, :scope > backup, :scope > forward"));
+}
 export function fixSameLengthTimes(xml) {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
   let changed = false;
@@ -303,6 +324,7 @@ export function fixSameLengthTimes(xml) {
           const len = beats / type;
           if (cur != null && Math.abs(len - cur.len) < 1e-9 && (beats !== cur.beats || type !== cur.type)) {
             t.remove();
+            if (type === 16) startRepeatFromTime(doc, part, m);
             changed = true;
             continue;
           }
@@ -477,6 +499,119 @@ export function fixVoiceOverflow(xml) {
       if (!moved) continue;
       writeGroups(doc, m, groups, tail);
       changed = true;
+    }
+  }
+  return changed ? new XMLSerializer().serializeToString(doc) : xml;
+}
+
+// ---------- A note of one voice put after a note of the other voice of its staff ----------
+// In a staff shared by two voices (soprano and alto of a choir score), when one voice has a dotted quarter and
+// an 8th and the other two quarters, the reader (homr) sometimes puts the 8th after the second quarter of the
+// other voice instead of after the dotted quarter: the 8th and the notes after it come an 8th late, and the
+// measure runs past the bar line ("Angels We Have Heard on High", measures 2, 4, 6 and 8: soprano C. B♭ A,
+// alto G E F). In a staff that runs past the bar line by d, try each note: move it and every later note of the
+// staff d earlier. A try is kept when the staff then ends on the bar line, the moved note starts where another
+// note of the staff ends (it follows that note, in its voice) and no voice gets new overlapping notes (notes
+// that already overlapped another one of their voice are let be: the reader put two voices in one there).
+// Done only when exactly one note works. Only for what the reader wrote.
+const overlapping = (gs) => {
+  const out = new Set();
+  for (const a of gs) for (const b of gs) {
+    if (a !== b && a.voice === b.voice && a.step > 0 && b.step > 0 && a.start < b.start + b.step - 1e-6 && b.start < a.start + a.step - 1e-6) out.add(a);
+  }
+  return out;
+};
+export function fixStaffShift(xml) {
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  let changed = false;
+  for (const part of Array.from(doc.querySelectorAll("score-partwise > part"))) {
+    let divisions = 1, beats = 4, beatType = 4;
+    for (const m of kids(part, "measure")) {
+      for (const a of kids(m, "attributes")) {
+        if (text(a, "divisions")) divisions = +text(a, "divisions");
+        if (text(a, "time beats")) { beats = +text(a, "time beats"); beatType = +text(a, "time beat-type"); }
+      }
+      if (m.querySelector("multiple-rest")) continue;
+      const len = beats * 4 / beatType * divisions;
+      const { groups, tail } = measureGroups(m);
+      let moved = false;
+      for (const sg of byKey(groups, (g) => g.staff).values()) {
+        const end = sg.reduce((e, g) => Math.max(e, g.start + g.step), 0);
+        const d = end - len;
+        if (d < 1e-6 || d > len / 4 + 1e-6) continue;
+        const before = overlapping(sg);
+        const fits = [];
+        for (const n of sg) {
+          const at = n.start - d;
+          if (at < 1e-6 || n.step === 0) continue;
+          const prev = sg.filter((g) => g !== n && g.step > 0 && g.start < at && Math.abs(g.start + g.step - at) < 1e-6);
+          if (!prev.length) continue;
+          for (const p of prev) {
+            const trial = sg.map((g) => ({ g, start: g.start >= n.start - 1e-6 ? g.start - d : g.start, step: g.step, voice: g === n ? p.voice : g.voice }));
+            if (trial.some((t) => t.start + t.step > len + 1e-6)) continue;
+            const now = overlapping(trial);
+            if ([...now].some((t) => !before.has(t.g) && ![...now].some((u) => u !== t && u.voice === t.voice && before.has(u.g) &&
+              u.start < t.start + t.step - 1e-6 && t.start < u.start + u.step - 1e-6))) continue;
+            fits.push({ n, p, trial });
+          }
+        }
+        if (fits.length !== 1) continue;
+        const { n, p, trial } = fits[0];
+        for (const t of trial) t.g.start = t.start;
+        if (n.voice !== p.voice) {
+          n.voice = p.voice;
+          for (const el of n.els) { const v = kids(el, "voice")[0]; if (v) v.textContent = p.voice; }
+        }
+        moved = true;
+      }
+      if (!moved) continue;
+      writeGroups(doc, m, groups, tail);
+      changed = true;
+    }
+  }
+  return changed ? new XMLSerializer().serializeToString(doc) : xml;
+}
+
+// ---------- A note read an octave off at the start of a line ----------
+// The reader (homr) sometimes reads the first notes of a line an octave off ("Angels We Have Heard on High",
+// m. 9, the first measure of a line, after |:: soprano C6 for C5, alto F5 for F4). The first note of each voice
+// in the first measure of a line (<print new-system> or new-page) is moved an octave when it leaps 8 or more
+// semitones away from both the last note of its voice in the measure before and the next note of its voice, in
+// the same direction, and is then within a fifth of both (of the nearest note of a chord). Not an octave leap
+// there and back. The same rule as fixOctaveSlips in Part Practice Player's parts.mjs, which there is used for
+// every note of a sung part; here only where the reader slips, so leaps in piano music are left alone.
+// Only for what the reader wrote.
+const midiOf = (el) => (+text(el, "pitch octave") + 1) * 12 + STEP_PC[text(el, "pitch step")] + Math.round(+(text(el, "pitch alter") || 0));
+const pitched = (g) => !g.rest && g.step > 0 && g.els.every((el) => kids(el, "pitch").length);
+export function fixLineStartOctaves(xml) {
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  let changed = false;
+  for (const part of Array.from(doc.querySelectorAll("score-partwise > part"))) {
+    let last = new Map();
+    for (const m of kids(part, "measure")) {
+      const { groups } = measureGroups(m);
+      const voices = byKey(groups.filter(pitched), (g) => g.staff + "/" + g.voice);
+      const lineStart = kids(m, "print").some((p) => p.getAttribute("new-system") === "yes" || p.getAttribute("new-page") === "yes");
+      if (lineStart) {
+        for (const [k, vg] of voices) {
+          vg.sort((a, b) => a.start - b.start);
+          const [g, after] = vg, before = last.get(k);
+          if (!before || !after || g.start > 1e-6 || g.els.length !== 1) continue;
+          const n = midiOf(g.els[0]);
+          const near = (grp) => grp.els.map(midiOf).reduce((b, x) => (Math.abs(x - n) < Math.abs(b - n) ? x : b));
+          const up = n - near(before), down = n - near(after);
+          if (Math.sign(up) !== Math.sign(down) || Math.abs(up) < 8 || Math.abs(down) < 8) continue;
+          if (Math.abs(up) === 12 && Math.abs(down) === 12) continue;
+          const to = n - 12 * Math.sign(up);
+          if (Math.abs(to - near(before)) > 7 || Math.abs(to - near(after)) > 7) continue;
+          const oct = g.els[0].querySelector("pitch > octave");
+          oct.textContent = String(+oct.textContent - Math.sign(up));
+          changed = true;
+        }
+      }
+      const next = new Map(last);
+      for (const [k, vg] of voices) next.set(k, vg.reduce((a, b) => (b.start >= a.start ? b : a)));
+      last = next;
     }
   }
   return changed ? new XMLSerializer().serializeToString(doc) : xml;
