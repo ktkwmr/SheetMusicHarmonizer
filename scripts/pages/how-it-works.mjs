@@ -3,6 +3,7 @@ import { link } from "./parts.mjs";
 
 export default {
   slug: "how-it-works",
+  modified: "2026-12-05",
   published: "2026-12-03",
   en: {
     title: "How to Harmonize a Melody: The Rules Behind an Automatic Harmony",
