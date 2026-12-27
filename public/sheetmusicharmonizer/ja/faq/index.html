@@ -185,6 +185,7 @@
 
     main { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
     h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; }
+    .byline { margin: 0 0 20px; color: var(--subtle); font-size: 13px; line-height: 1.6; }
     .lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; }
     h2 { margin: 48px 0 12px; padding-top: 8px; font-size: 22px; line-height: 1.4; }
     h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
@@ -294,6 +295,7 @@
   <main>
     <article>
       <h1>よくある質問</h1>
+      <p class="byline">編集・確認：<a href="/ja/about/">ktkwmr</a>（歌・ギター・作曲をするソフトウェアエンジニア） · 更新日：<time datetime="2026-12-08">2026年12月8日</time></p>
 <p class="lead">このアプリで楽譜にハモリを付けるときの、よくある質問をまとめました。手順は<a href="/sheetmusicharmonizer/ja/guide/">使い方ガイド</a>をご覧ください。</p>
 <dl class="faq">
 <dt id="what">Sheet Music Harmonizer は何ができますか？</dt>
@@ -301,7 +303,7 @@
 <dt id="free">無料ですか？ 登録は必要ですか？</dt>
 <dd><p>無料です。アカウント登録は要らず、広告もありません。</p></dd>
 <dt id="upload">楽譜はどこかにアップロードされますか？</dt>
-<dd><p>されません。写真・画像・PDF はブラウザの中で読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と設定）をブラウザに保存します。<a href="/sheetmusicharmonizer/ja/privacy/">プライバシーポリシー</a>もご覧ください。</p></dd>
+<dd><p>されません。写真・画像・PDF はブラウザの中で読み取り、メロディ・コード・ハモリもブラウザの中で作ります。サーバーには何も送りません。もう一度開けるよう、最近開いた 10 曲（音符の MusicXML と設定）をブラウザに保存します。<a href="/ja/privacy/#sheetmusicharmonizer">プライバシーポリシー</a>もご覧ください。</p></dd>
 <dt id="phone">スマホで使えますか？ iPhone は？</dt>
 <dd><p>使えます。スマホでの利用をいちばんに考えて作っています。動作を確認しているのは、iPhone の Safari（iOS 27.2 以降）、Android の Chrome、PC の Chrome・Edge（137 以降）です。写真の読み取りには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します（MusicXML ファイルは使えます）。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、まだ確かめていません。</p></dd>
 <dt id="scores">どんな楽譜を読み取れますか？</dt>
@@ -348,8 +350,8 @@
       </nav>
       <p class="meta">
         <span>Sheet Music Harmonizer · © 2026 ktkwmr</span>
-        <a href="/sheetmusicharmonizer/ja/about/">運営者情報</a>
-        <a href="/sheetmusicharmonizer/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/about/">運営者情報</a>
+        <a href="/ja/privacy/#sheetmusicharmonizer">プライバシーポリシー</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>
         <a href="https://github.com/ktkwmr/SheetMusicHarmonizer" rel="noopener">GitHub のソースコード</a>
         <a href="https://github.com/ktkwmr/SheetMusicHarmonizer/issues" rel="noopener">ご意見・ご質問</a>

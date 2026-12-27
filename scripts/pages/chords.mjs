@@ -3,6 +3,7 @@ import { link } from "./parts.mjs";
 
 export default {
   slug: "chords",
+  modified: "2026-12-05",
   published: "2026-12-03",
   en: {
     title: "Chord Detection from Sheet Music: How the Chords Are Found and Fixed",

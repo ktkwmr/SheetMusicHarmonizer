@@ -3,6 +3,7 @@ import { link } from "./parts.mjs";
 
 export default {
   slug: "harmony-practice",
+  modified: "2026-12-05",
   published: "2026-12-03",
   en: {
     title: "How to Practice Singing Harmony: A Step-by-Step Routine",

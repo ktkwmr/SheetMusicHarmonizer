@@ -3,6 +3,7 @@ import { link, MAX_FILES, BPM_RANGE } from "./parts.mjs";
 
 export default {
   slug: "guide",
+  modified: "2026-12-08",
   published: "2026-12-03",
   en: {
     title: "How to Add Harmony to Sheet Music from a Photo (Free Guide)",

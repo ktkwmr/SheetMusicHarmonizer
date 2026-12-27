@@ -80,7 +80,7 @@
 - 書き出し（`export.mjs`）: MIDI と MP3。MP3 は聞こえているとおり（テンポ・パートの聞こえ方・音量・音色・伴奏・移調）に、アプリの音源を OfflineAudioContext で 20 秒ずつ作って lamejs（`vendor/lame.min.js`、LGPL-3.0、`build-engine.py` が配置）で変換する。共有は Web Share で URL と MusicXML を送り、ファイルを添付できないブラウザでは保存してから URL だけ共有（またはコピー）する。
 - 保存・共有は楽譜の下のボタン（`#actions`）: 共有・MP3・MIDI の大きなボタンと、その下の MusicXML の保存・印刷／PDF（`actPdf`、`window.print()`。`@media print` で楽譜だけを残す）・画像（`actPng`、OSMD のページの SVG を 2 倍の PNG に）。MusicXML はハモリのパートとコード（`<harmony>`）入りで、移調した高さで書く。練習用のボタン（ループ・メトロノーム・カウントイン・ミキサー・移調）はテンポの下に常に出し、「クリア」は再生の段の右端に置く。
 - 利用状況の計測（Cloudflare Zaraz → GA4、同意バナーで同意した人だけ）: `usage-events.js`（タップ・滞在時間）と `index.html` の `track()`（読み取り・書き出し）。イベント名の前置きは `smh_`（`smh_melody`・`smh_voices`・`smh_chord` を足し、`smh_pick` はなくした。見本のボタンは 2026-12-04 にユーザーの指示でなくし、`smh_sample` もなくした）。楽譜の内容（タイトル・ファイル名・音符・画像・エラーの本文）は送らない。イベントを足したら `docs/analytics.md` の表と、送る内容を変えたらプライバシーの説明も直す。Zaraz は `wrangler dev`・プレビューにはないので、ローカルでは `/cdn-cgi/zaraz/i.js` を Playwright で差し替えて確かめる（`docs/analytics.md`）。
-- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
+- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（アプリ内の `privacy.body`、README）を同じ PR で直し、`ktkwmr/ktkwmr.com` の `scripts/pages/app-notes.mjs`（ポリシーの元データ）を直す PR も出す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧に、このアプリの名前・説明・特徴を載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`。アイコンは `ICON`。`public/robots.txt` の `Sitemap:` 行も）。ガイド記事を追加・改名・削除したとき、アプリ名・説明・アイコンを変えたときは、`ktkwmr/ktkwmr.com` に `home.mjs` を直す PR を別に出す（ベースライン §2-16）。
 - 関連アプリへのリンク（`rel.1`・`rel.2`）は仕様どおり Vocal Harmony Maker（「音源のボーカルにハモリを付けるなら」。2026-12-04 にユーザーの指示で「自分の声でハモリを作るなら」から変更）と Sheet Music Player（「楽譜をそのまま再生するなら」）。ベースラインの定義の正本は ktkwmr/webapp-baseline の `related-apps.json`（このアプリの行はまだない。追加の案を出している）。ベースライン §9-18 は相互リンクを避けるので、仕様の「Sheet Music Player・Vocal Harmony Maker からこのアプリへのリンク」はベースラインの判断待ち。TAB 譜・コード譜（五線が見つからない）は Chord Transposer・Guitar Chord Finder へ案内する（`err.nostaff`）。
 - アプリの下のフッター（`index.html` の `foot.guides`、英日）と、ヘルプの `help.more` に記事の一覧を手で書いている（ベースライン §9-14）。記事を追加・改名・削除したら、ここも直す。
@@ -98,3 +98,5 @@
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 本番サイト・Cloudflare 管理画面・外部 CDN にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。
 - 動作確認は `npx wrangler dev`（`_headers` が効く）＋ Playwright の Chromium で、テスト用の楽譜画像の読み取り → 表示 → 再生 → カーソルの移動と、MusicXML（.musicxml・.mxl）の読み込みまで通す。テスト用のブラウザプロファイルは使い回さない（Tesseract.js や Cache Storage に古いデータが残ると結果が変わる）。
+- 運営者情報とプライバシーポリシーは全アプリ共通の 1 ページ（`ktkwmr/ktkwmr.com` の `/about/`・`/privacy/`。2026-12-26 に統合）。このアプリの分は `/privacy/#sheetmusicharmonizer` に出る。`/sheetmusicharmonizer/about/`・`/sheetmusicharmonizer/privacy/` は `public/_redirects` で転送する。
+- 記事の内容を変えたら、そのページの `modified`（`scripts/pages/<slug>.mjs`）も直す。見出しの下の更新日、JSON-LD、sitemap の `lastmod` に出る。
