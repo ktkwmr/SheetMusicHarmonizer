@@ -92,7 +92,7 @@ public/
     note-names.mjs              # note names (Do Re Mi …) on the melody and the harmony (from Note Namer)
     samples/                    # the sample scores (public domain), written by scripts/make-samples.mjs (do not edit)
     editor.mjs                  # the piano-roll editor (canvas)
-    engine/v4/                  # the reading engine, built by scripts/build-engine.py (do not edit)
+    engine/v5/                  # the reading engine, built by scripts/build-engine.py (do not edit)
       pyodide/ ort/ models/ tesseract/ homr.zip manifest.json
     vendor/                     # OpenSheetMusicDisplay and PDF.js (copied by scripts/build-engine.py)
     ja/index.html               # Japanese page, generated from index.html (do not edit)
