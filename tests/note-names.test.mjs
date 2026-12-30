@@ -211,3 +211,10 @@ test("addNoteNames with onlyPart names one part only", () => {
   assert.equal((out.match(/<lyric/g) || []).length, 1);
   assert.match(out, /<text>ミ<\/text>/);
 });
+
+test("a grace note gets no name, its main note keeps its own", () => {
+  const note = (step, x = "", dur = "<duration>1</duration>") => `<note>${x}<pitch><step>${step}</step><octave>5</octave></pitch>${dur}<voice>1</voice></note>`;
+  const xml = `<score-partwise><part-list><score-part id="P1"><part-name/></score-part></part-list><part id="P1"><measure number="1">${note("B", "<grace/>", "")}${note("A")}</measure></part></score-partwise>`;
+  const notes = [...new DOMParser().parseFromString(NN.addNoteNames(xml, "en"), "application/xml").querySelectorAll("note")];
+  assert.deepEqual(notes.map((n) => (n.querySelector("lyric text") || {}).textContent || ""), ["", "A"]);
+});
