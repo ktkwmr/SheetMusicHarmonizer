@@ -125,7 +125,7 @@
 | 9-11 | ダイアログのフォーカス | ✅ | |
 | 9-12 | ステータスバーのにじみ | ⚠️ | PC・タブレットはヘッダーを sticky に。スマホ（幅 900px 以下・高さ 520px 以下）は楽譜を広く見せるためヘッダーをスクロールさせ、代わりに `body::before`（高さ `env(safe-area-inset-top)`、不透明、sticky）を上端に置き、その下に再生・停止の行だけを sticky にしている。iPhone 実機での効果は未確認 |
 | 9-15 | 再生コントロール | ✅ | ▶／❚❚ をアイコンだけで切り替え、■ で止めて最初（ループ中はループの最初）に戻る。Space・Home（#17） |
-| 9-18 | 関連アプリへのリンク | ⚠️ | 仕様どおり Vocal Harmony Maker と Sheet Music Player の 2 つ（`I18N` の `rel.*`）。webapp-baseline の `related-apps.json` にこのアプリの行はまだない。仕様の「相手側からのリンク」は §9-18 の相互リンクを避ける方針とぶつかるので、判断待ち |
+| 9-18 | 関連アプリへのリンク | ✅ | メイン機能の下の `<nav class="related">` に 3 つ。つながりの強い Vocal Harmony Maker・Sheet Music Player（定義は webapp-baseline の `related-apps.json`、`node scripts/related-apps.mjs` で写す）と、`/more-apps.js`（ktkwmr/ktkwmr.com）がランダムに選ぶほかのアプリ（2026-12-30） |
 
 ## 10〜15
 
